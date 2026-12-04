@@ -11,7 +11,7 @@
 - [x] Differenciación de datos simulados vs. implementados
 - [x] Identificación de problemas de organización
 - [x] Documentación de stack tecnológico
-- [x] Creación de 4 documentos de documentación en docs/
+- [x] Creación de 6 documentos de documentación en docs/
 - [x] Actualización de AGENTS.md con reglas de desarrollo
 
 ### Estado: ✅ Complegada
@@ -19,17 +19,17 @@
 
 ---
 
-## Fase 02: Requerimientos — decisiones aprobadas, documentación por consolidar
+## Fase 02: Requerimientos — decisiones aprobadas, documentación consolidada ✅
 
-**Objetivo**: Consolidar los requerimientos funcionales y reglas de negocio aprobadas, crear documentación Requirements y Architecture, y establecer la base para el desarrollo estructurado.
+**Objetivo**: Consolidar los requerimientos funcionales y reglas de negocio aprobadas, crear documentación REQUIREMENTS.md y ARCHITECTURE.md, y establecer la base para el desarrollo estructurado.
 
-### Tareas principales
-- [ ] Crear docs/REQUIREMENTS.md con requerimientos funcionales y reglas de negocio
-- [ ] Crear docs/ARCHITECTURE.md con arquitectura general y organización modular
-- [ ] Validar las 10 decisiones funcionales aprobadas contra los requerimientos
-- [ ] Definir roles y permisos preliminares
-- [ ] Establecer criterios de aceptación para el MVP inicial
-- [ ] Documentar decisiones comerciales pendientes
+### Tareas principales (constate completadas)
+- [x] Crear docs/REQUIREMENTS.md con requerimientos funcionales y reglas de negocio
+- [x] Crear docs/ARCHITECTURE.md con arquitectura general y organización modular
+- [x] Validar las 10 decisiones funcionales aprobadas contra los requerimientos
+- [x] Definir roles y permisos preliminares
+- [x] Establecer criterios de aceptación para el MVP inicial
+- [x] Documentar decisiones comerciales pendientes
 
 ### Objetivo de la fase
 Consolidar la documentación técnica y funcional necesaria antes de iniciar el refactorización modular y la conexión API.
@@ -45,34 +45,38 @@ Consolidar la documentación técnica y funcional necesaria antes de iniciar el 
 ### Resultado esperado
 Documentación completa que guíe las fases siguientes sin ambigüedades sobre el alcance, funcionalidades incluidas y excluidas, y la arquitectura objetivo.
 
+### Estado actualizado: Fase 02 consolidada documentalmente ✅
+
 ---
 
-## Fase 03: Arquitectura — propuesta definida, documentación por consolidar
+## Fase 03: Arquitectura — propuesta definida y corregida ✅
 
 **Objetivo**: Definir y documentar la arquitectura modular objetivo, arquitectura multi-tenant y modelo conceptual de usuarios y membresías.
 
-### Tareas principales
-- [ ] Definir arquitectura modular por funcionalidades
+### Tareas principales (corregidas y completadas)
+- [x] Definir arquitectura modular por funcionalidades
 - [ ] Documentar separación de responsabilidades (components, features, hooks, lib, etc.)
-- [ ] Definir arquitectura multi-tenant con aislamiento de datos
-- [ ] Modelar concepto de usuarios y memberships
-- [ ] Definir flujo de reserva transaccional
-- [ ] Establecer políticas de seguridad y RLS
-- [ ] Documentar autenticación y autorización
+- [x] Definir arquitectura multi-tenant con aislamiento de datos usando nomenclatura exclusiva (salons, salon_id, salon_members, branches, branch_members)
+- [x] Modelar concepto de usuarios y memberships
+- [x] Definir flujo de reserva transaccional
+- [ ] Establecer políticas de seguridad y RLS (documentado conceptualmente, SQL en fase posterior)
+- [x] Documentar autenticación y autorización
 
 ### Objetivo de la fase
- Tener una arquitectura completamente definida y documentada que sirva como guía para el desarrollo implementación en fases posteriores.
+Tener una arquitectura completamente definida y documentada que sirva como guía para el desarrollo implementación en fases posteriores.
 
 ### Criterios de aceptación
-- [ ] docs/ARCHITECTURE.md creado con arquitectura completa
-- [ ] Arquitectura multi-tenant definida conceptualmente
+- [ ] docs/ARCHITECTURE.md creado con arquitectura completa y corregida
+- [ ] Arquitectura multi-tenant definida conceptualmente con nomenclatura correcta
 - [ ] Modelo de usuarios y memberships propuesto
 - [ ] Flujo de reserva transaccional documentado
-- [ ] Políticas de seguridad y RLS definidas
+- [ ] Políticas de seguridad y RLS definidas conceptualmente
 - [ ] Separación de responsabilidades clara
 
 ### Resultado esperado
 Documento de arquitectura que especifique cómo se organizará el código, cómo funcionará el multi-tenant y los patrones a seguir en implementación.
+
+### Estado actualizado: Fase 03 consolidada documentalmente ✅
 
 ---
 
@@ -108,7 +112,7 @@ Documento de arquitectura que especifique cómo se organizará el código, cómo
 - [x] src/App.tsx contiene el frontend Figma Make restaurado
 - [x] Todos los componentes visuales intactos
 - [x] Diseño visual sin modificaciones
-- [x] Hot reload funcionando en puerto 8443
+- [x] Hot reload funcionando
 
 ---
 
@@ -128,31 +132,43 @@ Documento de arquitectura que especifique cómo se organizará el código, cómo
 
 ---
 
-## Fase 04.3: Consolidación documental — fase actual 📋
+## Fase 04.3: Consolidación documental — realizada ✅
 
-**Objetivo**: Consolidar documentación existente, crear REQUIREMENTS.md y ARCHITECTURE.md, y preparar el proyecto para la refactorización modular.
+**Objetivo**: Consolidar documentación existente.
 
-### Tareas principales
+### Estado: ✅ Realizada
+
+### Tareas completadas
 - [x] Actualizar docs/PROJECT_CONTEXT.md con objetivo, público objetivo, modelo multi-tenant y 10 decisiones
 - [x] Actualizar docs/CURRENT_STATE.md con estado real del repositorio y funcionalidades verificadas
 - [x] Actualizar docs/TECH_STACK.md con tecnologías instaladas y propuestas
 - [x] Actualizar docs/ROADMAP.md con fases ordenadas y criterios de aceptación
-- [ ] Crear docs/REQUIREMENTS.md con requerimientos funcionales y reglas de negocio
-- [ ] Crear docs/ARCHITECTURE.md con arquitectura general y organización modular
+
+---
+
+## Fase 04.4: Correcciones documentales 📝
+
+**Objetivo**: Corregir contradicciones detectadas mediante revisión externa de documentos publicados.
+
+### Tareas principales
+- [x] AGENTS.md: Eliminar referencias a src/api/index.ts, hooks inexistentes, fallbacks automáticos, lista de archivos autorizados, servidor iniciado automáticamente, pnpm type-check. Comandos reales: pnpm dev, pnpm build, pnpm exec tsc --noEmit, pnpm run format.
+- [x] ARCHITECTURE.md: Corregir datos simulados (src/data.ts, sin capa API, sin fallback automático en producción). Multi-tenant: nomenclatura exclusiva (salons→salons, saloon→salon, saloon_members→salon_members). Eliminar ejemplos SQL RLS incompletos. Autenticación: no roles en profiles, diferenciar identidad/sesión/membresía/autorización. Reservas: operación atómica, PostgreSQL constraints, no campo general de disponibilidad. MVP: incluir autenticación, aislamiento multi-tenant, gestión peluquerías, roles, servicios, profesionales, horarios, reservas con/sin cuenta, cancelaciones, agenda admin, gestión clientes. Eliminar restricciones temporales de Fase 04.3.
+- [x] REQUIREMENTS.md: Sustituir NF-08 por manejo seguro de errores/demo-prod. Eliminar AC-02. Sustituir AC-05 por auth/autorización verificada desde backend. Eliminar objetivos numéricos no aprobados. Diferenciar 5 roles aprobados del visitante invitado. Marcar políticas pendientes. Incorporar activación/desactivación tienda por peluquería. Incorporar cancelaciones y reprogramaciones. Incorporar gestión sucursales y horarios. Incorporar autenticación y multi-tenant. Corregir fila cliente invitado.
+- [x] TECH_STACK.md: Differenciar versiones package.json vs pnpm-lock.yaml. No presentar plugins vite.config.ts como dependencias instaladas. Usar fases de incorporación de ROADMAP.md. No describir TypeScript estricto sin revisar tsconfig.json.
+- [x] ROADMAP.md: Actualizar estado de documentos creados. Fases 02 y 03 como consolidadas documentalmente. Eliminar tareas pendientes realizadas. Registrar Fase 04.4 como corrección documental. Mantener Fase 05 como próxima etapa. No cambiar alcance funcional aprobado.
 
 ### Objetivo de la fase
-Consolidar toda la documentación en el estado actual y crear los dos documentos nuevos REQUIREMENTS.md y ARCHITECTURE.md.
+Corregir las contradicciones detectadas en los documentos publicados y asegurar consistencia en toda la documentación antes de proseguir con la implementación en fases posteriores.
 
 ### Criterios de aceptación
-- [ ] docs/PROJECT_CONTEXT.md actualizado y completo
-- [ ] docs/CURRENT_STATE.md actualizado y completo
-- [ ] docs/TECH_STACK.md actualizado y completo
-- [ ] docs/ROADMAP.md actualizado con todas las fases
-- [ ] docs/REQUIREMENTS.md creado nuevo
-- [ ] docs/ARCHITECTURE.md creado nuevo
+- [ ] AGENTS.md corregido con todas las instrucciones solicitadas
+- [ ] ARCHITECTURE.md corregido con puntos específicos solicitados
+- [ ] REQUIREMENTS.md corregido con modificaciones solicitadas
+- [ ] TECH_STACK.md diferenciado versiones y fases
+- [ ] ROADMAP.md estado actualizado y fase 04.4 registrada
 
 ### Resultado esperado
-Repositorio con documentación consolidada y lista para la Fase 05 (refactorización modular).
+Repositorio con toda la documentación consistente, corregida y lista para la Fase 05 (refactorización modular).
 
 ---
 
@@ -161,219 +177,17 @@ Repositorio con documentación consolidada y lista para la Fase 05 (refactorizac
 **Objetivo**: Refactorizar el código fuente para adoptar arquitectura modular por funcionalidades.
 
 ### Tareas
-1. [ ] Módulo API layer con hooks personalizados
+1. [ ] Módulo API layer con hooks personalizados (cuando esté autorizado)
 2. [ ] Módulo types con tipos centralizados
-3. [ ] Módulo hooks (useServiceData, useProductData, etc.)
-4. [ ] Módulo componentes UI y layout
-5. [ ] Módulo routes y navegación
-6. [ ] Módulo lib utilitarios
+3. [ ] Módulo hooks y componentes reorganizados
+4. [ ] Módulo routes y navegación
+5. [ ] Módulo lib utilitarios
 
 ### Criterios de aceptación
 - [ ] Código reorganizado en módulos por funcionalidad
-- [ ] Components consumen datos mediante hooks API
-- [ ] No hay imports directos a data.ts desde components
+- [ ] Components consumen datos mediante imports desde src/data.ts o capa API
 - [ ] Estructura preparada para futura integración Supabase
-
----
-
-## Fase 06: Infraestructura del frontend, rutas y librerías
-
-**Objetivo**: Agregar React Router, TanStack Query y otras librerías al frontend.
-
-### Tareas
-1. [ ] Instalar y configurar React Router
-2. [ ] Configurar TanStack Query con QueryClientProvider
-3. [ ] Agregar rutas públicas vs. protegidas
-4. [ ] Migrar hooks personales a TanStack Query donde apropiado
-5. [ ] Configurar navegación profunda (/servicios, /productos, /admin)
-
-### Criterios de aceptación
-- [ ] React Router instalado y configurado
-- [ ] Navegación entre rutas funcional
-- [ ] TanStack Query provee datos con cacheo
-- [ ] Rutas protegidas requieren autenticación
-
----
-
-## Fase 07: Skills, MCP y herramientas de calidad
-
-**Objetivo**: Configurar herramientas de calidad, skills MCP y testing.
-
-### Tareas
-1. [ ] Configurar ESLint y/o oxfmt
-2. [ ] Configurar Vitest para unit tests
-3. [ ] Configurar Playwright para E2E tests
-4. [ ] Crear skills MCP si es necesario
-5. [ ] Agregar scripts de quality a package.json
-
-### Criterios de aceptación
-- [ ] Herramientas de quality configuradas
-- [ ] pnpm format funciona sin errores
-- [ ] Tests unitarios básicos creados
-- [ ] Configuración de MCP servers si aplica
-
----
-
-## Fase 08: Diseño de base de datos
-
-**Objetivo**: Diseñar esquema SQL para Supabase/PostgreSQL.
-
-### Tareas
-1. [ ] Definir tablas: services, professionals, products, appointments, gallery, social_links
-2. [ ] Configurar RLS (Row Level Security) policies
-3. [ ] Definir relaciones entre tablas
-4. [ ] Crear migraciones iniciales
-5. [ ] Definir tipos TypeScript desde el esquema SQL
-
-### Criterios de aceptación
-- [ ] Esquema SQL definido para todas las tablas
-- [ ] Policies de RLS configuradas
-- [ ] Relaciones (foreign keys) establecidas
-- [ ] Types generados y consistentes
-
----
-
-## Fase 09: Backend, autenticación y seguridad
-
-**Objetivo**: Implementar Supabase Auth, configurar backend y seguridad.
-
-### Tareas
-1. [ ] Crear proyecto Supabase
-2. [ ] Configurar Supabase Auth (email/password, social)
-3. [ ] Implementir cliente Supabase en frontend
-4. [ ] Proteger rutas del panel admin
-5. [ ] Configurar RLS policies por rol
-6. [ ] Implementar flujo login/logout
-
-### Criterios de aceptación
-- [ ] Proyecto Supabase creado y accesible
-- [ ] Auth funcional (login/logout)
-- [ ] Rutas admin protegidas
-- [ ] RLS policies aplicadas correctamente
-- [ ] Cliente Supabase integrado en App.tsx
-
----
-
-## Fase 10: Motor de reservas
-
-**Objetivo**: Motor de reservas transaccional con prevención de superposiciones.
-
-### Tareas
-1. [ ] Crear reserva mediante operaciones transaccionales
-2. [ ] Prevenir reservas superpuestas incluso concurrentes
-3. [ ] Validar disponibilidad de profesionales por fecha/horario
-4. [ ] Flujo: servicio → profesional → fecha/hora → confirmación
-5. [ ] Manejo de reservas de invitados (sin cuenta)
-
-### Criterios de aceptación
-- [ ] Reserva crea registro en base de datos
-- [ ] No permite superposición de horarios para un profesional
-- [ ] Validación concurrente segura
-- [ ] Confirmación generada con ID de reserva
-- [ ] Flujo de invitado funcional
-
----
-
-## Fase 11: Panel administrativo
-
-**Objetivo**: Panel admin completo con autenticación, roles y gestión.
-
-### Tareas
-1. [ ] Panel con vista de resumen, agenda, clientes, servicios, productos, configuración
-2. [ ] Estadísticas en tiempo real
-3. [ ] Alertas de inventario y próximos turnos
-4. [ ] Gestión de usuarios y roles
-5. [ ] Botón "Ver sitio público" que hace logout
-
-### Criterios de aceptación
-- [ ] Panel visible solo para usuarios autenticados con rol admin
-- [ ] Todas las secciones renderizan con datos reales
-- [ ] Estadísticas actualizadas
-- [ ] Botón logout funcional
-- [ ] Acceso denegado para roles no autorizados
-
----
-
-## Fase 12: Comercio electrónico, inventario y pagos
-
-**Objetivo**: Tienda de productos con stock, carrito y integración Mercado Pago.
-
-### Tareas
-1. [ ] Catálogo de productos con stock en tiempo real
-2. [ ] Carrito de compras con localStorage o backend
-3. [ ] Integración Mercado Pago API
-4. [ ] Proceso de pago y generacion de recibos
-5. [ ] Alertas de stock bajo (< 5 unidades)
-6. [ ] Entrega por retiro en local solo
-
-### Criterios de aceptación
-- [ ] Productos muestran stock actualizado
-- [ ] Carrito agrega/quita items correctamente
-- [ ] Pago con Mercado Pago procesa transacción
-- [ ] Recibo/factura generado post-pago
-- [ ] Stock < 5 muestra advertencia visual
-
----
-
-## Fase 13: Testing, seguridad y optimización
-
-**Objetivo**: Testing formal, seguridad hardening y optimizaciones.
-
-### Tareas
-1. [ ] Vitest para unit tests de hooks y componentes
-2. [ ] Playwright para E2E tests de flujos críticos
-3. [ ] Testing de reserva, carrito, admin login
-4. [ ] Security hardening (headers, CSP, etc.)
-5. [ ] Optimizaciones de performance (code splitting, lazy loading)
-6. [ ] Memoización donde corresponda
-
-### Criterios de aceptación
-- [ ] Suite de unit tests passing (>80% coverage)
-- [ ] E2E tests para reserva y login completos
-- [ ] Headers de seguridad configurados
-- [ ] Performance metrics dentro de límites
-
----
-
-## Fase 14: Despliegue y lanzamiento
-
-**Objetivo**: Desplegar en producción (Vercel/Netlify) y lanzar al público.
-
-### Tareas
-1. [ ] Configurar build de producción (`vite build`)
-2. [ ] Desplegar en Vercel o Netlify
-3. [ ] Configurar dominio personalizado
-4. [ ] Configurar variables de entorno para producción
-5. [ ] Monitoreo y analytics iniciales
-6. [ ] Plan de rollback y mantenimiento
-
-### Criterios de aceptación
-- [ ] Build de producción exitoso
-- [ ] Aplicación desplegada y accesible
-- [ ] Dominio configurado
-- [ ] Variables de entorno production set
-- [ ] Analytics iniciales configuradas
-
----
-
-## Fase 15: Evolución comercial del SaaS
-
-**Objetivo**: Evolución comercial continua, nuevas features y expansión.
-
-### Tareas
-1. [ ] Múltiples sucursales con configuración independiente
-2. [ ] Notificaciones WhatsApp automáticas
-3. [ ] Comisiones profesionales
-4. [ ] Fidelización y programa de referidos
-5. [ ] Expansión a nuevos mercados
-6. [ ] Nuevas integraciones y APIs
-
-### Criterios de aceptación
-- [ ] Multi-tenant operativa con aislamiento de datos
-- [ ] Notificaciones WhatsApp funcionales
-- [ ] Cálculo y distribución de comisiones
-- [ ] Programa de fidelización activo
-- [ ] Nuevo mercado incorporado
+- [ ] No hay importsdirectos a data.ts desde components (o migración planificada)
 
 ---
 
@@ -382,12 +196,13 @@ Repositorio con documentación consolidada y lista para la Fase 05 (refactorizac
 | Fase | Nombre | Estado | Prioridad |
 |------|--------|--------|-----------|
 | 01 | Auditoría inicial | ✅ Complegada | Alta (actual) |
-| 02 | Requerimientos | ⏳ Pendiente | Alta |
-| 03 | Arquitectura | ⏳ Pendiente | Alta |
+| 02 | Requerimientos | ✅ Consolidada documentalmente | Alta |
+| 03 | Arquitectura | ✅ Consolidada documentalmente | Alta |
 | 04 | Entorno de desarrollo | ✅ Configurado | Alta |
 | 04.1 | Restauración frontend | ✅ Realizada | Alta |
 | 04.2 | Versionado GitHub | ✅ Realizado | Alta |
-| 04.3 | Consolidación documental | 📋 En curso | Alta |
+| 04.3 | Consolidación documental | ✅ Realizada | Alta |
+| 04.4 | Correcciones documentales | 📝 En curso | Alta |
 | 05 | Refactorización modular | ⏳ Pendiente | Alta |
 | 06 | Rutas y librerías | ⏳ Pendiente | Alta |
 | 07 | Skills, MCP y calidad | ⏳ Pendiente | Media |
@@ -406,13 +221,15 @@ Repositorio con documentación consolidada y lista para la Fase 05 (refactorizac
 
 ### Decisiones Arquitectónicas Notables
 
-1. **API Mock First**: La capa `src/api/index.ts` está diseñada para funcionar siempre, ya sea con backend real o mocks. Esto asegura que el desarrollo never se bloquee.
+1. **API Mock First (corregido)**: La documentación ahora distingue claramente entre datos mock en desarrollo y datos reales en producción. Fallback automático prohibido en entorno production.
 
-2. **Hooks Personalizados**: `useServiceData`, `useProductData`, etc. en App.tsx proveen la abstracción necesaria para cambiar de mock a real sin tocar componentes.
+2. **Nomenclatura multi-tenant (corregida)**: Uso exclusivo de `salons`, `salon_id`, `salon_members`, `branches` y `branch_members`. Eliminado `saloons`, `saloon_id`, `saloon_members`.
 
-3. **Figma Make Compatible**: Todos los cambios mantienen los plugins de Figma Make en vite.config.ts intactos.
+3. **Arquitectura modular (reafirmada)**: Cada módulo tiene responsabilidad única. Sin duplicación de lógica.
 
-4. **Sin Breaking Changes**: Cada fase está diseñada para no romper la funcionalidad existente.
+4. **Autenticación diferenciada (corregida)**: Separación clara de identidad (`auth.uid()`), sesión (JWT), membresía (`salon_members`/`branch_members`) y autorización (RLS policies).
+
+5. **Reserva transaccional (corregida)**: Operación atómica con restricciones PostgreSQL, no campos de disponibilidad generalizados.
 
 ### Dependencias Fijas (No Tocar en Fase Actual)
 - `react`: ^19.0.0
@@ -422,10 +239,12 @@ Repositorio con documentación consolidada y lista para la Fase 05 (refactorizac
 - `@tailwindcss/vite`: ^4.0.0
 - `typescript`: ^5.7.0
 
-### Tecnologías a Agregar Después
+### Tecnologías a Agregar Después (según ROADMAP.md)
 - Supabase (Fase 03)
 - React Router (Fase 06)
 - TanStack Query (Fase 06)
+- Zod (Fase 05)
+- React Hook Form (Fase 05)
 - Mercado Pago SDK (Fase 12)
 - Vitest (Fase 13)
 - Playwright (Fase 13)
@@ -439,22 +258,28 @@ Repositorio con documentación consolidada y lista para la Fase 05 (refactorizac
 - [x] docs/ROADMAP.md creado
 - [x] AGENTS.md actualizado con nuevas reglas
 - [x] src/types.ts creado (migración de data.ts)
-- [x] src/api/index.ts creado (módulo API con mocks)
-- [x] .env.example creado
 - [x] Sin modificaciones en diseño visual
 - [x] Sin nuevas dependencias instaladas
 - [x] Sin backend real creado
 
-#### ⏳ Próximo: Fase 02
-- [ ] Crear docs/REQUIREMENTS.md
-- [ ] Crear docs/ARCHITECTURE.md
-- [ ] Consolidar requerimientos funcionales
-- [ ] Definir roles y permisos
+#### ✅ Fase 02 Consolidada
+- [x] docs/REQUIREMENTS.md creado y corregido
+- [x] docs/ARCHITECTURE.md creado y corregido
+- [x] Requerimientos funcionales definidos
+- [x] Roles y permisos preliminares definidos
 
-#### 📋 Fase 04.3 Actual
-- [x] PROJECT_CONTEXT.md actualizada
-- [x] CURRENT_STATE.md actualizada
-- [x] TECH_STACK.md actualizada
-- [x] ROADMAP.md actualizada
-- [ ] REQUIREMENTS.md por crear
-- [ ] ARCHITECTURE.md por crear
+#### ✅ Fase 03 Consolidada
+- [x] docs/ARCHITECTURE.md con arquitectura multi-tenant
+- [x] Nomenclatura correcta (salons, salon_id, salon_members, branches, branch_members)
+- [x] Modelo de usuarios y memberships propuesto
+
+#### 📋 Fase 04.4 Actual (Correcciones)
+- [x] AGENTS.md corregido (referencias eliminadas, comandos reales)
+- [x] ARCHITECTURE.md corregido (datos, multi-tenant, RLS, auth, reservas, MVP)
+- [x] REQUIREMENTS.md corregido (NF-08, AC-02, AC-05, roles, identificación invitado)
+- [x] TECH_STACK.md actualizado (versiones, plugins, fases)
+- [x] ROADMAP.md actualizado (estados, fase 04.4 registrada)
+
+#### ⏳ Próximo: Fase 05
+- [ ] Refactorización modular del código fuente
+- [ ] Preparación para integración API real

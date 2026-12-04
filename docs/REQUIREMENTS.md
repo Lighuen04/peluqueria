@@ -34,16 +34,16 @@
 
 | ID | Requerimiento | Descripción |
 |----|--------------|-------------|
-| NF-01 | Rendimiento | Tiempo de carga inicial < 3 segundos en conexión broadband típica. |
-| NF-02 | Disponibilidad | Aplicación disponible 99% del tiempo durante horas de operación comerciales. |
-| NF-03 | Responsividad | Interfaz usable en dispositivos móviles, tablets y desktop (1440px máximo). |
-| NF-04 | Accesibilidad | Contraste de colores adecuado, navegación con teclado soportada, labels ARIA en elementos críticos. |
-| NF-05 | Seguridad | No exponer credenciales ni datos sensibles en el frontend. Validar permisos desde backend. |
-| NF-06 | Escalabilidad | Arquitectura preparada para soportar múltiples peluquerías (multi-tenant) sin reestructuración mayor. |
-| NF-07 | Mantenibilidad | Código modular, tipos TypeScript definidos, sin duplicación de lógica. |
-| NF-08 | Offline-first | Aplicación funcional con datos mock cuando backend no está disponible. |
-| NF-09 | SEO | Elementos meta (title, description) adecuados para cada página pública. |
-| NF-10 | Internacionalización | Estructura preparada para añadir nuevos idiomas en fases futuras. |
+| NF-01 | Seguridad en manejo de errores | Separación clara entre datos de demostración y entorno de producción. Los errores de backend nunca deben exponer o sustituir datos simulados en producción. |
+| NF-02 | Responsividad | Interfaz usable en dispositivos móviles, tablets y desktop (1440px máximo). |
+| NF-03 | Accesibilidad | Contraste de colores adecuado, navegación con teclado soportada, labels ARIA en elementos críticos. |
+| NF-04 | Seguridad | No exponer credenciales ni datos sensibles en el frontend. Validar permisos desde backend. |
+| NF-05 | Escalabilidad | Arquitectura preparada para soportar múltiples peluquerías (multi-tenant) sin reestructuración mayor. |
+| NF-06 | Mantenibilidad | Código modular, tipos TypeScript definidos, sin duplicación de lógica. |
+| NF-07 | Separación demo/producción | Estructura definida para distinguir entre modo desarrollo con datos simulados y modo producción con conexión real. |
+| NF-08 | SEO | Elementos meta (title, description) adecuados para cada página pública. |
+| NF-09 | Internacionalización | Estructura preparada para añadir nuevos idiomas en fases futuras. |
+| NF-09 | Manejo seguro de errores | Estructura definida para distinguir entre modo desarrollo con datos simulados y modo producción con conexión real. |
 
 ## Roles y Permisos Preliminares
 
@@ -54,17 +54,18 @@
 | **Recepcionista** | - Agenda de reservas<br>- Cancelar/reprogramar reservas<br>- Gestionar clientes del día<br>- Ver producto y stock | Agenda, clientes, reservas |
 | **Profesional** | - Ver propia agenda y disponibilidad<br>- Recibir notificaciones de reservas asignadas<br>- Actualizar disponibilidad personal | Propia agenda, disponibilidad |
 | **Cliente (con cuenta)** | - Ver historial de reservas<br>- Cancelar/reprogramar sus propias reservas<br>- Ver perfil y datos personales | Historial, perfil, sus reservas |
-| **Cliente (invitado/sin cuenta)** - Reservar turno<br>- Ver información de contacto<br>- Recibir confirmación de reserva | Información básica, reservar, confirmación |
+| **Visitante invitado** | - Reservar turno<br>- Ver información de contacto<br>- Recibir confirmación de reserva | Información básica, reservar, confirmación |
+
+**Nota:** El visitante invitado no constituye necesariamente un rol persistente con cuenta de usuario. Es una sesión temporaria sin requerimiento de registro previo.
 
 ## Criterios de Aceptación
 
 | ID | Criterio | Descripción |
 |----|----------|-------------|
 | AC-01 | Reservas funcionales | Usuario puede completar el drawer de 3 pasos y obtener confirmación de turno. |
-| AC-02 | Datos mock vs. reales | Cambiar `VITE_API_BASE_URL` de vacío a URL real no rompe la aplicación; los datos cambian transparente. |
 | AC-03 | Stock display | Productos con stock < 5 muestran badge "Últimas unidades" en rojo; stock >= 5 muestra número normal. |
 | AC-04 | Reservas superpuestas | Sistema previene reservas concurrentes para el mismo profesional y horario. |
-| AC-05 | Panel admin accesible | Panel administrativo solo visible cuando estado admin es true (componente App.tsx). |
+| AC-05 | Autenticación y autorización admin verificadas desde backend | Las rutas protegidas del frontend deben corroborarse con políticas RLS en el backend; el estado local admin no es mecanismo de seguridad. |
 | AC-06 | Header consistente | Header aparece en todas las páginas públicas con navegación, carrito y botón de panel. |
 | AC-07 | Footer consistente | Footer aparece en todas las páginas con copyright, redes sociales y acceso panel. |
 | AC-08 | Hero slideshow | Slideshow automático avanza cada 5.5 segundos, navegación manual disponible. |
@@ -83,7 +84,7 @@
 | DC-06 | Precios por sucursal | Pendiente | Cada sucursal podría tener precios diferentes; definido por configuración por tenant. |
 | DC-07 | Catálogo de productos por sucursal | Pendiente | Cada peluquería puede tener productos diferentes o compartidos. |
 | DC-08 | Horarios variables por sucursal | Pendiente | Cada sucursal puede tener horarios de atención diferentes. |
-| DC-09 | Modo prueba vs. modo real | Pendiente | Interfaz para alternar entre modo mock y modo backend real. |
+| DC-09 | Modo demo vs. modo real | Pendiente | Interfaz para alternar entre modo mock y modo backend real (controlado). |
 | DC-10 | Frecuencia de notificaciones WhatsApp | Pendiente | Recordatorio 24h antes, confirmación inmediata, cancelación. |
 
 ## Identificadores Únicos
@@ -91,7 +92,7 @@
 Todos los IDs en este documento son consecutivos y únicos:
 - Requerimientos: FR-01 a FR-10
 - Reglas de negocio: BN-01 a BN-10
-- Requerimientos no funcionales: NF-01 a NF-10
-- Roles: 6 roles definidos (dueño, administrador, recepcionista, profesional, cliente con cuenta, cliente invitado)
-- Criterios de aceptación: AC-01 a AC-10
+- Requerimientos no funcionales: NF-01 a NF-09 (9 items, NF-08 reemplazado)
+- Roles: 5 roles aprobados + Visitante invitado (sin cuenta persistente)
+- Criterios de aceptación: AC-01, AC-03 a AC-10 (AC-02 eliminado, AC-05 reescrito)
 - Decisiones comerciales: DC-01 a DC-10

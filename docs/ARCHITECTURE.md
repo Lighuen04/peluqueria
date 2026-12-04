@@ -19,13 +19,8 @@ src/
     ui/                 # Componentes UI genéricos (buttons, inputs, icons, etc.)
     layout/             # Layouts de página (header, footer, sidebar, main)
   pages/                # Páginas completas (Home, Services, Products, AdminPanel)
-  hooks/                # Hooks personalizados (useServiceData, useProductData, etc.)
   lib/                  # Utilidades y helpers formateo, validación, etc.
   types/                # Tipos TypeScript centralizados (service.types, product.types, etc.)
-  api/                  # Capa de abstracción API (mock + real fallback)
-    index.ts
-  routes/               # Definición de rutas y navegación
-  utils/                # Utilidades generales
   App.tsx               # Componente raíz, estado global y routing
   main.tsx              # Entry point de React
   index.css             # Estilos globales + Tailwind v4
@@ -35,12 +30,14 @@ docs/
   ARCHITECTURE.md       # Este documento
 ```
 
-### Principios Aplicados
+### Datos Simulados
 
-- **SOLID**: Cada módulo tiene una responsabilidad única. Single Responsibility Principle aplicado a components y hooks.
-- **DRY**: No duplicar lógica de formateo, validación o llamadas API. Las utilidades van en `lib/` y `hooks/`.
-- **KISS**: Soluciones simples primero. Arquitectura compleja solo cuando la simple no cubra la necesidad.
-- **YAGNI**: No implementar funcionalidades que no sean necesarias para el MVP actual (ej. comisiones profesionales, multi-tenant completo, notificaciones WhatsApp).
+- Actualmente `src/data.ts` contiene datos estáticos de demostración.
+- **No existe una capa API implementada** actualmente en el código fuente.
+- **No existe un mecanismo funcional** para alternar automáticamente entre API y mocks mediante `VITE_API_BASE_URL`.
+- Los mocks solo podrán utilizarse en un entorno de desarrollo o demostración explícita.
+- **En producción, un error del backend nunca deberá activar datos simulados.** El fallback a datos mock está prohibido en entorno de producción.
+- La transición de mock a real, cuando esté autorizada, requerirá cambios explícitos en la configuración de entorno, no comportamientos ocultos.
 
 ### Stack Tecnológico Objetivo
 
@@ -50,11 +47,9 @@ docs/
 | Typing | TypeScript 5.7 | Tipado estricto y seguridad |
 | Build | Vite 8 | Dev server y build production |
 | Styling | Tailwind CSS 4 | Utility-first CSS |
-| Estado | Hooks personalizados + futura TanStack Query | Fetching y caché de datos |
-| Enrutamiento | React Router (fase 06+) | Navegación profunda y rutas protegidas |
+| Utilidades | `lib/` | Formateo, validación y helpers |
+| Estados | Componente App.tsx | Gestión de estado global y modo demo/production |
 | Backend | Supabase/PostgreSQL (fase 03+) | Base de datos, auth y almacenamiento |
-| Formularios | React Hook Form + Zod (fase 05+) | Gestión y validación de formularios |
-| Pagos | Mercado Pago SDK (fase 12+) | Procesamiento de pagos |
 
 ### Separación de Responsabilidades
 
@@ -74,14 +69,6 @@ docs/
 - Estructura visual coherente en todas las páginas
 - Pueden contener componentes de navegación y header/footer
 
-#### hooks/
-- Hooks personalizados que encapsulan lógica reutilizable
-- `useServiceData` - fetching y estado de servicios
-- `useProductData` - fetching y estado de productos
-- `useBookingForm` - lógica del formulario de reserva
-- `useCart` - gestión del carrito de compras
-- `useAdminPanel` - estado y lógica del panel de administración
-
 #### lib/
 - Utilidades puras y helpers
 - Formateo de fechas, precios, números
@@ -92,229 +79,199 @@ docs/
 - Definiciones TypeScript centralizadas e interfaces
 - Service types, Professional types, Product types, Appointment types
 - Single source of truth para tipos de datos
-- Importados por hooks, components y api layer
-
-#### api/
-- Capa de abstracción para fetching de datos
-- Fallback automático a mocks cuando backend no está disponible
-- Mismo interfaz independientemente de source de datos (mock o real)
-- Métodos: getAll(), getById(), create(), update(), delete() por recurso
-
-#### routes/
-- Definición de rutas de la aplicación
-- Rutas públicas (site público, reservas de invitado)
-- Rutas protegidas (panel de administración)
-- Rutas de auth (login, logout, registro)
-- Nombradas y con metadatos de permiso
-
-#### utils/
-- Utilidades generales usadas en múltiples lugares
-- Debounce, throttle functions
-- Formateo auxiliar
-- Validaciones auxiliares
+- Importados por hooks, components y futura api layer
 
 ### Arquitectura Multi-Tenant
 
 #### Modelo Conceptual
 
+Utiliza exclusivamente la nomenclatura: `salons`, `salon_id`, `salon_members`, `branches` y `branch_members`.
+
 ```
 auth.users                      # Usuarios de Supabase Auth
-profiles                        # Perfiles extendidos (rol, nombre, etc.)
-saloons                         # Peluquerías/tenants (nombre, configuración, horario)
-salon_members                   # Miembros de cada peluquería (user_id, saloon_id, rol)
+profiles                        # Perfiles extendidos (nombre, etc.) - sin roles globales de peluquería
+salons                          # Peluquerías/tenants (nombre, configuración, horario)
+salon_members                   # Miembros de cada peluquería (user_id, salon_id, rol)
 branches                        # Sucursales dentro de cada peluquería
 branch_members                  # Miembros de cada sucursal (user_id, branch_id, rol)
-services                        # Servicios (nombre, precio, duración, categoría - FK: saloon_id)
-professionals                   # Profesionales (nombre, rol, especialidad - FK: branch_id o saloon_id)
-products                        # Productos (nombre, precio, stock - FK: saloon_id o global)
-appointments                    # Reservas (user_id, service_id, professional_id, branch_id, saloon_id)
-gallery                         # Imágenes de portafolio - FK: saloon_id
-social_links                    # Enlaces sociales - FK: saloon_id
+services                        # Servicios (nombre, precio, duración, categoría - FK: salon_id)
+professionals                   # Profesionales (nombre, rol, especialidad - FK: branch_id o salon_id)
+products                        # Productos (nombre, precio, stock - FK: salon_id o global)
+appointments                    # Reservas (user_id, service_id, professional_id, branch_id, salon_id)
+gallery                         # Imágenes de portafolio - FK: salon_id
+social_links                    # Enlaces sociales - FK: salon_id
 ```
 
 #### Aislamiento de Datos
 
-- **Row Level Security (RLS)**: Cada tabla tiene policies que restrictan el acceso por `saloon_id` o `branch_id`.
-- **Verificación de identidad**: `auth.uid()` identifica al usuario autenticado; se compara con `saloon_id`/`branch_id` asignado.
+- **Row Level Security (RLS)**: Cada tabla tiene policies que restrictan el acceso por `salon_id` o `branch_id`.
+- **Verificación de identidad**: `auth.uid()` identifica al usuario autenticado; se compara con `salon_id`/`branch_id` asignado.
 - **No confiar en IDs del frontend**: Los IDs de peluquería enviados por el frontend no son prueba de autorización. Se debe verificar desde el backend mediante `auth.uid()` y relaciones en PostgreSQL.
 - **Múltiples sucursales por peluquería**: Una misma peluquería puede tener múltiples `branches`, cada una con su propio `branch_members` y configuración independiente.
+- **Un usuario puede pertenecer a varias peluquerías** mediante `salon_members`. Los roles asociados a una peluquería deben pertenecer a la membresía correspondiente (`salon_members`), no al perfil global (`profiles`).
 
 #### Asignaciones Independientes
 
-- Un usuario puede pertenecer a múltiples `saloons` mediante `salon_members`.
+- Un usuario puede pertenecer a múltiples `salons` mediante `salon_members`.
 - Un usuario puede tener roles diferentes en diferentes `branches` mediante `branch_members`.
-- Configuración independiente por `saloon`: precios, políticas de cancelación, requisitos de seña, horarios de atención.
+- Configuración independiente por `salon`: precios, políticas de cancelación, requisitos de seña, horarios de atención.
 
-#### Verificación de Membresías y Permisos
+#### Verificación de Membresías y Permisos (Conceptual)
 
-```sql
--- Example RLS policy for appointments table
-CREATE POLICY "Users can view own appointments"
-  ON appointments
-  FOR SELECT
-  TO authenticated
-  USING (
-    saloon_id = (SELECT saloon_id FROM saloon_members WHERE user_id = auth.uid())
-  );
+Las políticas verificarán memberships mediante `auth.uid()` y comprobaciones de existencia:
 
--- Example RLC policy for professionals
-CREATE POLICY "Users can view own branch professionals"
-  ON professionals
-  FOR SELECT
-  TO authenticated
-  USING (branch_id = (SELECT branch_id FROM branch_members WHERE user_id = auth.uid()));
-```
+- Los empleados solo tendrán acceso según su rol y asignación en `salon_members` o `branch_members`.
+- Los clientes autenticados solo podrán consultar sus propias reservas (basadas en su `user_id` y asignación a `salon`/`branch`).
+- Los invitados tendrán acceso controlado mediante operaciones específicas del backend (links temporales, verificación por cita).
+- **La pertenencia a una peluquería no otorga acceso indiscriminado a todos sus recursos.** Cada operación debe verificar la asignación específica del usuario.
+
+El SQL definitivo se diseñará durante las fases de base de datos y seguridad. Los ejemplos SQL completos con políticas RLS correctas que manejen múltiples pertenencias serán implementados en fases posteriores.
 
 ### Autenticación y Autorización
 
-#### Flujo de Autenticación
+#### Diferenciación de Conceptos
+
+- **Identidad**: `auth.uid()` identifica al usuario único en el sistema.
+- **Sesión**: El token JWT vigente queAuth.status mantiene la sesión activa.
+- **Membresía**: La asignación del usuario a una o varias peluquerías mediante `salon_members`/`branch_members`.
+- **Autorización**: La decisión del backend/PostgreSQL sobre qué recursos puede acceder cada usuario.
+
+#### Restricciones
+
+- **No almacenar roles globales de peluquería en `profiles`.** Los roles específicos de cada peluquería deben estar en `salon_members`.
+- **No describir la sesión JWT como un registro creado en `profiles`.** El profiles table contiene datos del usuario, no información de sesión técnica.
+- **Las rutas protegidas del frontend no sustituyen la autorización del backend.** El frontend puede ocultar elementos, pero la decisión final de acceso es del PostgreSQL RLS.
+- **No considerar el estado `admin` de React como mecanismo de seguridad.** El estado local de React no reemplaza las policies de RLS en la base de datos.
+
+#### Flujo de Autenticación (Conceptual)
 
 1. **Login**: Usuario ingresa email/password en formulario de login
-2. **Supabase Auth**: `supabase.auth.signInWithPassword()` verifica credenciales
-3. **Session creation**: Si exitoso, se crea sesión JWT en `auth.users` y `profiles` table
-4. **Session storage**: Token guardado en `localStorage` o `sessionStorage`
-5. **Estado en frontend**: `App.tsx` gestiona estado `admin` basado en rol del usuario autenticado
-6. **Protección de rutas**: Rutas admin verifican `auth.getSession()` antes de renderizar
+2. **Supabase Auth**: Verifica credenciales y crea sesión JWT
+3. **Session establishment**: El token se almacena en el cliente para llamadas subsiguientes
+4. **Verificación en cada petición**: El backend compara `auth.uid()` con las asignaciones en `salon_members`/`branch_members`
+5. **Acceso denegado por defecto**: Si no hay coincidencia en las políticas RLS, la operación falla
 
-#### Roles y Permisos
+### Reservas
 
-- **Roles definidos por membresía**: No roles hardcodeados en frontend, definidos en `profiles` o `salon_members` table
-- **Verificación desde backend**: `auth.uid()` + RLS policies en PostgreSQL
-- **No confiar en identificadores enviados por frontend**: El frontend puede enviar `saloon_id` pero debe verificarse desde `auth.uid()` en el backend
-- **Múltiples roles por usuario**: Un usuario puede tener rol diferente en diferentes salons/branches
+#### Operación Atómica y Disponibilidad
 
-#### Flujo de Reserva Transaccional
+- **La comprobación definitiva de disponibilidad y la inserción deben realizarse dentro de una operación atómica** (transacción PostgreSQL BEGIN/COMMIT/ROLLBACK).
+- **Contemplar restricciones de PostgreSQL que impidan solapamientos concurrentes** (ej. restricciones EXCLUDE en el horario de citas).
+- **No utilizar un campo general de disponibilidad del profesional** como sustituto de su agenda completa. La disponibilidad debe consultarse desde la agenda oficial, no desde un campo desnormalizado.
+- **No establecer duraciones de tokens, límites de solicitudes ni otras políticas** sin autorizaciónexpresa. Cualquier límite operativo debe definirse en documentación específica y no incorporarse implícitamente en la arquitectura.
+
+#### Flujo de Reserva Transaccional (Conceptual)
 
 ```
 PASO 1: Usuario selecciona servicio
-  → Validar servicio existe y está activo
+  → Validar servicio existe y está activo en el salon correspondiente
   → Guardar servicio seleccionado en estado local/temporal
 
 PASO 2: Usuario selecciona profesional
-  → Validar profesional está disponible en ese horario
-  → Verificar profesional pertenece a misma peluquería/sucursal
+  → Verificar profesional pertenece al mismo salon/sucursal seleccionado
   → Guardar profesional seleccionado en estado local/temporal
 
 PASO 3: Usuario selecciona fecha y horario
-  → Validar disponibilidad (no haya otra reserva superpuesta)
-  → Verificar horario dentro de atención al público
+  → Validar disponibilidad consultando la agenda del profesional
+  → Verificar horario dentro de atención al público del salon
   → Guardar fecha/hora seleccionada en estado local/temporal
 
 PASO 4: Crear reserva (operación transaccional)
-  → BEGIN transaction
-  → INSERT INTO appointments (saloon_id, branch_id, user_id, service_id, professional_id, time, status)
-  → UPDATE professionals SET availability = ... (si aplica)
+  → BEGIN transaction (PostgreSQL)
+  → INSERT INTO appointments (salon_id, branch_id, user_id, service_id, professional_id, time, status)
+  → Verificar restricciones de superposición con EXCLUDE o locking
   → COMMIT transaction
   → Return appointment confirmation con ID
-  → ENROLL: Si falla cualquiera, ROLLBACK total
+  → Si falla cualquiera: ROLLBACK total
 
 PASO 5: Confirmación al usuario
   → Mostrar confirmación con detalles (fecha, hora, servicio, profesional)
-  → Opción de confirmación por WhatsApp (fase posterior)
-  → Guardar en historial si usuario tiene cuenta
+  → Guardar en historial si usuario tiene cuenta y pertenencia verificada
 ```
+
+#### Cancelaciones y Reprogramaciones
+
+- Deben realizarse dentro de operaciones transaccionales similares
+- Verificar que el usuario tenga permiso sobre la reserva (misma asignación en `salon_members` o es el profesional asignado)
+- Actualizar el estado de la reserva y liberar el horario en la agenda
 
 ### Seguridad
 
 #### Principio de Mínimo Privilegio
 
-- Los usuarios solo pueden acceder a recursos que les corresponden por rol y asignación de saloon/branch
-- Las RLS policies son la fuente única de verdad para autorización
+- Los usuarios solo pueden acceder a recursos que les corresponden por rol y asignación de `salon_id`/`branch_id`
+- Las **RLS policies son la fuente única de verdad para autorización**
 - El frontend verifica permisos pero la decisión final es del backend/PostgreSQL
 
 #### Validaciones desde Servidor
 
 - **Precios**: Validar precios, descuentos y promociones desde el servidor antes de crear reserva o checkout
 - **Stock**: Verificar stock en tiempo real antes de confirmar compra de productos
-- **Disponibilidad**: Validar que el profesional esté disponible en el horario solicitado
-- **Superposiciones**: Impedir reservas overlapping even with concurrent requests mediante transacciones con locking
-
-#### Proteger Reservas Sin Cuenta
-
-- Permitir reservas de invitados sin requerir cuenta de usuario
-- Implementar limitaciones para prevenir abuso:
-  - Máximo X reservas por hora por IP/dispositivo
-  - Captcha o verificación en reservas de invitado
-  - Links temporales de confirmación (válidos 24h)
-  - No almacenar datos sensibles de tarjeta para reservas de invitado
-
-#### Consultas Seguras
-
-- **Crear reservas**: Siempre mediante operaciones transaccionales (BEGIN/COMMIT/ROLLBACK)
-- **Cancelar/reprogramar**: Verificar que el usuario tenga permiso sobre la reserva (mismo saloon_members o es el profesional asignado)
-- **Consultar reservas**: RLS policies determinan qué reservas ve cada usuario
-- **Modificar precios o políticas**: Solo desde panel admin con rol dueño/Administrador
+- **Disponibilidad**: Validar que el profesional esté disponible en el horario solicitado consultando la agenda
 
 ### Política de Datos Simulados
 
-#### Estado Actual (Fase 04.3)
+#### Estado Actual
 
 - Todos los datos provienen de `src/data.ts` con valores estáticos de demostración
-- `src/api/index.ts` no existe; componentes importan directamente de `./data`
-- Fallback automático: si no hay backend real, la app usa mocks por defecto
-- La transición de mock a real se logra cambiando `VITE_API_BASE_URL` en `.env.local`
+- `src/api/index.ts` no existe; componentes importan directamente desde `src/data.ts`
+- Los mocks se utilizan únicamente en entorno de desarrollo para fines de visualización
+- En producción, la aplicación debe conectar con backend real o mostrar estado de sin datos
 
 #### Cuando Exista Backend Real
 
 - `VITE_API_BASE_URL` definido con URL del backend (Supabase REST API)
-- Los hooks API consumen datos reales del backend
-- Los mocks quedan como fallback si la llamada al backend falla
-- Tipos TypeScript se generan desde el esquema SQL de Supabase
-- La estructura de datos permanece compatible para minimizar cambios en components
+- Los componentes consumen datos reales del backend mediante la capa API
+- Los datos mock quedan completamente excluidos del entorno production
+- Tipos TypeScript se actualizarán desde el esquema SQL de Supabase
+- La estructura de datos debe permanecer compatible para minimizar cambios en components
 
-#### Migración de Mock a Real
+### Alcance del MVP Operativo
 
-1. Definir esquema SQL en Supabase (tablas: services, professionals, products, appointments, etc.)
-2. Generar types TypeScript desde el esquema SQL
-3. Actualizar `src/api/index.ts` para apuntar a `VITE_API_BASE_URL`
-4. Probar que components no requieren cambios (misma interfaz de datos)
-5. Remover datos estáticos de `src/data.ts` o mantener como fallback
-6. Verificar que `pnpm build` y `pnpm dev` funcionen con datos reales
+El primer MVP operativo deberá incluir:
 
-### Alcance del MVP Inicial
+1. **Autenticación** - Flujo login/logout con Supabase Auth
+2. **Aislamiento multi-tenant** - Cada usuario asignado a uno o varios salons vía `salon_members`
+3. **Gestión de peluquerías** - CRUD básico de salons y configuración por tenant
+4. **Arquitectura preparada para sucursales** - Estructura con `saloons`, `branches`, `salon_members`, `branch_members`
+5. **Roles y permisos** - Definidos por membership en `salon_members`, no en profiles global
+6. **Servicios** - Catálogo de servicios de corte y barbería con precios y duraciones
+7. **Profesionales** - Listado de barberos con información de contacto y especialidad, asignados a branches
+8. **Horarios y disponibilidad** - Agenda oficial del profesional, validación de superposición
+9. **Reservas con cuenta y sin cuenta** - Flujo completo desde selección hasta confirmación
+10. **Cancelaciones y reprogramaciones** - Operaciones transaccionales con verificación de permisos
+11. **Agenda administrativa** - Vista de reservas del día, filtradas por rol y asignación
+12. **Gestión básica de clientes** - Perfil de usuario y historial de sus reservas
 
-El MVP inicial priorizará lo siguiente (en orden de importancia):
+### Fuera del MVP Operativo
 
-1. **Reservas** - Sistema completo de reservas en 3 pasos (servicio → profesional → horario)
-2. **Disponibilidad** - Profesionales con horarios y disponibilidad visibles
-3. **Profesionales** - Listado de barberos con información de contacto y especialidad
-4. **Servicios** - Catálogo de servicios de corte y barbería con precios y duraciones
-5. **Clientes** - Registro e historial de reservas para usuarios con cuenta
-6. **Administración** - Panel básico con vista de día,Estadísticas y gestión de reservas
+Los siguientes elementos se implementarán en fases posteriores:
 
-### Fuera del MVP Inicial
-
-Los siguientes elementos se incorporarán posteriormente:
-
-- **Comercio electrónico** - Tienda de productos con carrito y checkout (Fase 12)
-- **Mercado Pago** - Integración de pagos con señas y pago completo (Fase 12)
-- **Señas** - Pago anticipado configurable por peluquería (Fase posterior)
-- **WhatsApp** - Notificaciones automáticas de reservas y confirmaciones (Fase posterior)
-- **Comisiones profesionales** - Cálculo y distribución de comisiones a barberos (Fase posterior)
+- **Tienda y comercio electrónico** - Carrito, checkout, integración Mercado Pago (Fase 12+)
+- **Señas configurables** - Pago anticipado por reserva (Fase posterior)
+- **Notificaciones WhatsApp** - Confirmaciones y recordatorios automáticos (Fase posterior)
+- **Comisiones profesionales** - Cálculo y distribución a barberos (Fase posterior)
 - **Fidelización** - Programa de referidos y clientes frecuentes (Fase posterior)
-- **Múltiples sucursales** - Arquitectura multi-tenant completa con aislamiento de datos (Fase 08+)
-- **Panel admin completo** - Con autenticación, roles y configuración por tenant (Fase 09+)
-- **React Router** - Navegación profunda y rutas nombradas (Fase 06)
-- **TanStack Query** - Fetching, caching y refetch automático (Fase 06)
-- **Multi-tenant full** - Múltiples peluquerías independientes en misma app (Fase 08+)
 
-## Organización de Recursos
+**NOTA:** Las restricciones temporales de la Fase 04.3 han sido eliminadas de este documento. ARCHITECTURE.md describe la arquitectura del sistema, no instrucciones de ejecución de una fase específica.
 
-### Documentos Creados/Actualizados en Esta Fase
+### Organización de Recursos
+
+### Documentos Creados/Actualizados en Esta Fase (Fase 04.4)
 
 - `docs/PROJECT_CONTEXT.md` - Contexto general, objetivos y 10 decisiones funcionales
 - `docs/CURRENT_STATE.md` - Estado real del repositorio y funcionalidades verificadas
 - `docs/TECH_STACK.md` - Tecnologías instaladas y propuestas
-- `docs/ROADMAP.md` - Fases de desarrollo con criterios de aceptación
-- `docs/REQUIREMENTS.md` - Requerimientos funcionales, reglas de negocio y criterios de aceptación **(CREADO EN ESTA FASE)**
-- `docs/ARCHITECTURE.md` - Arquitectura general y organización modular **(CREADO EN ESTA FASE)**
+- `docs/ROADMAP.md` - Fases de desarrollo con criterios de aceptación actualizados
+- `docs/REQUIREMENTS.md` - Requerimientos funcionales, reglas de negocio y criterios de aceptación
+- `docs/ARCHITECTURE.md` - Arquitectura general y organización modular (corregido en Fase 04.4)
 
-### Archivos Modificados
+### Archivos Modificados (Fase 04.4)
 
-- `AGENTS.md` - Reglas permanentes actualizadas para fase actual
-- `CLAUDE.md` - Referencia a AGENTS.md
+- `AGENTS.md` - Reglas permanentes actualizadas con correcciones documentales
+- `CLAUDE.md` - Referencia a AGENTS.md como documentación principal
 
-### Archivos Autorizados para Modificar
+### Archivos Autorizados para Modificar (Fase 04.4)
 
 ```text
 AGENTS.md
@@ -322,10 +279,12 @@ CLAUDE.md
 docs/PROJECT_CONTEXT.md
 docs/CURRENT_STATE.md
 docs/TECH_STACK.md
-docs/ROADMAP.md
 docs/REQUIREMENTS.md
 docs/ARCHITECTURE.md
+docs/ROADMAP.md
 ```
+
+No modificar ningún otro archivo.
 
 ### Archivos No Tocar (Restricciones Estrictas)
 
@@ -343,8 +302,7 @@ docs/ARCHITECTURE.md
 - No refactorizar componentes existentes
 - No crear bases de datos
 - No configurar Supabase
-- No crear skills o servidores MCP
 - No realizar commits
 - No realizar push
 - Cambiar de rama
-- Avanzar a la Fase 05
+- Avanzar a la Fase 05 sin autorización explícita

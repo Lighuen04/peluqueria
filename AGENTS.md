@@ -6,25 +6,25 @@
 
 **Tecnologías existentes**: React 19, TypeScript 5.7, Vite 8, Tailwind CSS 4, pnpm, oxfmt.
 
-**Arquitectura objetivo**: Arquitectura modular por funcionalidades sobre React y Vite. Capa API con fallback a mocks. Sin backend real en esta fase. Datos simulados para desarrollo. Estructura preparada para futura integración con Supabase/PostgreSQL y arquitectura multi-tenant.
+**Arquitectura objetivo**: Arquitectura modular por funcionalidades sobre React y Vite. Datos importados directamente desde src/data.ts. Estructura preparada para futura integración con Supabase/PostgreSQL y arquitectura multi-tenant.
 
 **Ubicación de la documentación**: `docs/` — PROJECT_CONTEXT.md, CURRENT_STATE.md, TECH_STACK.md, ROADMAP.md, REQUIREMENTS.md, ARCHITECTURE.md.
 
-**Estado actual del desarrollo**: Fase 04.3 — Consolidación documental. Frontend restaurado desde Figma Make (commit f3ba7d3). Todos los datos son simulados/mock. No hay backend real, base de datos ni autenticación. Aplicación funcional con datos de demostración.
+**Estado actual del desarrollo**: Fase 04.4 — Correcciones documentales. Frontend restaurado desde Figma Make (commit f3ba7d3). Todos los datos son simulados/mock mediante src/data.ts. No hay backend real, base de datos ni autenticación. Aplicación funcional con datos de demostración.
 
 ---
 
 ## Reglas permanentes
 
 1. **Leer las instrucciones de la fase antes de modificar archivos.**
-2. **Modificar exclusivamente los archivos autorizados.** Solo AGENTS.md, CLAUDE.md, docs/PROJECT_CONTEXT.md, docs/CURRENT_STATE.md, docs/TECH_STACK.md, docs/ROADMAP.md, docs/REQUIREMENTS.md, docs/ARCHITECTURE.md están autorizados para modificarse en esta fase.
+2. **Modificar exclusivamente los archivos autorizados.** El alcance autorizado se definirá en cada prompt.
 3. **Las restricciones específicas de una fase no se convierten en prohibiciones permanentes.** Las limitaciones de la fase actual pueden revisarse en futuras etapas.
 4. **No modificar el diseño visual sin autorización.** Los colores, tipografías, imágenes, dimensiones y animaciones deben permanecer intactos salvo autorización expresa.
 5. **No eliminar funcionalidades existentes sin autorización.** Todas las funcionalidades del frontend restaurado deben mantenerse operativas.
 6. **No instalar dependencias sin autorización.** package.json y sus versiones deben permanecer sin cambios a menos que se autorice específicamente.
 7. **No inventar resultados de comandos.** Los resultados de git, ls, wc y demás comandos deben verificarse realidad, no inventarse.
 8. **No declarar que una compilación es exitosa si no fue ejecutada.** Verificar personalmente antes de informar estado.
-9. **No confundir una revisión manual con una comprobación de TypeScript.** Una lectura visual no sustituye `pnpm type-check` o compilación real.
+9. **No confundir una revisión manual con una comprobación de TypeScript.** Una lectura visual no sustituye `pnpm exec tsc --noEmit` o compilación real.
 10. **No avanzar automáticamente a la siguiente fase.** Cada fase debe completarse y verificarse antes de pasar a la siguiente.
 11. **No realizar commits ni push sin autorización.** Los commits deben seguir el flujo de trabajo habitual y requerir aprobación.
 12. **No ejecutar operaciones destructivas de Git.** Evitar `git reset --hard`, `git clean -fdx` u operaciones que pierdan historial.
@@ -72,42 +72,41 @@
 
 ## Consumo de datos
 
-Los componentes deben consumir datos mediante los hooks API, NO imports directos:
+Los componentes deben consumir datos importando directamente desde `src/data.ts`, NO mediante hooks API inexistentes:
 
 ```tsx
-// ✅ CORRECTO - Usar hooks creados en App.tsx
+// ✅ CORRECTO - Importar datos directamente desde src/data.ts
+import { services, professionals, formatARS } from './data';
+
+// ❌ INCORRECTO - Usar hooks que no existen
 import { useServiceData } from './App';
 const { data: services, isLoading } = useServiceData();
-
-// ❌ INCORRECTO - Importes directos a data (eliminado)
-import { services } from './data';
 ```
 
 ## Capa API
 
-El módulo `src/api/index.ts` provee todas las llamadas con fallback automático a datos mock. Si el backend no responde, usa automáticamente los datos simulados.
+El módulo `src/api/index.ts` **no existe actualmente**. Los componentes importan datos directamente desde `src/data.ts`. Cuando se implemente la capa API real en futuras fases, proporcionará llamadas a endpoints con fallback controlado.
 
 ## Comandos disponibles (package.json)
 
 ```bash
-pnpm dev      # Servidor de desarrollo Vite (puerto 8443 por defecto)
+pnpm dev      # Servidor de desarrollo Vite
 pnpm build    # Build de producción
-pnpm preview  # Preview de build de producción
-pnpm format   # Formatear código con oxfmt
+pnpm exec tsc --noEmit  # Verificación TypeScript sin emitir archivos
+pnpm run format   # Formatear código con oxfmt
 ```
 
 ## Hot reload
 
 - Los cambios en archivos `src/` se reflejan inmediatamente
-- Vite dev server está corriendo en `$PORT` (default 8443)
 - El usuario accede por el panel de preview
 
 ## Código quality
 
 - Usar comillas dobles para strings con apóstrofes (`"We're here"`)
 - Cerrar etiquetas JSX y balancear llaves
-- Exportar componentes como default exports
-- Formatear con `pnpm format` antes de commits
+- No establecer obligación de exportar componentes como default exports
+- Formatear con `pnpm run format` antes de commits
 
 ## Licensing
 
