@@ -24,11 +24,11 @@ export default function CartDrawer({ open, onClose, cart, changeQty, canAdd }: {
             <p className="text-xs text-black/50">{formatARS(p.price)}</p>
           </div>
           <div className="flex w-fit items-center border border-black/15">
-            <button onClick={() => changeQty(p, -1)} className="p-2">
+            <button onClick={() => changeQty(p, -1)} aria-label={`Quitar una unidad de ${p.name}`} className="p-2">
               <Icon name="minus" size={14} />
             </button>
             <span className="w-7 text-center text-xs">{cart[p.id]}</span>
-            <button onClick={() => changeQty(p, 1)} disabled={!canAdd(p)} className="p-2 disabled:cursor-not-allowed disabled:opacity-50">
+            <button onClick={() => changeQty(p, 1)} aria-label={`Agregar una unidad de ${p.name}`} disabled={!canAdd(p)} className="p-2 disabled:cursor-not-allowed disabled:opacity-50">
               <Icon name="plus" size={14} />
             </button>
           </div>
@@ -42,7 +42,7 @@ export default function CartDrawer({ open, onClose, cart, changeQty, canAdd }: {
       <aside className="flex h-full w-full max-w-[480px] flex-col bg-[#f4f0e8] p-6 md:p-9">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-4xl">Tu selección</h3>
-          <button onClick={onClose}><Icon name="close" /></button>
+          <button onClick={onClose} aria-label="Cerrar carrito"><Icon name="close" /></button>
         </div>
         <div className="mt-10 flex-1 space-y-5 overflow-y-auto">
           {emptyMessage}

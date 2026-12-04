@@ -30,7 +30,7 @@ pnpm run check
 git diff --check
 ```
 
-Ejecutá `pnpm test` para correr las pruebas unitarias una vez y `pnpm run test:watch` para trabajar en modo interactivo.
+Ejecutá `pnpm test` para correr las pruebas unitarias y de componentes una vez y `pnpm run test:watch` para trabajar en modo interactivo.
 
 Usá `pnpm run format:check` para diagnosticar diferencias de formato sin escribir archivos. El control de formato se ejecuta por separado mientras haya deuda previa. `pnpm run format` aplica el formato con Oxfmt.
 

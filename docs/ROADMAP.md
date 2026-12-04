@@ -187,7 +187,7 @@ La auditoría externa precedió a la integración en `main`. El commit `0de7585`
 | 06.1 — Entorno reproducible | Fijar Node y pnpm y verificar la instalación con lockfile congelado, TypeScript y build. | Verificada localmente |
 | 06.2 — Scripts de calidad e integración continua | Comprobaciones centralizadas y workflow con instalación reproducible. | Verificada localmente y en GitHub Actions. |
 | 06.3.1 — Vitest y pruebas unitarias | Configurar Vitest y cubrir la lógica del carrito y el formato monetario. | Verificada localmente |
-| 06.3.2 — React Testing Library y pruebas de componentes | Verificar el comportamiento de componentes con interacciones. | Pendiente |
+| 06.3.2 — React Testing Library y pruebas de componentes | Verificar carrito, reserva, encabezado, panel e integración del sitio en jsdom. | Verificada localmente |
 | 06.3.3 — Playwright y pruebas E2E | Comprobar recorridos del frontend en navegador. | Pendiente |
 | 06.3.4 — Referencia visual en escritorio y móvil | Registrar la apariencia de las pantallas de referencia. | Pendiente |
 | 06.3.5 — Integración de pruebas en CI | Incorporar al workflow las pruebas verificadas. | Pendiente |

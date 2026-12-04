@@ -33,13 +33,23 @@ React y React DOM se declaran como dependencias de ejecución. Las demás son de
 - `.github/workflows/ci.yml` usa Ubuntu 24.04, permisos de lectura, un máximo de 10 minutos y cancelación de ejecuciones obsoletas por rama o pull request. Resuelve Node desde `.nvmrc` y pnpm desde `packageManager`, comprueba ambas versiones, restaura la caché del almacén de pnpm y ejecuta `pnpm install --frozen-lockfile` y `pnpm run check`. El workflow solo realiza verificaciones y compilación, sin despliegue automático.
 - Las acciones están fijadas al SHA completo de sus publicaciones oficiales. [Checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [pnpm Action Setup v6.1.1](https://github.com/pnpm/action-setup/releases/tag/v6.1.1) y [Setup Node v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0).
 
-## Pruebas unitarias
+## Pruebas unitarias y de componentes
 
 Vitest se fija en `5.1.2`, versión estable que admite Node 24 y el Vite 8 del proyecto. Se verifican sus tipos con TypeScript 5.9.3. [Guía oficial de Vitest](https://vitest.dev/guide/). [Metadatos de Vitest 5.1.2](https://registry.npmjs.org/vitest/5.1.2).
 
-`vitest.config.ts` configura el entorno Node y descubre archivos `src/**/*.test.ts` con importaciones explícitas de la API de pruebas. La configuración se carga de forma independiente de Vite y Figma Make. TypeScript comprueba las pruebas junto con el código fuente e incluye expresamente la configuración de Vitest.
+`vitest.config.ts` configura el entorno Node y descubre archivos `src/**/*.test.ts` y `src/**/*.test.tsx` con importaciones explícitas de la API de pruebas. La configuración se carga de forma independiente de Vite y Figma Make. TypeScript comprueba las pruebas junto con el código fuente e incluye expresamente la configuración de Vitest.
 
 Usá `pnpm test` para ejecutar la suite una sola vez y `pnpm run test:watch` para trabajar de forma interactiva. Si Vitest detecta un entorno automatizado, usá `pnpm run test:watch --watch` para forzar la observación. La integración de la suite en CI está prevista para la Fase 06.3.5.
+
+Las pruebas de componentes se ubican junto a los módulos con el sufijo `.test.tsx`. `@vitest-environment jsdom` selecciona el DOM simulado solo para esas suites. La configuración añade el alias `@` hacia `src/`, transformación JSX automática y un setup con los matchers de jest-dom y limpieza después de cada prueba.
+
+| Paquete de pruebas | Versión declarada y resuelta | Uso |
+|---|---|---|
+| `@testing-library/react` | `16.3.3` | Render y limpieza de componentes React. |
+| `@testing-library/dom` | `10.4.2` | Consultas accesibles y dependencia par de React Testing Library y user-event. |
+| `@testing-library/user-event` | `14.6.13` | Interacciones de usuario. |
+| `@testing-library/jest-dom` | `8.0.0` | Matchers de DOM para Vitest. |
+| `jsdom` | `31.0.1` | Entorno DOM compatible con Node 24.23.0. |
 
 ## Figma Make e infraestructura
 

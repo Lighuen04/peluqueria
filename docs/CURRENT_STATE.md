@@ -39,8 +39,10 @@ La Fase 06.2 incorpora `pnpm run check` para los controles de TypeScript, declar
 Los scripts y la estructura YAML se verificaron localmente. La [primera ejecución en GitHub Actions](https://github.com/Lighuen04/peluqueria/actions/runs/47418911238) finalizó correctamente. Oxfmt detectó 23 archivos con diferencias antes de los cambios. El control de formato es un diagnóstico separado y queda fuera del workflow.
 
 
-## Pruebas unitarias
+## Pruebas unitarias y de componentes
 
 La Fase 06.3.1 incorpora Vitest para la lógica del carrito y el formato monetario en ARS. Las pruebas del carrito consumen las mismas funciones puras que el hook y cubren cantidades, stock, disponibilidad, contador e inmutabilidad. El formato monetario se comprueba sobre `formatARS`.
 
-La suite corre localmente con `pnpm test`. Las pruebas de componentes, la eliminación visual de filas, los recorridos E2E y la revisión visual quedan para las siguientes etapas. La suite se incorporará a GitHub Actions en la Fase 06.3.5.
+La Fase 06.3.2 agrega React Testing Library y jsdom para las pruebas `.test.tsx` y conserva Node para las unitarias. Las suites ejercitan el carrito con el hook real, el flujo simulado de reservas, el encabezado, el panel y la integración del catálogo con el carrito en `App`. La eliminación de un producto se verifica observando su fila en el DOM.
+
+La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 casos de componentes e integración pasaron en la verificación local. Las pruebas en jsdom comprueban el comportamiento del DOM. La presentación responsive y la referencia visual requieren un navegador. La confirmación de reserva sigue siendo simulada y la selección del período del panel conserva las citas de ejemplo. Los recorridos E2E, la referencia visual y la integración en CI quedan para las fases 06.3.3, 06.3.4 y 06.3.5.
