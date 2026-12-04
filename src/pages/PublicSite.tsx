@@ -1,16 +1,16 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import type { Service } from "@/types/domain";
-import type { Product } from "@/types/domain";
 
 import { useCart } from "@/features/cart/hooks/useCart";
 import { useSlideshow } from "@/hooks/useSlideshow";
+import { useGallery } from "@/hooks/useGallery";
 
 import {
-  appointments,
+
   gallery,
   heroSlides,
   products,
-  professionals,
+
   services,
   socialLinks,
 } from "@/mocks/data";
@@ -23,30 +23,13 @@ import SectionHeading from "../components/ui/SectionHeading";
 import BookingDrawer from "../features/appointments/components/BookingDrawer";
 import CartDrawer from "../features/cart/components/CartDrawer";
 
-type IconName =
-  | "arrow"
-  | "bag"
-  | "calendar"
-  | "chart"
-  | "check"
-  | "chevron"
-  | "close"
-  | "instagram"
-  | "menu"
-  | "minus"
-  | "plus"
-  | "search"
-  | "settings"
-  | "spark"
-  | "users"
-  | "whatsapp";
-
 function PublicSite({ onAdmin }: { onAdmin: () => void }) {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [initialService, setInitialService] = useState<Service | null>(null);
   const { cart, changeQty, cartCount } = useCart();
-  const { activeSlide, setActiveSlide, galleryProgress, setGalleryProgress, galleryRef, scrollGallery, updateGalleryProgress } = useSlideshow(heroSlides.length);
+  const { activeSlide } = useSlideshow(heroSlides.length);
+  const { galleryProgress, galleryRef, scrollGallery, updateGalleryProgress } = useGallery(heroSlides.length);
   const book = (service?: Service) => { setInitialService(service ?? null); setBookingOpen(true); };
   return <div>
     <Header onBooking={() => book()} onCart={() => setCartOpen(true)} cartCount={cartCount} onAdmin={onAdmin} />

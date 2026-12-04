@@ -1,4 +1,4 @@
-import { Product } from "@/types/domain";
+import type { Product } from "@/types/domain";
 import { useState } from "react";
 
 export function useCart() {

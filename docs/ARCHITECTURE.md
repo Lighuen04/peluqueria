@@ -32,7 +32,7 @@ docs/
 
 ### Datos Simulados
 
-- Actualmente `src/data.ts` contiene datos estáticos de demostración.
+- Actualmente `src/mocks/data.ts` contiene datos estáticos de demostración.
 - **No existe una capa API implementada** actualmente en el código fuente.
 - **No existe un mecanismo funcional** para alternar automáticamente entre API y mocks mediante `VITE_API_BASE_URL`.
 - Los mocks solo podrán utilizarse en un entorno de desarrollo o demostración explícita.
@@ -213,8 +213,8 @@ PASO 5: Confirmación al usuario
 
 #### Estado Actual
 
-- Todos los datos provienen de `src/data.ts` con valores estáticos de demostración
-- `src/api/index.ts` no existe; componentes importan directamente desde `src/data.ts`
+- Todos los datos provienen de `src/mocks/data.ts` con valores estáticos de demostración
+- `src/api/index.ts` no existe; componentes importan directamente desde las fuentes modulares (`src/types/domain.ts`, `src/mocks/data.ts`, `src/utils/format.ts`)
 - Los mocks se utilizan únicamente en entorno de desarrollo para fines de visualización
 - En producción, la aplicación debe conectar con backend real o mostrar estado de sin datos
 
@@ -233,7 +233,7 @@ El primer MVP operativo deberá incluir:
 1. **Autenticación** - Flujo login/logout con Supabase Auth
 2. **Aislamiento multi-tenant** - Cada usuario asignado a uno o varios salons vía `salon_members`
 3. **Gestión de peluquerías** - CRUD básico de salons y configuración por tenant
-4. **Arquitectura preparada para sucursales** - Estructura con `saloons`, `branches`, `salon_members`, `branch_members`
+4. **Arquitectura preparada para sucursales** - Estructura con `salons`, `branches`, `salon_members`, `branch_members`
 5. **Roles y permisos** - Definidos por membership en `salon_members`, no en profiles global
 6. **Servicios** - Catálogo de servicios de corte y barbería con precios y duraciones
 7. **Profesionales** - Listado de barberos con información de contacto y especialidad, asignados a branches

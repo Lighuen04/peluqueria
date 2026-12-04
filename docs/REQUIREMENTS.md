@@ -43,7 +43,7 @@
 | NF-07 | Separación demo/producción | Estructura definida para distinguir entre modo desarrollo con datos simulados y modo producción con conexión real. |
 | NF-08 | SEO | Elementos meta (title, description) adecuados para cada página pública. |
 | NF-09 | Internacionalización | Estructura preparada para añadir nuevos idiomas en fases futuras. |
-| NF-09 | Manejo seguro de errores | Estructura definida para distinguir entre modo desarrollo con datos simulados y modo producción con conexión real. |
+| NF-10 | Manejo seguro de errores | Estructura definida para distinguir entre modo desarrollo con datos simulados y modo producción con conexión real. |
 
 ## Roles y Permisos Preliminares
 

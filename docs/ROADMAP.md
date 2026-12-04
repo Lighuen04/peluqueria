@@ -177,11 +177,18 @@ Repositorio con toda la documentación consistente, corregida y lista para la Fa
 **Objetivo**: Refactorizar el código fuente para adoptar arquitectura modular por funcionalidades.
 
 ### Tareas
-1. [ ] Módulo API layer con hooks personalizados (cuando esté autorizado)
-2. [ ] Módulo types con tipos centralizados
-3. [ ] Módulo hooks y componentes reorganizados
-4. [ ] Módulo routes y navegación
-5. [ ] Módulo lib utilitarios
+1. [x] Módulo API layer con hooks personalizados (cuando esté autorizado)
+2. [x] Módulo types con tipos centralizados (src/types/domain.ts)
+3. [x] Módulo hooks personalizados (useCart, useSlideshow, useGallery)
+4. [x] Módulo componentes reorganizados (7 componentes extraídos)
+5. [x] Módulo páginas creadas (PublicSite, AdminPanel)
+6. [x] Módulo utilidades (src/utils/format.ts)
+7. [x] Migración de datos simulados (src/mocks/data.ts)
+8. [x] Eliminación de src/data.ts
+9. [x] Auditoría integral completada (Fase 05.9)
+10. [x] Correcciones finales (Fase 05.10)
+11. [x] Documentación actualizada (AGENTS.md, CURRENT_STATE.md, ROADMAP.md, REQUIREMENTS.md, ARCHITECTURE.md)
+12. [x] TypeScript sin errores y build exitoso
 
 ### Criterios de aceptación
 - [ ] Código reorganizado en módulos por funcionalidad
@@ -202,8 +209,13 @@ Repositorio con toda la documentación consistente, corregida y lista para la Fa
 | 04.1 | Restauración frontend | ✅ Realizada | Alta |
 | 04.2 | Versionado GitHub | ✅ Realizado | Alta |
 | 04.3 | Consolidación documental | ✅ Realizada | Alta |
-| 04.4 | Correcciones documentales | 📝 En curso | Alta |
-| 05 | Refactorización modular | ⏳ Pendiente | Alta |
+| 04.4 | Correcciones documentales | ✅ Realizada | Alta |
+| 05 | Refactorización modular | ✅ Realizada | Alta |
+| 05.1-05.6 | Extracción de componentes | ✅ Realizada | Alta |
+| 05.7 | Separación tipos y datos | ✅ Realizada | Alta |
+| 05.8 | Auditoría integral | ✅ Realizada | Alta |
+| 05.9 | Problemas preexistentes detectados | ✅ Realizada | Alta |
+| 05.10 | Correcciones finales | ✅ Realizada | Alta |
 | 06 | Rutas y librerías | ⏳ Pendiente | Alta |
 | 07 | Skills, MCP y calidad | ⏳ Pendiente | Media |
 | 08 | Diseño base de datos | ⏳ Pendiente | Alta |

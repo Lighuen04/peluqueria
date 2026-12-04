@@ -1,4 +1,3 @@
-import React from "react";
 import Icon from "./Icon";
 
 export default function SectionHeading({ eyebrow, title, action }: { eyebrow: string; title: string; action?: string }) {

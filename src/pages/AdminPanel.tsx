@@ -1,18 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
-import type { Service } from "@/types/domain";
-import type { Product } from "@/types/domain";
+import { useState } from "react";
 
 import {
   appointments,
-  gallery,
-  heroSlides,
   products,
-  professionals,
-  services,
-  socialLinks,
 } from "@/mocks/data";
 
-import { formatARS } from "@/utils/format";
 import Icon from "@/components/ui/Icon";
 
 type IconName =
@@ -40,7 +32,6 @@ function AdminPanel({ onExit }: { onExit: () => void }) {
     ["Resumen", "chart"], ["Agenda", "calendar"], ["Clientes", "users"], ["Servicios", "spark"], ["Productos", "bag"], ["Configuración", "settings"],
   ] as [string, IconName][];
   const confirmed = appointments.filter((a) => a.status === "Confirmado").length;
-  const revenue = useMemo(() => services[1].price * 4 + services[0].price * 7, []);
   return <div className="min-h-screen bg-[#eeebe4] text-[#1d1d1b]">
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-[240px] flex-col bg-[#211f1d] px-5 py-7 text-white md:flex"><button onClick={onExit} className="mb-12 text-left font-display text-2xl">Casa Alba <span className="text-sm text-white/40">/ equipo</span></button><nav className="space-y-1">{nav.map(([item, icon]) => <button key={item} onClick={() => setActive(item)} className={`flex w-full items-center gap-3 rounded-md px-4 py-3 text-sm transition ${active === item ? "bg-white text-black" : "text-white/55 hover:text-white"}`}><Icon name={icon} size={18} />{item}</button>)}</nav><div className="mt-auto border-t border-white/10 pt-5"><div className="flex items-center gap-3"><div className="grid h-9 w-9 place-items-center rounded-full bg-[#a9b49f] text-xs text-black">LV</div><div><p className="text-xs">León Valdés</p><p className="text-[10px] text-white/40">Administrador</p></div></div><button onClick={onExit} className="mt-5 text-[10px] uppercase tracking-[.14em] text-white/45">Ver sitio público</button></div></aside>
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-black/10 bg-[#eeebe4]/90 px-5 backdrop-blur md:ml-[240px] md:px-8"><div className="flex items-center gap-3"><button className="md:hidden"><Icon name="menu" /></button><span className="text-sm font-medium">{active}</span></div><div className="flex items-center gap-3"><button className="hidden items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs sm:flex"><Icon name="search" size={15} /> Buscar</button><button className="grid h-9 w-9 place-items-center rounded-full bg-[#651e2b] text-xs text-white">MV</button></div></header>

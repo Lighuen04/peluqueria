@@ -6,11 +6,11 @@
 
 **Tecnologías existentes**: React 19, TypeScript 5.7, Vite 8, Tailwind CSS 4, pnpm, oxfmt.
 
-**Arquitectura objetivo**: Arquitectura modular por funcionalidades sobre React y Vite. Datos importados directamente desde src/data.ts. Estructura preparada para futura integración con Supabase/PostgreSQL y arquitectura multi-tenant.
+**Arquitectura objetivo**: Arquitectura modular por funcionalidades sobre React y Vite. Tipos en `src/types/domain.ts`, datos simulados en `src/mocks/data.ts`, utilidades en `src/utils/format.ts`, componentes en `src/components/`, páginas en `src/pages/`, hooks compartidos en `src/hooks/` y funcionalidades específicas en `src/features/`. Preparada para futura integración con Supabase/PostgreSQL y arquitectura multi-tenant.
 
 **Ubicación de la documentación**: `docs/` — PROJECT_CONTEXT.md, CURRENT_STATE.md, TECH_STACK.md, ROADMAP.md, REQUIREMENTS.md, ARCHITECTURE.md.
 
-**Estado actual del desarrollo**: Fase 04.4 — Correcciones documentales. Frontend restaurado desde Figma Make (commit f3ba7d3). Todos los datos son simulados/mock mediante src/data.ts. No hay backend real, base de datos ni autenticación. Aplicación funcional con datos de demostración.
+**Estado actual del desarrollo**: Fase 05.10 — Correcciones finales de auditoría. Frontend refactorizado con separación de preocupaciones: componentes extraídos a archivos modulares, tipos en `src/types/domain.ts`, datos simulados en `src/mocks/data.ts`, hooks personalizados en `src/hooks/` y utilidades en `src/utils/`. No hay backend real, base de datos ni autenticación. Datos simulados solo para entornos de demostración o desarrollo identificados explícitamente.
 
 ---
 
@@ -72,20 +72,22 @@
 
 ## Consumo de datos
 
-Los componentes deben consumir datos importando directamente desde `src/data.ts`, NO mediante hooks API inexistentes:
+Los componentes deben consumir datos importando directamente desde las fuentes modulares:
 
 ```tsx
-// ✅ CORRECTO - Importar datos directamente desde src/data.ts
-import { services, professionals, formatARS } from './data';
+// ✅ CORRECTO - Importar tipos desde src/types/domain.ts
+import type { Service } from "./types/domain";
 
-// ❌ INCORRECTO - Usar hooks que no existen
-import { useServiceData } from './App';
-const { data: services, isLoading } = useServiceData();
+// ✅ CORRECTO - Importar datos simulados desde src/mocks/data.ts
+import { services, products } from "./mocks/data";
+
+// ✅ CORRECTO - Importar utilidades desde src/utils/format.ts
+import { formatARS } from "./utils/format";
 ```
 
 ## Capa API
 
-El módulo `src/api/index.ts` **no existe actualmente**. Los componentes importan datos directamente desde `src/data.ts`. Cuando se implemente la capa API real en futuras fases, proporcionará llamadas a endpoints con fallback controlado.
+El módulo `src/api/index.ts` **no existe actualmente**. Los componentes importan datos directamente desde las fuentes modulares (`src/types/domain.ts`, `src/mocks/data.ts`, `src/utils/format.ts`). Cuando se implemente la capa API real en futuras fases, proporcionará llamadas a endpoints con fallback controlado.
 
 ## Comandos disponibles (package.json)
 

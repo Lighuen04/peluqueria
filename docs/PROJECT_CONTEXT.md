@@ -71,7 +71,7 @@ Una aplicación compartida por múltiples peluquerías con configuración indepe
 | Categoría | Descripción |
 |-----------|-------------|
 | Frontend | Restaurado desde Figma Make (commit f3ba7d3) |
-| Datos | Todos simulados/mock (`src/data.ts`) |
+| Datos | Todos simulados/mock (`src/mocks/data.ts`) |
 | Backend | No existe |
 | Autenticación | No existe |
 | Base de datos | No existe |
@@ -82,7 +82,7 @@ Una aplicación compartida por múltiples peluquerías con configuración indepe
 
 ## Poblado de Datos
 
-Datos de demostración en `src/data.ts`:
+Datos de demostración en `src/mocks/data.ts`:
 - 3 servicios de barbería (Corte signature, Corte + barba, Ritual de barba)
 - 2 profesionales (León Valdés, Franco Salvatierra)
 - 4 productos de cuidado capilar
