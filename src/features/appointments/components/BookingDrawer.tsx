@@ -1,6 +1,13 @@
 import React from "react";
 import Icon from "../../../components/ui/Icon";
-import { services, professionals, formatARS, Service } from "../../../data";
+import type { Service } from "../../../types/domain";
+
+import {
+  services,
+  professionals,
+} from "../../../mocks/data";
+
+import { formatARS } from "../../../utils/format";
 
 export default function BookingDrawer({ open, onClose, initialService }: { open: boolean; onClose: () => void; initialService: Service | null }) {
   const [step, setStep] = React.useState(1);

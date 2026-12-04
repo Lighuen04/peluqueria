@@ -1,6 +1,10 @@
 import React from "react";
 import Icon from "../../../components/ui/Icon";
-import { products, formatARS, Product } from "../../../data";
+import type { Product } from "../../../types/domain";
+
+import { products } from "../../../mocks/data";
+
+import { formatARS } from "../../../utils/format";
 
 export default function CartDrawer({ open, onClose, cart, changeQty }: { open: boolean; onClose: () => void; cart: Record<number, number>; changeQty: (product: Product, delta: number) => void }) {
   if (!open) return null;

@@ -1,16 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import type { Service } from "@/types/domain";
+import type { Product } from "@/types/domain";
+
 import {
   appointments,
-  formatARS,
   gallery,
   heroSlides,
   products,
   professionals,
   services,
   socialLinks,
-  type Product,
-  type Service,
-} from "@/data";
+} from "@/mocks/data";
+
+import { formatARS } from "@/utils/format";
 
 import Icon from "../components/ui/Icon";
 import Header from "../components/layout/Header";

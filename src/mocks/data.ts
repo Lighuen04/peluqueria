@@ -1,35 +1,4 @@
-export type Service = {
-  id: number;
-  name: string;
-  category: string;
-  price: number;
-  duration: string;
-  description: string;
-  image: string;
-};
-
-export type Professional = {
-  id: number;
-  name: string;
-  role: string;
-  specialty: string;
-  image?: string;
-  emoji: string;
-  available: string;
-};
-
-export type HeroSlide = {
-  image: string;
-};
-
-export type Product = {
-  id: number;
-  name: string;
-  category: string;
-  price: number;
-  stock: number;
-  image: string;
-};
+import type { Service, Professional, HeroSlide, Product } from "../types/domain";
 
 export const services: Service[] = [
   {
@@ -145,6 +114,3 @@ export const socialLinks = {
   instagram: "https://www.instagram.com/casaalba/",
   whatsapp: "https://wa.me/5491148210021",
 };
-
-export const formatARS = (value: number) =>
-  new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(value);

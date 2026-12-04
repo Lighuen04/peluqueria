@@ -1,5 +1,18 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { appointments, formatARS, products, services, type Product, type Service } from "@/data";
+import type { Service } from "@/types/domain";
+import type { Product } from "@/types/domain";
+
+import {
+  appointments,
+  gallery,
+  heroSlides,
+  products,
+  professionals,
+  services,
+  socialLinks,
+} from "@/mocks/data";
+
+import { formatARS } from "@/utils/format";
 import Icon from "@/components/ui/Icon";
 
 type IconName =
