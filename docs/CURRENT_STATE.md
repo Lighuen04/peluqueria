@@ -36,4 +36,11 @@ La Fase 06.1 fija Node.js 24.23.0 mediante `.nvmrc` y pnpm 10.34.9 mediante `pac
 
 La Fase 06.2 incorpora `pnpm run check` para los controles de TypeScript, declaraciones sin uso y compilación. El workflow de GitHub Actions usa las versiones fijadas en el repositorio y una instalación con lockfile congelado. Se activa con pushes a `main` y `feat/frontend-infrastructure`, pull requests dirigidos a `main` y ejecución manual. El flujo termina con las comprobaciones del frontend, sin despliegue.
 
-Los scripts y la estructura YAML se verificaron localmente. La primera ejecución en GitHub Actions queda pendiente de publicar el workflow. Oxfmt detectó 23 archivos con diferencias antes de los cambios. El control de formato es un diagnóstico separado y queda fuera del workflow.
+Los scripts y la estructura YAML se verificaron localmente. La [primera ejecución en GitHub Actions](https://github.com/Lighuen04/peluqueria/actions/runs/47418911238) finalizó correctamente. Oxfmt detectó 23 archivos con diferencias antes de los cambios. El control de formato es un diagnóstico separado y queda fuera del workflow.
+
+
+## Pruebas unitarias
+
+La Fase 06.3.1 incorpora Vitest para la lógica del carrito y el formato monetario en ARS. Las pruebas del carrito consumen las mismas funciones puras que el hook y cubren cantidades, stock, disponibilidad, contador e inmutabilidad. El formato monetario se comprueba sobre `formatARS`.
+
+La suite corre localmente con `pnpm test`. Las pruebas de componentes, la eliminación visual de filas, los recorridos E2E y la revisión visual quedan para las siguientes etapas. La suite se incorporará a GitHub Actions en la Fase 06.3.5.

@@ -18,6 +18,7 @@
 | `@vitejs/plugin-react` | `^6.0.0` | `6.0.1` |
 | Tailwind CSS | `^4.0.0` | `4.2.2` |
 | `@tailwindcss/vite` | `^4.0.0` | `4.2.2` |
+| Vitest | `5.1.2` | `5.1.2` |
 | oxfmt | `^0.76.0` | `0.76.0` |
 | `@types/node` | `^22.0.0` | `22.19.17` |
 | `@types/react` | `^19.0.0` | `19.2.14` |
@@ -32,6 +33,14 @@ React y React DOM se declaran como dependencias de ejecución. Las demás son de
 - `.github/workflows/ci.yml` usa Ubuntu 24.04, permisos de lectura, un máximo de 10 minutos y cancelación de ejecuciones obsoletas por rama o pull request. Resuelve Node desde `.nvmrc` y pnpm desde `packageManager`, comprueba ambas versiones, restaura la caché del almacén de pnpm y ejecuta `pnpm install --frozen-lockfile` y `pnpm run check`. El workflow solo realiza verificaciones y compilación, sin despliegue automático.
 - Las acciones están fijadas al SHA completo de sus publicaciones oficiales. [Checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [pnpm Action Setup v6.1.1](https://github.com/pnpm/action-setup/releases/tag/v6.1.1) y [Setup Node v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0).
 
+## Pruebas unitarias
+
+Vitest se fija en `5.1.2`, versión estable que admite Node 24 y el Vite 8 del proyecto. Se verifican sus tipos con TypeScript 5.9.3. [Guía oficial de Vitest](https://vitest.dev/guide/). [Metadatos de Vitest 5.1.2](https://registry.npmjs.org/vitest/5.1.2).
+
+`vitest.config.ts` configura el entorno Node y descubre archivos `src/**/*.test.ts` con importaciones explícitas de la API de pruebas. La configuración se carga de forma independiente de Vite y Figma Make. TypeScript comprueba las pruebas junto con el código fuente e incluye expresamente la configuración de Vitest.
+
+Usá `pnpm test` para ejecutar la suite una sola vez y `pnpm run test:watch` para trabajar de forma interactiva. Si Vitest detecta un entorno automatizado, usá `pnpm run test:watch --watch` para forzar la observación. La integración de la suite en CI está prevista para la Fase 06.3.5.
+
 ## Figma Make e infraestructura
 
 - `vite.config.ts` usa los paquetes de React y Tailwind y declara siete plugins locales de Make. `figma-site-configuration` genera metadatos y robots. `figma-public-dir-sync`, `figma-error-overlay-replay`, `figma-missed-update-reload`, `figma-react-refresh-boundary-fallback` y `figma-make-kit` atienden el entorno de desarrollo. `figma-linked-package-sourcemaps` ajusta los mapas de paquetes enlazados. Son funciones de la configuración, sin paquetes npm de Make separados.
@@ -44,4 +53,4 @@ React y React DOM se declaran como dependencias de ejecución. Las demás son de
 
 ## Propuestas futuras
 
-React Router y TanStack Query se evaluarán en la Fase 06. Supabase/PostgreSQL y Supabase Auth corresponden a diseño de base de datos y backend. Zod y React Hook Form se evaluarán en la Fase 06.8 para validación y formularios. Mercado Pago, WhatsApp, Vitest, Playwright y el alojamiento definitivo corresponden a etapas posteriores o requieren aprobación específica.
+React Router y TanStack Query se evaluarán en la Fase 06. Supabase/PostgreSQL y Supabase Auth corresponden a diseño de base de datos y backend. Zod y React Hook Form se evaluarán en la Fase 06.8 para validación y formularios. Mercado Pago, WhatsApp, Playwright y el alojamiento definitivo corresponden a etapas posteriores o requieren aprobación específica.

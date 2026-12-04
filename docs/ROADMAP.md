@@ -185,8 +185,12 @@ La auditoría externa precedió a la integración en `main`. El commit `0de7585`
 | Etapa | Alcance | Estado |
 |---|---|---|
 | 06.1 — Entorno reproducible | Fijar Node y pnpm y verificar la instalación con lockfile congelado, TypeScript y build. | Verificada localmente |
-| 06.2 — Scripts de calidad e integración continua | Comprobaciones centralizadas y workflow con instalación reproducible. | Verificada localmente. Primera ejecución remota pendiente. |
-| 06.3 — Pruebas automatizadas y referencia visual | Incorporar pruebas de humo y registrar el comportamiento y la apariencia en escritorio y móvil. | Pendiente |
+| 06.2 — Scripts de calidad e integración continua | Comprobaciones centralizadas y workflow con instalación reproducible. | Verificada localmente y en GitHub Actions. |
+| 06.3.1 — Vitest y pruebas unitarias | Configurar Vitest y cubrir la lógica del carrito y el formato monetario. | Verificada localmente |
+| 06.3.2 — React Testing Library y pruebas de componentes | Verificar el comportamiento de componentes con interacciones. | Pendiente |
+| 06.3.3 — Playwright y pruebas E2E | Comprobar recorridos del frontend en navegador. | Pendiente |
+| 06.3.4 — Referencia visual en escritorio y móvil | Registrar la apariencia de las pantallas de referencia. | Pendiente |
+| 06.3.5 — Integración de pruebas en CI | Incorporar al workflow las pruebas verificadas. | Pendiente |
 | 06.4 — Migración de metadatos y recursos estáticos | Migrar título, idioma, descripción, favicon, Open Graph e indexación. Verificar las rutas de recursos y la base de publicación. | Pendiente |
 | 06.5 — Independización de Figma Make | Verificar la paridad de build y preview con Vite estándar antes de retirar la configuración de Make. | Pendiente |
 | 06.6 — React Router | Incorporar rutas y preservar enlaces y flujos existentes. | Pendiente |
