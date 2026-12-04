@@ -33,31 +33,8 @@ type IconName =
   | "users"
   | "whatsapp";
 
-function Header({ onBooking, onCart, cartCount, onAdmin }: { onBooking: () => void; onCart: () => void; cartCount: number; onAdmin: () => void }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-black/10 bg-[#f1ede4]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 md:px-10">
-        <a href="#" className="font-display text-[25px] tracking-[-.04em]">Casa Alba</a>
-        <nav className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[.14em] lg:flex">
-          <a href="#servicios">Servicios</a><a href="#productos">Productos</a><a href="#galeria">Galería</a><a href="#contacto">Visitanos</a>
-        </nav>
-        <div className="flex items-center gap-2">
-          <button onClick={onAdmin} className="hidden rounded-full px-3 py-2 text-[11px] uppercase tracking-[.12em] text-black/60 md:block">Panel</button>
-          <button onClick={onCart} className="relative grid h-10 w-10 place-items-center rounded-full border border-black/15" aria-label="Abrir carrito">
-            <Icon name="bag" size={18} />{cartCount > 0 && <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-[#651e2b] text-[10px] text-white">{cartCount}</span>}
-          </button>
-          <button onClick={onBooking} className="hidden bg-[#171717] px-5 py-3 text-[11px] font-medium uppercase tracking-[.13em] text-white sm:block">Reservar</button>
-          <button onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center lg:hidden" aria-label="Abrir menú"><Icon name={open ? "close" : "menu"} /></button>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function SectionHeading({ eyebrow, title, action }: { eyebrow: string; title: string; action?: string }) {
-  return <div className="mb-10 flex items-end justify-between gap-5"><div><p className="mb-3 text-[10px] font-semibold uppercase tracking-[.22em] text-[#651e2b]">{eyebrow}</p><h2 className="font-display max-w-3xl text-[clamp(2.6rem,5vw,5.4rem)] leading-[.9] tracking-[-.045em]">{title}</h2></div>{action && <button className="hidden items-center gap-3 border-b border-black pb-1 text-[11px] uppercase tracking-[.15em] md:flex">{action}<Icon name="arrow" size={16} /></button>}</div>;
-}
+import Header from "./components/layout/Header";
+import SectionHeading from "./components/ui/SectionHeading";
 
 function BookingDrawer({ open, onClose, initialService }: { open: boolean; onClose: () => void; initialService: Service | null }) {
   const [step, setStep] = useState(1);
