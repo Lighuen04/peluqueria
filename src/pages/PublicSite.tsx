@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { Service } from "@/types/domain";
 import type { Product } from "@/types/domain";
 
+import { useCart } from "@/features/cart/hooks/useCart";
+import { useSlideshow } from "@/hooks/useSlideshow";
+
 import {
   appointments,
   gallery,
@@ -42,28 +45,9 @@ function PublicSite({ onAdmin }: { onAdmin: () => void }) {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [initialService, setInitialService] = useState<Service | null>(null);
-  const [cart, setCart] = useState<Record<number, number>>({});
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [galleryProgress, setGalleryProgress] = useState(0);
-  const galleryRef = useRef<HTMLDivElement>(null);
-  const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
+  const { cart, changeQty, cartCount } = useCart();
+  const { activeSlide, setActiveSlide, galleryProgress, setGalleryProgress, galleryRef, scrollGallery, updateGalleryProgress } = useSlideshow(heroSlides.length);
   const book = (service?: Service) => { setInitialService(service ?? null); setBookingOpen(true); };
-  const changeQty = (product: Product, delta: number) => setCart((current) => ({ ...current, [product.id]: Math.max(0, (current[product.id] ?? 0) + delta) }));
-  const scrollGallery = (direction: -1 | 1) => {
-    const container = galleryRef.current;
-    if (!container) return;
-    container.scrollBy({ left: direction * container.clientWidth * 0.82, behavior: "smooth" });
-  };
-  const updateGalleryProgress = () => {
-    const container = galleryRef.current;
-    if (!container) return;
-    const maxScroll = container.scrollWidth - container.clientWidth;
-    setGalleryProgress(maxScroll > 0 ? container.scrollLeft / maxScroll : 0);
-  };
-  useEffect(() => {
-    const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % heroSlides.length), 5500);
-    return () => window.clearInterval(timer);
-  }, []);
   return <div>
     <Header onBooking={() => book()} onCart={() => setCartOpen(true)} cartCount={cartCount} onAdmin={onAdmin} />
     <main>
