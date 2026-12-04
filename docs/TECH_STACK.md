@@ -25,11 +25,18 @@
 
 React y React DOM se declaran como dependencias de ejecución. Las demás son de desarrollo. TypeScript usa `strict`, objetivo ES2020 y resolución `bundler`. Vite 8.1.7 admite Node `^20.19.0 || >=22.12.0`, incluido Node 24.23.0.
 
+## Calidad e integración continua
+
+- `pnpm run check` ejecuta `typecheck`, `typecheck:unused` y `build` en ese orden. Los dos controles de TypeScript también se pueden ejecutar por separado.
+- `pnpm run format:check` usa `oxfmt --check` para informar diferencias sin escribir archivos. La deuda de formato preexistente queda fuera del control bloqueante de CI.
+- `.github/workflows/ci.yml` usa Ubuntu 24.04, permisos de lectura, un máximo de 10 minutos y cancelación de ejecuciones obsoletas por rama o pull request. Resuelve Node desde `.nvmrc` y pnpm desde `packageManager`, comprueba ambas versiones, restaura la caché del almacén de pnpm y ejecuta `pnpm install --frozen-lockfile` y `pnpm run check`. El workflow solo realiza verificaciones y compilación, sin despliegue automático.
+- Las acciones están fijadas al SHA completo de sus publicaciones oficiales. [Checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [pnpm Action Setup v6.1.1](https://github.com/pnpm/action-setup/releases/tag/v6.1.1) y [Setup Node v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0).
+
 ## Figma Make e infraestructura
 
 - `vite.config.ts` usa los paquetes de React y Tailwind y declara siete plugins locales de Make. `figma-site-configuration` genera metadatos y robots. `figma-public-dir-sync`, `figma-error-overlay-replay`, `figma-missed-update-reload`, `figma-react-refresh-boundary-fallback` y `figma-make-kit` atienden el entorno de desarrollo. `figma-linked-package-sourcemaps` ajusta los mapas de paquetes enlazados. Son funciones de la configuración, sin paquetes npm de Make separados.
 - `.figma/make/` contiene configuración de reinicio, publicación estática y metadatos, además de scripts de instalación, desarrollo, formato, análisis, publicación, preview y servidor de lenguaje. Análisis y publicación requieren herramientas externas de Figma. El servidor de lenguaje invoca `@vtsls/language-server` vía `pnpm dlx`. El script de instalación de Make usa `--no-frozen-lockfile`.
-- Los scripts del manifest son `dev`, `build`, `preview` y `format`. El build de Vite puede generar un bundle ante errores de tipos, por lo que TypeScript se ejecuta por separado.
+- El build de Vite puede generar un bundle ante errores de tipos. El script `check` ejecuta TypeScript antes de compilar.
 - `index.html` usa marcadores que completa el plugin con `.figma/make/site.json`. El bundle genera descripción, favicon, metadatos Open Graph de título y descripción, `noindex, nofollow` y `robots.txt`. Los valores predeterminados de título e idioma son `Figma Make App` y `en`. El build con modo `development` emite mapas inline.
 - `public/` contiene el favicon y dos PNG. El hero usa `/images/corte-editorial.png` con ruta absoluta. `hero-salon.png` carece de referencias en el código actual. El frontend también depende de imágenes externas y Google Fonts. La ruta absoluta requiere comprobación si el sitio se publica en un subdirectorio.
 - Vite lee del proceso `FIGMA_PUBLIC_URL` para la base y `FIGMA_DEV_SERVER_HOST` y `PORT` para host y puerto. Los valores por defecto son base `/`, host `0.0.0.0` y puerto `8443`. El ejemplo menciona otro puerto y una URL de API comentada. El código no carga ese ejemplo ni consume `VITE_API_BASE_URL`.

@@ -1,0 +1,54 @@
+name: Integración continua
+
+on:
+  push:
+    branches:
+      - main
+      - feat/frontend-infrastructure
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Verificar frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configurar pnpm desde packageManager
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Configurar Node y caché de pnpm
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Verificar versiones
+        run: |
+          node_version="$(node --version)"
+          pnpm_version="$(pnpm --version)"
+          echo "Node.js: $node_version"
+          echo "pnpm: $pnpm_version"
+          test "$node_version" = "v$(cat .nvmrc)"
+          test "pnpm@$pnpm_version" = "$(node -p 'require("./package.json").packageManager')"
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Comprobar tipos y compilar
+        run: pnpm run check

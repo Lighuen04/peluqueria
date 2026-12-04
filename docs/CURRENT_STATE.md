@@ -31,3 +31,9 @@ En la Fase 05.12 se comprobaron el carrito y la grilla del panel en Firefox a 14
 ## Entorno de desarrollo
 
 La Fase 06.1 fija Node.js 24.23.0 mediante `.nvmrc` y pnpm 10.34.9 mediante `packageManager`. El manifiesto declara también los motores compatibles. Con las versiones disponibles, ejecutá `nvm use` y `pnpm install --frozen-lockfile` para usar las resoluciones existentes. El flujo está detallado en [Stack tecnológico](TECH_STACK.md).
+
+## Scripts de calidad e integración continua
+
+La Fase 06.2 incorpora `pnpm run check` para los controles de TypeScript, declaraciones sin uso y compilación. El workflow de GitHub Actions usa las versiones fijadas en el repositorio y una instalación con lockfile congelado. Se activa con pushes a `main` y `feat/frontend-infrastructure`, pull requests dirigidos a `main` y ejecución manual. El flujo termina con las comprobaciones del frontend, sin despliegue.
+
+Los scripts y la estructura YAML se verificaron localmente. La primera ejecución en GitHub Actions queda pendiente de publicar el workflow. Oxfmt detectó 23 archivos con diferencias antes de los cambios. El control de formato es un diagnóstico separado y queda fuera del workflow.

@@ -22,13 +22,14 @@ React, TypeScript estricto, Vite, Tailwind, pnpm y oxfmt integran el entorno act
 
 ## Flujo de trabajo
 
-Revisá rama, estado y diff antes de editar. Usá `pnpm dev` para desarrollo y `pnpm run preview` para revisar el bundle. Antes de cerrar cada cambio, ejecutá y registrá los resultados de:
+Revisá rama, estado y diff antes de editar. Usá `pnpm dev` para desarrollo y `pnpm run preview` para revisar el bundle. La comprobación técnica principal es `pnpm run check`, que reúne TypeScript, el control de declaraciones sin uso y la compilación.
 
 ```bash
-pnpm exec tsc --noEmit
-pnpm exec tsc --noEmit --noUnusedLocals --noUnusedParameters
-pnpm run build
+pnpm install --frozen-lockfile
+pnpm run check
 git diff --check
 ```
 
-Inspeccioná el diff y el estado final. Para cambios en la interfaz, comprobá los flujos afectados en escritorio y móvil y dejá explícitas las pruebas pendientes. El script `pnpm run format` usa oxfmt.
+Usá `pnpm run format:check` para diagnosticar diferencias de formato sin escribir archivos. El control de formato se ejecuta por separado mientras haya deuda previa. `pnpm run format` aplica el formato con Oxfmt.
+
+Inspeccioná el diff y el estado final. Para cambios en la interfaz, comprobá los flujos afectados en escritorio y móvil y dejá explícitas las pruebas pendientes.
