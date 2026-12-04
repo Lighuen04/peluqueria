@@ -51,6 +51,16 @@ Las pruebas de componentes se ubican junto a los módulos con el sufijo `.test.t
 | `@testing-library/jest-dom` | `8.0.0` | Matchers de DOM para Vitest. |
 | `jsdom` | `31.0.1` | Entorno DOM compatible con Node 24.23.0. |
 
+## Pruebas E2E en Chromium
+
+Playwright se declara y resuelve como `@playwright/test@1.65.2`. Las pruebas unitarias cubren funciones puras y las de componentes usan el DOM simulado de jsdom. Las E2E navegan la aplicación compilada en Chromium y comprueban la interacción con su DOM real. [Release oficial de Playwright 1.65.2](https://github.com/microsoft/playwright/releases/tag/v1.65.2).
+
+- `pnpm exec playwright install chromium` descarga el navegador administrado.
+- `pnpm run test:e2e` ejecuta las cuatro suites de `e2e/` en modo headless. Los proyectos usan Chromium a 1440 × 900 en escritorio y con emulación táctil de iPhone 13 a 390 × 844.
+- Playwright inicia el bundle de producción con Vite preview en `http://127.0.0.1:4173`, con puerto estricto y un servidor nuevo. Las pruebas bloquean peticiones HTTP externas para funcionar sin imágenes ni fuentes remotas.
+- `pnpm run test:e2e:ui` abre la interfaz interactiva y `pnpm run test:e2e:report` abre el último informe HTML. Se generan capturas y se conservan trazas ante fallos. El video está deshabilitado y no hay reintentos.
+- 06.3.4 definirá la referencia visual. 06.3.5 incorporará las suites al workflow de CI.
+
 ## Figma Make e infraestructura
 
 - `vite.config.ts` usa los paquetes de React y Tailwind y declara siete plugins locales de Make. `figma-site-configuration` genera metadatos y robots. `figma-public-dir-sync`, `figma-error-overlay-replay`, `figma-missed-update-reload`, `figma-react-refresh-boundary-fallback` y `figma-make-kit` atienden el entorno de desarrollo. `figma-linked-package-sourcemaps` ajusta los mapas de paquetes enlazados. Son funciones de la configuración, sin paquetes npm de Make separados.
@@ -63,4 +73,4 @@ Las pruebas de componentes se ubican junto a los módulos con el sufijo `.test.t
 
 ## Propuestas futuras
 
-React Router y TanStack Query se evaluarán en la Fase 06. Supabase/PostgreSQL y Supabase Auth corresponden a diseño de base de datos y backend. Zod y React Hook Form se evaluarán en la Fase 06.8 para validación y formularios. Mercado Pago, WhatsApp, Playwright y el alojamiento definitivo corresponden a etapas posteriores o requieren aprobación específica.
+React Router y TanStack Query se evaluarán en la Fase 06. Supabase/PostgreSQL y Supabase Auth corresponden a diseño de base de datos y backend. Zod y React Hook Form se evaluarán en la Fase 06.8 para validación y formularios. Mercado Pago, WhatsApp y el alojamiento definitivo corresponden a etapas posteriores o requieren aprobación específica.

@@ -10,7 +10,7 @@ Frontend de demostración de una plataforma multi-tenant para peluquerías. Cons
 - `src/hooks/` contiene `useSlideshow` y `useGallery`.
 - `src/types/domain.ts` define los tipos, `src/mocks/data.ts` contiene los datos de muestra y `src/utils/format.ts` formatea importes.
 
-React, TypeScript estricto, Vite, Tailwind, pnpm, oxfmt y Vitest integran el entorno actual. Supabase/PostgreSQL, React Router, TanStack Query, Zod, React Hook Form, Playwright y Mercado Pago son propuestas de etapas posteriores.
+React, TypeScript estricto, Vite, Tailwind, pnpm, oxfmt, Vitest y Playwright integran el entorno actual. Supabase/PostgreSQL, React Router, TanStack Query, Zod, React Hook Form y Mercado Pago son propuestas de etapas posteriores.
 
 ## Reglas permanentes
 
@@ -30,7 +30,7 @@ pnpm run check
 git diff --check
 ```
 
-Ejecutá `pnpm test` para correr las pruebas unitarias y de componentes una vez y `pnpm run test:watch` para trabajar en modo interactivo.
+Ejecutá `pnpm test` para correr las pruebas unitarias y de componentes una vez y `pnpm run test:watch` para trabajar en modo interactivo. Para los recorridos en navegador, instalá Chromium con `pnpm exec playwright install chromium` y ejecutá `pnpm run test:e2e`. Usá `pnpm run test:e2e:ui` para la interfaz y `pnpm run test:e2e:report` para consultar el último informe HTML.
 
 Usá `pnpm run format:check` para diagnosticar diferencias de formato sin escribir archivos. El control de formato se ejecuta por separado mientras haya deuda previa. `pnpm run format` aplica el formato con Oxfmt.
 

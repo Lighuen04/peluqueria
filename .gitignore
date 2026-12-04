@@ -3,3 +3,8 @@ node_modules
 *.env.local
 # Build output
 dist/
+
+# Artefactos de Playwright
+playwright-report/
+test-results/
+playwright/.cache/
