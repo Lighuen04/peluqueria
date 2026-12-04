@@ -1,58 +1,91 @@
 # Proyecto Casa Alba - Contexto del Sistema
 
-## Descripción General
+## Objetivo del Producto
 
-**Casa Alba** es una barbería de autor ubicada en Palermo Soho, Buenos Aires, Argentina. La aplicación web sirve como presencia digital y sistema de gestión para reservas, productos y contacto con clientes.
+Casa Alba es una plataforma SaaS multi-tenant para peluquerías que gestiona reservas en línea, servicios, profesionales, productos para la venta, clientes y administración en múltiples sucursales. El software permite a cada peluquería operar de forma independiente con su propia configuración, marca y datos, mientras comparte la misma aplicación base.
 
-## Objetivos
+## Público Objetivo
 
-- Mostrar servicios de corte y barbería masculina
-- Gestionar reservas de turnos en línea
-- Mostrar y vender productos para el cuidado del cabello y barba
-- Mostrar portafolio de trabajos realizados
-- Proporcionar información de contacto y ubicación
-- Panel de administración para gestión de reservas y inventario
+- **Dueños de peluquerías** que necesitan gestionar reservas, personal y inventario
+- **Administradores y recepcionistas** que manejan la agenda diaria y la atención al cliente
+- **Profesionales** (barberos/barberas) que gestionan su disponibilidad y citas
+- **Clientes** que reservan turnos y compran productos sin necesidad de registro obligatorio
 
-## Funcionalidades Principales
+## Modelo SaaS Multi-Tenant
 
-### Frontend (Implementado)
+Una aplicación compartida por múltiples peluquerías con configuración independiente por cada una. Cada peluquería (tenant) tiene:
+- Múltiples sucursales (branches)
+- Usuarios asociados a su(s) sucral(es)
+- Roles definidos por membresía
+- Aislamiento de datos mediante RLS (Row Level Security)
+- Configuración independiente de precios, políticas de cancelación y señas
 
-1. **Sitio Público**
-   - Hero section con slideshow de imágenes
-   - Sección de servicios con filtros por categoría
-   - Sección de productos con carrito de compras
-   - Galería de imágenes de trabajos realizados
-   - Sección de contacto con información de ubicación y redes sociales
-   - Footer con copyright y enlaces sociales
+## Diez Decisiones Funcionales Aprobadas
 
-2. **Sistema de Reservas**
-   - Drawer de reserva en 3 pasos: servicio → profesional → fecha/horario
-   - Carrito de productos
-   - Confirmación de turnos
+1. Plataforma SaaS multi-tenant para múltiples peluquerías.
+2. Reservas con cuenta de usuario y sin registro obligatorio.
+3. Pago de señas configurable por peluquería.
+4. Política de cancelación configurable por peluquería.
+5. Tienda de productos activable o desactivable por peluquería.
+6. Entrega de productos exclusivamente mediante retiro en el local.
+7. Arquitectura preparada para múltiples sucursales.
+8. Notificaciones por WhatsApp en una fase posterior.
+9. Comisiones de profesionales en una fase posterior.
+10. Roles iniciales: dueño, administrador, recepcionista, profesional y cliente.
 
-3. **Panel de Administración**
-   - Vista general del día con estadísticas
-   - Agenda de reservas
-   - Alertas de inventario
-   - Métricas de ingresos y ocupación
+## Alcance Comercial
 
-### Datos
+### Incluye:
+- Sistema de reservas en línea (con y sin cuenta)
+- Gestión de servicios y profesionales
+- Catálogo de productos con stock
+- Panel administrativo con vista de agenda
+- Contacto y ubicación
+- Integración con WhatsApp (fase posterior)
+- Pagos con Mercado Pago (fase posterior)
 
-- Servicios: 3 servicios básicos (Corte signature, Corte + barba, Ritual de barba)
-- Profesionales: 2 bareros registrados
-- Productos: 4 productos de cuidado capilar
-- Galería: 4 imágenes de portafolio
-- Citas de muestra: 4 citas de prueba
+### Postergado:
+- Integración con base de datos real (Supabase/PostgreSQL)
+- Autenticación completa y roles por membresía
+- Sistema de señas y pagos integrados
+- Notificaciones automáticas por WhatsApp
+- Comisiones profesionales y fidelización
+- Múltiples sucursales con configuración independiente
+- Panel de administración totalmente protegido
 
-## Flujos de Navegación
+## Funcionalidades Postergadas
 
-1. **Sitio Público → Reservas**: Usuario hace clic en "Reservar" → Drawer de 3 pasos
-2. **Sitio Público → Productos**: Usuario navega o busca productos → Agregar al carrito
-3. **Administrador → Panel**: Login → Vista general + agenda
-4. **Cualquier página → Contacto**: Información de ubicación y redes sociales
+- Backend y base de datos real (Supabase/PostgreSQL)
+- Autenticación de administradores y clientes
+- Integración real con Mercado Pago
+- Sistema de notificaciones por WhatsApp
+- Comisiones de profesionales
+- Fidelización de clientes
+- Múltiples sucursales con configuración independiente
+- Panel administrativo con protección de rutas
 
-## Datos Simulados vs. Conexión Real
+---
 
-- Actualmente todos los datos vienen de módulos TypeScript con datos de prueba estáticos
-- La arquitectura está preparada para conectar con un backend real vía API (ver docs/TECH_STACK.md)
-- Los módulos API incluyen fallbacks de datos simulados para desarrollo sin backend
+## Estado Actual
+
+| Categoría | Descripción |
+|-----------|-------------|
+| Frontend | Restaurado desde Figma Make (commit f3ba7d3) |
+| Datos | Todos simulados/mock (`src/data.ts`) |
+| Backend | No existe |
+| Autenticación | No existe |
+| Base de datos | No existe |
+| Panel admin | Funcional con datos mock |
+| Reserva online | Funcional con datos mock |
+| Tienda productos | Funcional con datos mock |
+| API real | No implementada |
+
+## Poblado de Datos
+
+Datos de demostración en `src/data.ts`:
+- 3 servicios de barbería (Corte signature, Corte + barba, Ritual de barba)
+- 2 profesionales (León Valdés, Franco Salvatierra)
+- 4 productos de cuidado capilar
+- 4 imágenes de galería
+- 4 citas de muestra
+- Enlaces sociales (Instagram, WhatsApp)

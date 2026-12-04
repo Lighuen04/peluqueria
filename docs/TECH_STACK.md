@@ -1,6 +1,6 @@
 # Proyecto Casa Alba - Stack Tecnológico
 
-## Stack Actual (En Uso)
+## Tecnologías Instaladas Realmente
 
 ### Lenguajes y Framework
 - **TypeScript**: 5.7 - Tipado estricto en todo el proyecto
@@ -30,9 +30,7 @@
 ### Tipos y Types
 - TypeScript nativo sin configuración adicional de tsconfig más allá de lo básico
 
----
-
-## Stack Propuesto para Futuras Etapas
+## Tecnologías Propuestas para Futuras Etapas
 
 ### Base de Datos y Backend
 - **Supabase**: Plataforma backend completa (PostgreSQL, Auth, Storage)
@@ -41,19 +39,16 @@
 
 ### Gestión de Estado y Datos
 - **TanStack Query**: Fetching, caching y sincronización de datos del servidor
-- **React Query** (anterior nombre) - Alternativa considerada
 
 ### Formularios y Validación
 - **React Hook Form**: Gestión de formularios
 - **Zod**: Validación de esquemas TypeScript
-- **Yup**: Alternativa de validación
 
 ### Enrutamiento
 - **React Router**: Navegación y rutas protegidas
 
 ### Pagos y Servicios Externos
 - **Mercado Pago**: Integración de pagos (Argentina)
-- **WhatsApp Business API**: Notificaciones y confirmaciones
 
 ### Testing
 - **Vitest**: Unit testing (compatibilidad con Vite)
@@ -65,42 +60,19 @@
 
 ### Monitoreo y Analytics
 - **Google Analytics**: Seguimiento de uso
-- **Error tracking**: Sentry (futuro)
+- **Sentry**: Error tracking (futuro)
 
----
+## Tecnologías Opcionales
 
-## Decisiones de Stack (Fase Actual)
+- **Lucide React**: Conjunto de iconos
+- **FullCalendar**: Calendario para reservas
+- **Recharts**: Gráficos de estadísticas
 
-### Conservados (No toques)
-| Tecnología | Motivo |
-|------------|--------|
-| React 19 | Versión actual del proyecto, funcional completa |
-| TypeScript 5.7 | Tipado estricto ya en todo el códigobase |
-| Vite 8 | Build dev server funcional, configurado para Figma Make |
-| Tailwind CSS 4 | Estilos actuales, no modificar diseño visual |
-| pnpm | Ya configurado en package.json, no cambiar gestor |
-
-### Propuestos (Fase Futura)
-| Tecnología | Cuándo Implementar |
-|------------|-------------------|
-| Supabase | Cuando se autorice el backend |
-| TanStack Query | Cuando datos superen los mocks actuales |
-| React Router | Cuando necesiten navegación profunda |
-| React Hook Form + Zod | Cuando formen muchos formularios |
-| Mercado Pago | Cuando integren pagos reales |
-| Vitest/Playwright | Cuando necesiten testing formal |
-
-### Descartados (Por ahora)
-- Ninguna tecnología está descartada, todas son compatibles
-- La decisión de cuándo implementar cada una dependerá del roadmap
-
----
-
-## Configuración Actual de Dependencias
+## Configuración Actual de Dependencies
 
 ### package.json - Dependencias Reales
 ```json
-"dependencies": {
+{
   "react": "^19.0.0",
   "react-dom": "^19.0.0"
 }
@@ -108,7 +80,7 @@
 
 ### package.json - Dependencias de Desarrollo
 ```json
-"devDependencies": {
+{
   "@types/node": "^22.0.0",
   "@types/react": "^19.0.0",
   "@types/react-dom": "^19.0.0",
@@ -123,11 +95,29 @@
 
 **Restricción**: No instalar ni actualizar dependencias en esta fase.
 
----
+## Finalidad de Cada Tecnología
+
+| Tecnología | Finalidad | FasePrevista |
+|------------|-----------|--------------|
+| React 19 | Interfaz de usuario | Existente |
+| TypeScript 5.7 | Tipado seguro | Existente |
+| Vite 8 | Dev server y build | Existente |
+| Tailwind CSS 4 | Estilos utility-first | Existente |
+| pnpm | Gestión de paquetes | Existente |
+| oxfmt | Formato de código | Existente |
+| Supabase | Backend, Auth, DB | Futura (Fase 03+) |
+| TanStack Query | Caching y fetching | Futura (Fase 05+) |
+| React Router | Navegación profunda | Futura (Fase 05+) |
+| Zod | Validación de esquemas | Futura (Fase 05+) |
+| React Hook Form | Gestión de formularios | Futura (Fase 05+) |
+| Mercado Pago | Pagos integrados | Futura (Fase 12+) |
+| Vitest | Unit testing | Futura (Fase 13+) |
+| Playwright | E2E testing | Futura (Fase 13+) |
+| Vercel | Despliegue | Futura |
 
 ## Configuración de Entorno
 
-### .env.example (Creado en esta fase)
+### .env.example
 ```env
 # API Configuration
 # VITE_API_BASE_URL=http://localhost:3000
@@ -141,8 +131,6 @@ NODE_ENV=development
 - `VITE_API_BASE_URL`: URL base del backend (opcional, usa mocks si no definido)
 - `PORT`: Puerto del servidor de desarrollo (8443 por defecto en vite.config.ts)
 - `NODE_ENV`: Modo development o production
-
----
 
 ## Integración con Figma Make
 

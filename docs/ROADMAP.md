@@ -1,160 +1,379 @@
 # Proyecto Casa Alba - Roadmap de Desarrollo
 
-## Fase 01: Análisis y Estructuración (Actual) 📋
-**Fecha de inicio**: 4 de diciembre de 2026
-**Estado**: ✅ Complegada
+## Fase 01: Auditoría inicial — realizada ✅
 
-### Objetivos cumplidos
+**Objetivo**: Inspección completa del repositorio, análisis de dependencias, identificación de componentes y diferenciación de datos simulados vs. implementados.
+
+### Tareas completadas
 - [x] Inspección completa del repositorio
-- [x] Análisis depackage.json y dependencias
+- [x] Análisis de package.json y dependencias
 - [x] Identificación de componentes y flujos de navegación
-- [x] Diferenciación de datos simulados vs. implementados
+- [x] Differenciación de datos simulados vs. implementados
 - [x] Identificación de problemas de organización
 - [x] Documentación de stack tecnológico
 - [x] Creación de 4 documentos de documentación en docs/
 - [x] Actualización de AGENTS.md con reglas de desarrollo
 
-### Hallazgos principales
-- Frontend funcional con Figma Make + Vite + React 19 + Tailwind CSS v4
-- Todos los datos son simulados/mock
-- Arquitectura lista para integración API real
-- Sin modificaciones visuales necesarias
-
-### Restricciones aplicadas
-- Sin modificaciones en código fuente
-- Sin nuevas dependencias
-- Sin backend creado
-- Sin migración de framework
-
-### Próximo paso después de esta fase
-Pasar a Fase 02: Conexión API simulada
+### Estado: ✅ Complegada
+### Prioridad: Alta (actual)
 
 ---
 
-## Fase 02: Conexión API Simulada 🔗
-**Objetivo**: Conectar el frontend a un backend simulado manteniendo todos los mocks actuales
+## Fase 02: Requerimientos — decisiones aprobadas, documentación por consolidar
 
-### Tareas
-1. [ ] Levantar un servidor JSON en `localhost:3000` con los endpoints necesarios
-2. [ ] Probar que `VITE_API_BASE_URL=http://localhost:3000` funciona
-3. [ ] Verificar que los hooks API consumen datos reales vs. mock
-4. [ ] Definir y crear los endpoints necesarios:
-   - `GET /api/services` - Listado de servicios
-   - `GET /api/professionals` - Listado de profesionales
-   - `GET /api/hero-slides` - Slides del hero section
-   - `GET /api/products` - Listado de productos con stock
-   - `GET /api/appointments` - Citas/reservas
-   - `GET /api/social-links` - Enlaces de redes sociales
-5. [ ] Confirmar que AdminPanel conecta correctamente con la API
-6. [ ] Documentar en esta misma roadmap los resultados
+**Objetivo**: Consolidar los requerimientos funcionales y reglas de negocio aprobadas, crear documentación Requirements y Architecture, y establecer la base para el desarrollo estructurado.
 
-### Restricciones
-- No modificar componentes visuales
-- No cambiar tipos TypeScript
-- Usar los mismos hooks y estructura ya creada en src/api/index.ts
-- Mantener fallbacks mock si el servidor no está disponible
+### Tareas principales
+- [ ] Crear docs/REQUIREMENTS.md con requerimientos funcionales y reglas de negocio
+- [ ] Crear docs/ARCHITECTURE.md con arquitectura general y organización modular
+- [ ] Validar las 10 decisiones funcionales aprobadas contra los requerimientos
+- [ ] Definir roles y permisos preliminares
+- [ ] Establecer criterios de aceptación para el MVP inicial
+- [ ] Documentar decisiones comerciales pendientes
+
+### Objetivo de la fase
+Consolidar la documentación técnica y funcional necesaria antes de iniciar el refactorización modular y la conexión API.
+
+### Criterios de aceptación
+- [ ] docs/REQUIREMENTS.md creado con todos los requerimientos funcionales
+- [ ] docs/ARCHITECTURE.md creado con arquitectura general definida
+- [ ] Las 10 decisiones funcionales están registradas y validadas
+- [ ] Roles y permisos preliminares definidos
+- [ ] Criterios de aceptación del MVP documentados
+- [ ] Decisiones pendientes identificadas y priorizadas
 
 ### Resultado esperado
-- La aplicación funciona con datos reales del servidor simulado
-- El cambio de mock a datos reales es transparente para los componentes
-- Los hooks API siguen la misma interfaz
+Documentación completa que guíe las fases siguientes sin ambigüedades sobre el alcance, funcionalidades incluidas y excluidas, y la arquitectura objetivo.
 
 ---
 
-## Fase 03: Integración Supabase 📊
-**Objetivo**: Migrar de datos mock/simulados a base de datos real con Supabase
+## Fase 03: Arquitectura — propuesta definida, documentación por consolidar
+
+**Objetivo**: Definir y documentar la arquitectura modular objetivo, arquitectura multi-tenant y modelo conceptual de usuarios y membresías.
+
+### Tareas principales
+- [ ] Definir arquitectura modular por funcionalidades
+- [ ] Documentar separación de responsabilidades (components, features, hooks, lib, etc.)
+- [ ] Definir arquitectura multi-tenant con aislamiento de datos
+- [ ] Modelar concepto de usuarios y memberships
+- [ ] Definir flujo de reserva transaccional
+- [ ] Establecer políticas de seguridad y RLS
+- [ ] Documentar autenticación y autorización
+
+### Objetivo de la fase
+ Tener una arquitectura completamente definida y documentada que sirva como guía para el desarrollo implementación en fases posteriores.
+
+### Criterios de aceptación
+- [ ] docs/ARCHITECTURE.md creado con arquitectura completa
+- [ ] Arquitectura multi-tenant definida conceptualmente
+- [ ] Modelo de usuarios y memberships propuesto
+- [ ] Flujo de reserva transaccional documentado
+- [ ] Políticas de seguridad y RLS definidas
+- [ ] Separación de responsabilidades clara
+
+### Resultado esperado
+Documento de arquitectura que especifique cómo se organizará el código, cómo funcionará el multi-tenant y los patrones a seguir en implementación.
+
+---
+
+## Fase 04: Entorno de desarrollo — configurado ✅
+
+**Objetivo**: Entorno de desarrollo configurado con React 19, TypeScript, Vite 8 y Tailwind CSS 4.
+
+### Estado: ✅ Configurado
+### Prioridad: Alta
+
+### Tareas completadas
+- [x] React 19 instalado y funcional
+- [x] TypeScript 5.7 configurado
+- [x] Vite 8 con plugins de Figma Make
+- [x] Tailwind CSS 4 integrado
+- [x] pnpm como gestor de paquetes
+- [x] oxfmt para formateo de código
+- [x] Figma Make plugins conservados en vite.config.ts
+- [x] Estructura de directorios inicial
+- [x] Documentación inicial en docs/
+
+---
+
+## Fase 04.1: Restauración del frontend — realizada ✅
+
+**Objetivo**: Frontend restaurado desde Figma Make (commit f3ba7d3).
+
+### Estado: ✅ Realizada
+### Prioridad: Alta
+
+### Tareas completadas
+- [x] Frontend restaurado desde commit f3ba7d3
+- [x] src/App.tsx contiene el frontend Figma Make restaurado
+- [x] Todos los componentes visuales intactos
+- [x] Diseño visual sin modificaciones
+- [x] Hot reload funcionando en puerto 8443
+
+---
+
+## Fase 04.2: Versionado en GitHub — realizado ✅
+
+**Objetivo**: Versionado en GitHub con rama docs/consolidate-project y commit f3ba7d3.
+
+### Estado: ✅ Realizado
+### Prioridad: Alta
+
+### Tareas completadas
+- [x] Rama docs/consolidate-project creada
+- [x] Commit f3ba7d3 "fix: restore original Figma frontend"
+- [x] Commit 7fd1b02 "feat: initial commit - peluqueria make app"
+- [x] Commit 00db6f4 "feat: initial commit - peluqueria make app"
+- [x] Historial de commits documentado
+
+---
+
+## Fase 04.3: Consolidación documental — fase actual 📋
+
+**Objetivo**: Consolidar documentación existente, crear REQUIREMENTS.md y ARCHITECTURE.md, y preparar el proyecto para la refactorización modular.
+
+### Tareas principales
+- [x] Actualizar docs/PROJECT_CONTEXT.md con objetivo, público objetivo, modelo multi-tenant y 10 decisiones
+- [x] Actualizar docs/CURRENT_STATE.md con estado real del repositorio y funcionalidades verificadas
+- [x] Actualizar docs/TECH_STACK.md con tecnologías instaladas y propuestas
+- [x] Actualizar docs/ROADMAP.md con fases ordenadas y criterios de aceptación
+- [ ] Crear docs/REQUIREMENTS.md con requerimientos funcionales y reglas de negocio
+- [ ] Crear docs/ARCHITECTURE.md con arquitectura general y organización modular
+
+### Objetivo de la fase
+Consolidar toda la documentación en el estado actual y crear los dos documentos nuevos REQUIREMENTS.md y ARCHITECTURE.md.
+
+### Criterios de aceptación
+- [ ] docs/PROJECT_CONTEXT.md actualizado y completo
+- [ ] docs/CURRENT_STATE.md actualizado y completo
+- [ ] docs/TECH_STACK.md actualizado y completo
+- [ ] docs/ROADMAP.md actualizado con todas las fases
+- [ ] docs/REQUIREMENTS.md creado nuevo
+- [ ] docs/ARCHITECTURE.md creado nuevo
+
+### Resultado esperado
+Repositorio con documentación consolidada y lista para la Fase 05 (refactorización modular).
+
+---
+
+## Fase 05: Refactorización modular
+
+**Objetivo**: Refactorizar el código fuente para adoptar arquitectura modular por funcionalidades.
 
 ### Tareas
-1. [ ] Crear proyecto en Supabase
-2. [ ] Configurar tablas necesarias:
-   - `services` - servicios de barbería
-   - `professionals` - bareros/barberas
-   - `products` - productos de venta
-   - `appointments` - reservas/turnos
-   - `gallery` - imágenes del portafolio
-   - `social_links` - enlaces Instagram/Whastapp
-3. [ ] Configurar Supabase Auth para panel de admin
-4. [ ] Implementar cliente Supabase en el frontend
-5. [ ] Reemplazar calls API a endpoints REST con llamadas Supabase
-6. [ ] Migrar todos los datos simulados a la base de datos
-7. [ ] Configurar RLS (Row Level Security) apropiado
+1. [ ] Módulo API layer con hooks personalizados
+2. [ ] Módulo types con tipos centralizados
+3. [ ] Módulo hooks (useServiceData, useProductData, etc.)
+4. [ ] Módulo componentes UI y layout
+5. [ ] Módulo routes y navegación
+6. [ ] Módulo lib utilitarios
 
-### Endpoints/Supabase Methods Necesarios
-- `supabase.from('services').select('*')`
-- `supabase.from('professionals').select('*')`
-- `supabase.from('products').select('*')`
-- `supabase.from('appointments').select('*')`
-- `supabase.from('gallery').select('*')`
-
-### Restricciones
-- Mantener tipos TypeScript actuales
-- No romper componentes existentes
-- Mantener fallback de datos si falla la conexión
+### Criterios de aceptación
+- [ ] Código reorganizado en módulos por funcionalidad
+- [ ] Components consumen datos mediante hooks API
+- [ ] No hay imports directos a data.ts desde components
+- [ ] Estructura preparada para futura integración Supabase
 
 ---
 
-## Fase 04: Autenticación y Panel de Admin 🔐
-**Objetivo**: Implementar autenticación segura para el panel de administración
+## Fase 06: Infraestructura del frontend, rutas y librerías
+
+**Objetivo**: Agregar React Router, TanStack Query y otras librerías al frontend.
 
 ### Tareas
-1. [ ] Integrar Supabase Auth
-2. [ ] Crear flujo de login/logout en el admin panel
-3. [ ] Proteger rutas del panel de admin
-4. [ ] Implementar roles de usuario (admin vs. cliente)
-5. [ ] Agregar recuperación de contraseña
-6. [ ] Sesiones persistentes
+1. [ ] Instalar y configurar React Router
+2. [ ] Configurar TanStack Query con QueryClientProvider
+3. [ ] Agregar rutas públicas vs. protegidas
+4. [ ] Migrar hooks personales a TanStack Query donde apropiado
+5. [ ] Configurar navegación profunda (/servicios, /productos, /admin)
 
-### Características
-- Login con email y password
-- Protección de rutas del AdminPanel
-- Botón "Ver sitio público" que hace logout
-- Panel solo accesible con credenciales válidas
-
-### Restricciones
-- Diseño visual existente del admin panel mantener
-- Los colores `#171717`, `#eeebe4`, `#211f1d` mantener
-- No rehacer la interfaz del admin, solo agregar auth
+### Criterios de aceptación
+- [ ] React Router instalado y configurado
+- [ ] Navegación entre rutas funcional
+- [ ] TanStack Query provee datos con cacheo
+- [ ] Rutas protegidas requieren autenticación
 
 ---
 
-## Fase 05: Nuevas Funcionalidades y Optimizaciones 🚀
-**Objetivo**: Agregar mejoras y nuevas features después de base funcional
+## Fase 07: Skills, MCP y herramientas de calidad
 
-### 5.1 Carrito y Pagos Complejos
-- [ ] Integración real con Mercado Pago API
-- [ ] Validación de stock en tiempo real
-- [ ] Carrito persistente (localStorage o backend)
-- [ ] Cálculo de sumas con impuestos
-- [ ] Facturación y recibos
+**Objetivo**: Configurar herramientas de calidad, skills MCP y testing.
 
-### 5.2 React Router y Navegación
-- [ ] Agregar React Router para rutas nombradas
-- [ ] Rutas públicas vs. protegidas
-- [ ] Navegación profunda ( /servicios, /productos, /admin )
-- [ ] Links en header/footer funcionando como rutas
+### Tareas
+1. [ ] Configurar ESLint y/o oxfmt
+2. [ ] Configurar Vitest para unit tests
+3. [ ] Configurar Playwright para E2E tests
+4. [ ] Crear skills MCP si es necesario
+5. [ ] Agregar scripts de quality a package.json
 
-### 5.3 TanStack Query
-- [ ] Reemplazar hooks personalizados con TanStack Query
-- [ ] Cache automático de datos
-- [ ] Refetch en background
-- [ ] Estados de carga y error manejados
+### Criterios de aceptación
+- [ ] Herramientas de quality configuradas
+- [ ] pnpm format funciona sin errores
+- [ ] Tests unitarios básicos creados
+- [ ] Configuración de MCP servers si aplica
 
-### 5.4 Testing
-- [ ] Vitest para unit tests de hooks y componentes
-- [ ] Playwright para E2E tests
-- [ ] Tests de los flujos críticos (reserva, carrito, admin login)
+---
 
-### 5.5 Optimizaciones de Performance
-- [ ] Code splitting por rutas
-- [ ] Lazy loading de imágenes y componentes
-- [ ] Memoización donde corresponda
-- [ ] Reducción de re-renders
+## Fase 08: Diseño de base de datos
 
-### 5.6 Accesibilidad Mejorada
-- [ ] Mejora en labels y ARIA labels
-- [ ] Navegación solo con teclado
-- [ ] Contraste de colores (ya verificado con Tailwind)
-- [ ] Reduced motion support
+**Objetivo**: Diseñar esquema SQL para Supabase/PostgreSQL.
+
+### Tareas
+1. [ ] Definir tablas: services, professionals, products, appointments, gallery, social_links
+2. [ ] Configurar RLS (Row Level Security) policies
+3. [ ] Definir relaciones entre tablas
+4. [ ] Crear migraciones iniciales
+5. [ ] Definir tipos TypeScript desde el esquema SQL
+
+### Criterios de aceptación
+- [ ] Esquema SQL definido para todas las tablas
+- [ ] Policies de RLS configuradas
+- [ ] Relaciones (foreign keys) establecidas
+- [ ] Types generados y consistentes
+
+---
+
+## Fase 09: Backend, autenticación y seguridad
+
+**Objetivo**: Implementar Supabase Auth, configurar backend y seguridad.
+
+### Tareas
+1. [ ] Crear proyecto Supabase
+2. [ ] Configurar Supabase Auth (email/password, social)
+3. [ ] Implementir cliente Supabase en frontend
+4. [ ] Proteger rutas del panel admin
+5. [ ] Configurar RLS policies por rol
+6. [ ] Implementar flujo login/logout
+
+### Criterios de aceptación
+- [ ] Proyecto Supabase creado y accesible
+- [ ] Auth funcional (login/logout)
+- [ ] Rutas admin protegidas
+- [ ] RLS policies aplicadas correctamente
+- [ ] Cliente Supabase integrado en App.tsx
+
+---
+
+## Fase 10: Motor de reservas
+
+**Objetivo**: Motor de reservas transaccional con prevención de superposiciones.
+
+### Tareas
+1. [ ] Crear reserva mediante operaciones transaccionales
+2. [ ] Prevenir reservas superpuestas incluso concurrentes
+3. [ ] Validar disponibilidad de profesionales por fecha/horario
+4. [ ] Flujo: servicio → profesional → fecha/hora → confirmación
+5. [ ] Manejo de reservas de invitados (sin cuenta)
+
+### Criterios de aceptación
+- [ ] Reserva crea registro en base de datos
+- [ ] No permite superposición de horarios para un profesional
+- [ ] Validación concurrente segura
+- [ ] Confirmación generada con ID de reserva
+- [ ] Flujo de invitado funcional
+
+---
+
+## Fase 11: Panel administrativo
+
+**Objetivo**: Panel admin completo con autenticación, roles y gestión.
+
+### Tareas
+1. [ ] Panel con vista de resumen, agenda, clientes, servicios, productos, configuración
+2. [ ] Estadísticas en tiempo real
+3. [ ] Alertas de inventario y próximos turnos
+4. [ ] Gestión de usuarios y roles
+5. [ ] Botón "Ver sitio público" que hace logout
+
+### Criterios de aceptación
+- [ ] Panel visible solo para usuarios autenticados con rol admin
+- [ ] Todas las secciones renderizan con datos reales
+- [ ] Estadísticas actualizadas
+- [ ] Botón logout funcional
+- [ ] Acceso denegado para roles no autorizados
+
+---
+
+## Fase 12: Comercio electrónico, inventario y pagos
+
+**Objetivo**: Tienda de productos con stock, carrito y integración Mercado Pago.
+
+### Tareas
+1. [ ] Catálogo de productos con stock en tiempo real
+2. [ ] Carrito de compras con localStorage o backend
+3. [ ] Integración Mercado Pago API
+4. [ ] Proceso de pago y generacion de recibos
+5. [ ] Alertas de stock bajo (< 5 unidades)
+6. [ ] Entrega por retiro en local solo
+
+### Criterios de aceptación
+- [ ] Productos muestran stock actualizado
+- [ ] Carrito agrega/quita items correctamente
+- [ ] Pago con Mercado Pago procesa transacción
+- [ ] Recibo/factura generado post-pago
+- [ ] Stock < 5 muestra advertencia visual
+
+---
+
+## Fase 13: Testing, seguridad y optimización
+
+**Objetivo**: Testing formal, seguridad hardening y optimizaciones.
+
+### Tareas
+1. [ ] Vitest para unit tests de hooks y componentes
+2. [ ] Playwright para E2E tests de flujos críticos
+3. [ ] Testing de reserva, carrito, admin login
+4. [ ] Security hardening (headers, CSP, etc.)
+5. [ ] Optimizaciones de performance (code splitting, lazy loading)
+6. [ ] Memoización donde corresponda
+
+### Criterios de aceptación
+- [ ] Suite de unit tests passing (>80% coverage)
+- [ ] E2E tests para reserva y login completos
+- [ ] Headers de seguridad configurados
+- [ ] Performance metrics dentro de límites
+
+---
+
+## Fase 14: Despliegue y lanzamiento
+
+**Objetivo**: Desplegar en producción (Vercel/Netlify) y lanzar al público.
+
+### Tareas
+1. [ ] Configurar build de producción (`vite build`)
+2. [ ] Desplegar en Vercel o Netlify
+3. [ ] Configurar dominio personalizado
+4. [ ] Configurar variables de entorno para producción
+5. [ ] Monitoreo y analytics iniciales
+6. [ ] Plan de rollback y mantenimiento
+
+### Criterios de aceptación
+- [ ] Build de producción exitoso
+- [ ] Aplicación desplegada y accesible
+- [ ] Dominio configurado
+- [ ] Variables de entorno production set
+- [ ] Analytics iniciales configuradas
+
+---
+
+## Fase 15: Evolución comercial del SaaS
+
+**Objetivo**: Evolución comercial continua, nuevas features y expansión.
+
+### Tareas
+1. [ ] Múltiples sucursales con configuración independiente
+2. [ ] Notificaciones WhatsApp automáticas
+3. [ ] Comisiones profesionales
+4. [ ] Fidelización y programa de referidos
+5. [ ] Expansión a nuevos mercados
+6. [ ] Nuevas integraciones y APIs
+
+### Criterios de aceptación
+- [ ] Multi-tenant operativa con aislamiento de datos
+- [ ] Notificaciones WhatsApp funcionales
+- [ ] Cálculo y distribución de comisiones
+- [ ] Programa de fidelización activo
+- [ ] Nuevo mercado incorporado
 
 ---
 
@@ -162,11 +381,24 @@ Pasar a Fase 02: Conexión API simulada
 
 | Fase | Nombre | Estado | Prioridad |
 |------|--------|--------|-----------|
-| 01 | Análisis y Estructuración | ✅ Complegada | Alta (actual) |
-| 02 | Conexión API Simulada | ⏳ Pendiente | Alta |
-| 03 | Integración Supabase | ⏳ Pendiente | Alta |
-| 04 | Autenticación Admin | ⏳ Pendiente | Media |
-| 05 | Nuevas Funcionalidades | ⏳ Pendiente | Media/Baja |
+| 01 | Auditoría inicial | ✅ Complegada | Alta (actual) |
+| 02 | Requerimientos | ⏳ Pendiente | Alta |
+| 03 | Arquitectura | ⏳ Pendiente | Alta |
+| 04 | Entorno de desarrollo | ✅ Configurado | Alta |
+| 04.1 | Restauración frontend | ✅ Realizada | Alta |
+| 04.2 | Versionado GitHub | ✅ Realizado | Alta |
+| 04.3 | Consolidación documental | 📋 En curso | Alta |
+| 05 | Refactorización modular | ⏳ Pendiente | Alta |
+| 06 | Rutas y librerías | ⏳ Pendiente | Alta |
+| 07 | Skills, MCP y calidad | ⏳ Pendiente | Media |
+| 08 | Diseño base de datos | ⏳ Pendiente | Alta |
+| 09 | Backend, auth y seguridad | ⏳ Pendiente | Alta |
+| 10 | Motor reservas | ⏳ Pendiente | Alta |
+| 11 | Panel administrativo | ⏳ Pendiente | Media |
+| 12 | Comercio y pagos | ⏳ Pendiente | Media/Baja |
+| 13 | Testing y optimización | ⏳ Pendiente | Media/Baja |
+| 14 | Despliegue y lanzamiento | ⏳ Pendiente | Alta |
+| 15 | Evolución comercial | ⏳ Pendiente | Media/Baja |
 
 ---
 
@@ -192,17 +424,15 @@ Pasar a Fase 02: Conexión API simulada
 
 ### Tecnologías a Agregar Después
 - Supabase (Fase 03)
-- React Router (Fase 05)
-- TanStack Query (Fase 05)
-- Mercado Pago SDK (Fase 05)
-- Vitest (Fase 05)
-- Playwright (Fase 05)
+- React Router (Fase 06)
+- TanStack Query (Fase 06)
+- Mercado Pago SDK (Fase 12)
+- Vitest (Fase 13)
+- Playwright (Fase 13)
 
----
+### Checklist de Verificación por Fase
 
-## Checklist de Verificación por Fase
-
-### ✅ Fase 01 Complegados
+#### ✅ Fase 01 Complegados
 - [x] docs/PROJECT_CONTEXT.md creado
 - [x] docs/CURRENT_STATE.md creado
 - [x] docs/TECH_STACK.md creado
@@ -211,27 +441,20 @@ Pasar a Fase 02: Conexión API simulada
 - [x] src/types.ts creado (migración de data.ts)
 - [x] src/api/index.ts creado (módulo API con mocks)
 - [x] .env.example creado
-- [ ] Sin modificaciones en diseño visual
-- [ ] Sin nuevas dependencias instaladas
-- [ ] Sin backend real creado
+- [x] Sin modificaciones en diseño visual
+- [x] Sin nuevas dependencias instaladas
+- [x] Sin backend real creado
 
-### ⏳ Próximo: Fase 02
-- [ ] Levantar servidor JSON mock en localhost:3000
-- [ ] Probar VITE_API_BASE_URL
-- [ ] Verificar hooks API funcionando
-- [ ] Documentar resultados en roadmap
+#### ⏳ Próximo: Fase 02
+- [ ] Crear docs/REQUIREMENTS.md
+- [ ] Crear docs/ARCHITECTURE.md
+- [ ] Consolidar requerimientos funcionales
+- [ ] Definir roles y permisos
 
----
-
-## Próximo Paso Recomendado Imediato
-
-**Ejecutar Fase 02: Conexión API Simulada**
-
-1. Crear un archivo `server.json` o usar `json-server` para levantar un API mock
-2. Ejecutar: `json-server --watch db.json --port 3000`
-3. Definir `db.json` con la estructura de la peluquería
-4. Probar: `VITE_API_BASE_URL=http://localhost:3000 npx vite dev`
-5. Verificar que todos los datos vienen del servidor y los mocks son opcionales
-6. Regresar a roadmap y marcar esta fase como completada
-
-**Nota Importante**: Esta acción (Fase 02) NO implica instalar json-server ni nuevas dependencias. Es solo probar la configuración con lo que ya existe. La instalación de json-server ocurrirá en Fase 03 autorizada.
+#### 📋 Fase 04.3 Actual
+- [x] PROJECT_CONTEXT.md actualizada
+- [x] CURRENT_STATE.md actualizada
+- [x] TECH_STACK.md actualizada
+- [x] ROADMAP.md actualizada
+- [ ] REQUIREMENTS.md por crear
+- [ ] ARCHITECTURE.md por crear
