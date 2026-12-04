@@ -5,7 +5,7 @@ import { products } from "../../../mocks/data";
 
 import { formatARS } from "../../../utils/format";
 
-export default function CartDrawer({ open, onClose, cart, changeQty }: { open: boolean; onClose: () => void; cart: Record<number, number>; changeQty: (product: Product, delta: number) => void }) {
+export default function CartDrawer({ open, onClose, cart, changeQty, canAdd }: { open: boolean; onClose: () => void; cart: Record<number, number>; changeQty: (product: Product, delta: number) => void; canAdd: (product: Product) => boolean }) {
   if (!open) return null;
   const items = products.filter((p) => cart[p.id]);
   const total = items.reduce((sum, p) => sum + p.price * cart[p.id], 0);
@@ -28,7 +28,7 @@ export default function CartDrawer({ open, onClose, cart, changeQty }: { open: b
               <Icon name="minus" size={14} />
             </button>
             <span className="w-7 text-center text-xs">{cart[p.id]}</span>
-            <button onClick={() => changeQty(p, 1)} className="p-2">
+            <button onClick={() => changeQty(p, 1)} disabled={!canAdd(p)} className="p-2 disabled:cursor-not-allowed disabled:opacity-50">
               <Icon name="plus" size={14} />
             </button>
           </div>
