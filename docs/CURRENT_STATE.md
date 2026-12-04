@@ -9,7 +9,7 @@ El repositorio contiene un frontend modular de demostración. `src/main.tsx` ini
 | Sitio público | Navegación por anclas, menú móvil, servicios y productos, contacto, enlaces sociales y botón de reserva. |
 | Hero y galería | `useSlideshow` rota tres imágenes cada 5,5 segundos. `useGallery` desplaza la galería y actualiza su indicador con `onScroll`. |
 | Reservas | El flujo permite seleccionar servicio, profesional y horario de muestra y mostrar una confirmación en pantalla. El calendario usa fechas fijas y la confirmación es local. |
-| Carrito | `src/features/cart/hooks/useCart.ts` actualiza cantidades y contador. El drawer calcula el total en ARS. Los botones de checkout son visuales. |
+| Carrito | `src/features/cart/hooks/useCart.ts` limita cada cantidad al intervalo entre cero y el stock simulado. El catálogo y el carrito bloquean los incrementos al llegar al límite. El contador y el total en ARS se calculan a partir de las cantidades seleccionadas. Los botones de checkout son visuales. |
 | Panel | Agenda y alertas con datos de muestra. Las métricas combinan valores fijos y cálculos sobre mocks. El selector Día/Semana/Mes cambia el resaltado y las opciones laterales actualizan el rótulo activo. La agenda sigue mostrando las mismas citas. |
 
 Los tipos viven en `src/types/domain.ts`, el formato monetario en `src/utils/format.ts` y las siete exportaciones de datos de muestra en `src/mocks/data.ts`: servicios, profesionales, diapositivas, productos, citas, galería y enlaces sociales.
@@ -22,8 +22,12 @@ Los tipos viven en `src/types/domain.ts`, el formato monetario en `src/utils/for
 - Las acciones de búsqueda y nueva reserva del panel, así como su botón de menú móvil, son visuales. El panel no tiene pantallas independientes para sus secciones.
 - El bundle importa mocks de forma directa y sirve para demostración. Actualmente no hay API, backend, base de datos ni selector de fuentes de datos. La futura producción operativa deberá mostrar errores o indisponibilidad cuando falle el backend.
 
-## Auditoría de la Fase 05.11
+## Cierre de la Fase 05
 
-La revisión partió de `d2b0255` y usó `f3ba7d3` como referencia funcional. Se corrigió el argumento sobrante de `useGallery`, se devolvió su actualización al evento de scroll y se restauraron el menú móvil público, los íconos, las tarjetas de métricas y los fragmentos de presentación pública que se habían perdido o alterado durante la extracción.
+La refactorización modular fue auditada e integrada en `main`. El commit `0de7585` es la referencia de la Fase 06.1. Se recuperó el comportamiento del frontend original de `f3ba7d3`, incluidos el menú móvil público, los íconos, las métricas y la galería. La Fase 05.13 agregó el límite de stock simulado al carrito.
 
-Los dos controles de TypeScript, el build de Vite y `git diff --check` pasaron con Node 24.23.0 y pnpm 10.34.9. Las doce exportaciones originales son equivalentes y el HTML estático coincide para el sitio público, el panel y los paneles de reserva y carrito en los estados comprobados. La verificación interactiva en escritorio y móvil sigue pendiente. Firefox terminó con código 139 al intentar iniciarse en modo sin interfaz.
+En la Fase 05.12 se comprobaron el carrito y la grilla del panel en Firefox a 1440 y 390 px. La navegación lateral del panel cambia el rótulo y el resaltado. El selector de período conserva la misma agenda. Son límites del prototipo original. La comprobación desde un teléfono físico sigue pendiente.
+
+## Entorno de desarrollo
+
+La Fase 06.1 fija Node.js 24.23.0 mediante `.nvmrc` y pnpm 10.34.9 mediante `packageManager`. El manifiesto declara también los motores compatibles. Con las versiones disponibles, ejecutá `nvm use` y `pnpm install --frozen-lockfile` para usar las resoluciones existentes. El flujo está detallado en [Stack tecnológico](TECH_STACK.md).

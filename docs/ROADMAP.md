@@ -109,7 +109,7 @@ Documento de arquitectura que especifique cómo se organizará el código, cómo
 
 ### Tareas completadas
 - [x] Frontend restaurado desde commit f3ba7d3
-- [x] src/App.tsx contiene el frontend Figma Make restaurado
+- [x] En esa etapa, src/App.tsx contenía el frontend restaurado
 - [x] Todos los componentes visuales intactos
 - [x] Diseño visual sin modificaciones
 - [x] Hot reload funcionando
@@ -153,7 +153,7 @@ Documento de arquitectura que especifique cómo se organizará el código, cómo
 ### Tareas principales
 - [x] AGENTS.md: Eliminar referencias a src/api/index.ts, hooks inexistentes, fallbacks automáticos, lista de archivos autorizados, servidor iniciado automáticamente, pnpm type-check. Comandos reales: pnpm dev, pnpm build, pnpm exec tsc --noEmit, pnpm run format.
 - [x] ARCHITECTURE.md: Corregir datos simulados (src/data.ts, sin capa API, sin fallback automático en producción). Multi-tenant: nomenclatura exclusiva (salons→salons, saloon→salon, saloon_members→salon_members). Eliminar ejemplos SQL RLS incompletos. Autenticación: no roles en profiles, diferenciar identidad/sesión/membresía/autorización. Reservas: operación atómica, PostgreSQL constraints, no campo general de disponibilidad. MVP: incluir autenticación, aislamiento multi-tenant, gestión peluquerías, roles, servicios, profesionales, horarios, reservas con/sin cuenta, cancelaciones, agenda admin, gestión clientes. Eliminar restricciones temporales de Fase 04.3.
-- [x] REQUIREMENTS.md: Sustituir NF-08 por manejo seguro de errores/demo-prod. Eliminar AC-02. Sustituir AC-05 por auth/autorización verificada desde backend. Eliminar objetivos numéricos no aprobados. Diferenciar 5 roles aprobados del visitante invitado. Marcar políticas pendientes. Incorporar activación/desactivación tienda por peluquería. Incorporar cancelaciones y reprogramaciones. Incorporar gestión sucursales y horarios. Incorporar autenticación y multi-tenant. Corregir fila cliente invitado.
+- [x] REQUIREMENTS.md: Documentar el manejo seguro de errores y la separación entre demo y producción. Eliminar AC-02. Sustituir AC-05 por auth/autorización verificada desde backend. Eliminar objetivos numéricos no aprobados. Diferenciar 5 roles aprobados del visitante invitado. Marcar políticas pendientes. Incorporar activación/desactivación tienda por peluquería. Incorporar cancelaciones y reprogramaciones. Incorporar gestión sucursales y horarios. Incorporar autenticación y multi-tenant. Corregir fila cliente invitado.
 - [x] TECH_STACK.md: Differenciar versiones package.json vs pnpm-lock.yaml. No presentar plugins vite.config.ts como dependencias instaladas. Usar fases de incorporación de ROADMAP.md. No describir TypeScript estricto sin revisar tsconfig.json.
 - [x] ROADMAP.md: Actualizar estado de documentos creados. Fases 02 y 03 como consolidadas documentalmente. Eliminar tareas pendientes realizadas. Registrar Fase 04.4 como corrección documental. Mantener Fase 05 como próxima etapa. No cambiar alcance funcional aprobado.
 
@@ -172,27 +172,28 @@ Repositorio con toda la documentación consistente, corregida y lista para la Fa
 
 ---
 
-## Fase 05 — Refactorización modular
+## Fase 05 — Refactorización modular integrada en main
 
-- Separación implementada de páginas, componentes, funcionalidades, hooks, tipos, mocks y formato. La capa API sigue pendiente.
-- Fases 05.1–05.10 desarrolladas con OpenCode. La auditoría de transición toma el código y la ejecución de verificaciones como fuente de verdad.
+La auditoría externa precedió a la integración en `main`. El commit `0de7585` sirve como base de la Fase 06. Los módulos extraídos conservan el frontend original como referencia funcional y la capa API queda pendiente.
 
-### Fase 05.11 — Saneamiento final y transición a Codex
+- **05.11 — Saneamiento y transición a Codex.** Corrección de TS2554 en la galería y restauración de menú móvil, íconos, métricas y presentación pública.
+- **05.12 — Verificación funcional.** Carrito y panel comprobados en Firefox a 1440 y 390 px. La comprobación desde un teléfono físico queda pendiente.
+- **05.13 — Stock del carrito.** Límite por producto, controles deshabilitados al alcanzar el máximo y verificación de estado, eventos y renderizado en Node.
 
-- Se corrigió el error TS2554 en la llamada a `useGallery` y se restauró su comportamiento por evento de scroll.
-- Se recuperaron partes del frontend original afectadas por la extracción modular. Se conservaron las doce definiciones del módulo de datos original.
-- Se consolidaron requisitos, estado actual, arquitectura, stack y reglas de trabajo.
-- Ambos controles de TypeScript, el build y `git diff --check` pasaron. Queda pendiente la comprobación interactiva del frontend en escritorio y móvil.
+## Fase 06 — Infraestructura del frontend
 
-## Fase 06 — Independencia de Figma Make, rutas y librerías
-
-Etapa siguiente, pendiente. Ejecutar en cambios revisables y validar cada paso antes de incorporar el siguiente.
-
-1. Fijar versiones compatibles de Node y pnpm y establecer una instalación con lockfile congelado en CI. Ejecutar ambos controles de TypeScript y el build.
-2. Establecer una referencia visual y de comportamiento en escritorio y móvil para página pública, reservas, carrito, galería, slideshow y panel. Incorporar pruebas de humo y decidir las herramientas de pruebas con autorización.
-3. Migrar a HTML estático el título e idioma del sitio, descripción, favicon, Open Graph y política de indexación de demo. Verificar recursos locales y remotos, base de publicación y mapas de código.
-4. Retirar las funciones de preview y publicación de Make una vez comprobada la paridad de Vite estándar. Mantener React, Tailwind y el alias de fuente. Revisar scripts, hojas de entorno, exposición de variables e ignorados. Validar el build y el preview fuera de Make antes de retirar sus archivos.
-5. Evaluar React Router en un cambio separado preservando enlaces y flujos. Evaluar TanStack Query con un contrato explícito para los datos y los estados de carga y error. Mantener el backend y la autenticación en sus etapas previstas.
+| Etapa | Alcance | Estado |
+|---|---|---|
+| 06.1 — Entorno reproducible | Fijar Node y pnpm y verificar la instalación con lockfile congelado, TypeScript y build. | Verificada localmente |
+| 06.2 — Scripts de calidad e integración continua | Definir comprobaciones y ejecutarlas en CI con instalación reproducible. | Pendiente |
+| 06.3 — Pruebas automatizadas y referencia visual | Incorporar pruebas de humo y registrar el comportamiento y la apariencia en escritorio y móvil. | Pendiente |
+| 06.4 — Migración de metadatos y recursos estáticos | Migrar título, idioma, descripción, favicon, Open Graph e indexación. Verificar las rutas de recursos y la base de publicación. | Pendiente |
+| 06.5 — Independización de Figma Make | Verificar la paridad de build y preview con Vite estándar antes de retirar la configuración de Make. | Pendiente |
+| 06.6 — React Router | Incorporar rutas y preservar enlaces y flujos existentes. | Pendiente |
+| 06.7 — TanStack Query | Definir el contrato de datos y los estados de carga y error. | Pendiente |
+| 06.8 — Zod y React Hook Form | Incorporar esquemas y validación de formularios. | Pendiente |
+| 06.9 — Variables de entorno y configuración segura | Revisar variables públicas, configuración privada e ignorados. | Pendiente |
+| 06.10 — Auditoría final e integración | Verificar la paridad del frontend y revisar la rama antes de integrarla. | Pendiente |
 
 ---
 
@@ -200,7 +201,7 @@ Etapa siguiente, pendiente. Ejecutar en cambios revisables y validar cada paso a
 
 | Fase | Nombre | Estado | Prioridad |
 |------|--------|--------|-----------|
-| 01 | Auditoría inicial | ✅ Complegada | Alta (actual) |
+| 01 | Auditoría inicial | ✅ Complegada | Alta |
 | 02 | Requerimientos | ✅ Consolidada documentalmente | Alta |
 | 03 | Arquitectura | ✅ Consolidada documentalmente | Alta |
 | 04 | Entorno de desarrollo | ✅ Configurado | Alta |
@@ -208,14 +209,13 @@ Etapa siguiente, pendiente. Ejecutar en cambios revisables y validar cada paso a
 | 04.2 | Versionado GitHub | ✅ Realizado | Alta |
 | 04.3 | Consolidación documental | ✅ Realizada | Alta |
 | 04.4 | Correcciones documentales | ✅ Realizada | Alta |
-| 05 | Refactorización modular | Revisión final en curso | Alta |
+| 05 | Refactorización modular | Integrada en main | Alta |
 | 05.1-05.6 | Extracción de componentes | ✅ Realizada | Alta |
 | 05.7 | Separación tipos y datos | ✅ Realizada | Alta |
 | 05.8 | Auditoría integral | ✅ Realizada | Alta |
 | 05.9 | Problemas preexistentes detectados | ✅ Realizada | Alta |
 | 05.10 | Correcciones finales | ✅ Realizada | Alta |
-| 05.11 | Saneamiento y transición a Codex | Verificación visual pendiente | Alta |
-| 06 | Independencia de Figma Make, rutas y librerías | ⏳ Pendiente | Alta |
+| 06 | Infraestructura del frontend | En curso | Alta |
 | 07 | Skills, MCP y calidad | ⏳ Pendiente | Media |
 | 08 | Diseño base de datos | ⏳ Pendiente | Alta |
 | 09 | Backend, auth y seguridad | ⏳ Pendiente | Alta |

@@ -1,5 +1,12 @@
 # Casa Alba — Stack tecnológico
 
+## Entorno de desarrollo reproducible
+
+- Node.js `24.23.0` es la versión de referencia. Con nvm y esa versión instalada, ejecutá `nvm use` desde la raíz para seleccionarla a partir de `.nvmrc`.
+- `package.json` declara `engines.node` como `>=24.23.0 <25` y `engines.pnpm` como `10.34.9`. El rango admite actualizaciones dentro de Node 24 a partir de la versión de referencia.
+- `packageManager` fija `pnpm@10.34.9`. Verificá las versiones con `node --version` y `pnpm --version`.
+- Ejecutá `pnpm install --frozen-lockfile` para instalar las versiones resueltas en `pnpm-lock.yaml`. El lockfile usa el formato 9.0.
+
 ## Dependencias del frontend
 
 | Paquete | Declarado en `package.json` | Resuelto en `pnpm-lock.yaml` |
@@ -16,7 +23,7 @@
 | `@types/react` | `^19.0.0` | `19.2.14` |
 | `@types/react-dom` | `^19.0.0` | `19.2.3` |
 
-React y React DOM se declaran como dependencias de ejecución. Las demás son de desarrollo. TypeScript usa `strict`, objetivo ES2020 y resolución `bundler`. El lockfile es formato 9.0. La auditoría usó Node 24.23.0 y pnpm 10.34.9 disponibles localmente. Vite 8.1.7 declara Node `^20.19.0 || >=22.12.0`. El repositorio carece de `engines`, `packageManager` y archivo de versión de Node.
+React y React DOM se declaran como dependencias de ejecución. Las demás son de desarrollo. TypeScript usa `strict`, objetivo ES2020 y resolución `bundler`. Vite 8.1.7 admite Node `^20.19.0 || >=22.12.0`, incluido Node 24.23.0.
 
 ## Figma Make e infraestructura
 
@@ -30,4 +37,4 @@ React y React DOM se declaran como dependencias de ejecución. Las demás son de
 
 ## Propuestas futuras
 
-React Router y TanStack Query se evaluarán en la Fase 06. Supabase/PostgreSQL y Supabase Auth corresponden a diseño de base de datos y backend. Zod y React Hook Form son opciones de validación y formularios. Mercado Pago, WhatsApp, Vitest, Playwright y el alojamiento definitivo corresponden a etapas posteriores o requieren aprobación específica.
+React Router y TanStack Query se evaluarán en la Fase 06. Supabase/PostgreSQL y Supabase Auth corresponden a diseño de base de datos y backend. Zod y React Hook Form se evaluarán en la Fase 06.8 para validación y formularios. Mercado Pago, WhatsApp, Vitest, Playwright y el alojamiento definitivo corresponden a etapas posteriores o requieren aprobación específica.
