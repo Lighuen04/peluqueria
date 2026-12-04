@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 
 export function useGallery() {
   const [galleryProgress, setGalleryProgress] = useState(0);
@@ -10,19 +10,12 @@ export function useGallery() {
     container.scrollBy({ left: direction * container.clientWidth * 0.82, behavior: "smooth" });
   };
 
-  const updateGalleryProgress = (_event?: React.UIEvent<HTMLDivElement>) => {
+  const updateGalleryProgress = () => {
     const container = galleryRef.current;
     if (!container) return;
     const maxScroll = container.scrollWidth - container.clientWidth;
     setGalleryProgress(maxScroll > 0 ? container.scrollLeft / maxScroll : 0);
   };
-
-  useEffect(() => {
-    const container = galleryRef.current;
-    if (!container) return;
-    const maxScroll = container.scrollWidth - container.clientWidth;
-    setGalleryProgress(maxScroll > 0 ? container.scrollLeft / maxScroll : 0);
-  }, [galleryRef]);
 
   return {
     galleryProgress,

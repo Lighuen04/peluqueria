@@ -19,6 +19,7 @@ export default function Header({ onBooking, onCart, cartCount, onAdmin }: { onBo
           <button onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center lg:hidden" aria-label="Abrir menú"><Icon name={open ? "close" : "menu"} /></button>
         </div>
       </div>
+      {open && <div className="border-t border-black/10 bg-[#f1ede4] px-5 py-6 lg:hidden"><nav className="flex flex-col items-start gap-5 font-display text-3xl"><a href="#servicios" onClick={() => setOpen(false)}>Servicios</a><a href="#productos" onClick={() => setOpen(false)}>Productos</a><a href="#galeria" onClick={() => setOpen(false)}>Galería</a><a href="#contacto" onClick={() => setOpen(false)}>Visitanos</a></nav><button onClick={onAdmin} className="mt-7 text-xs uppercase tracking-[.15em]">Ingresar al panel</button></div>}
     </header>
   );
 }
