@@ -15,7 +15,7 @@
 - [x] Actualización de AGENTS.md con reglas de desarrollo
 
 ### Estado: ✅ Complegada
-### Prioridad: Alta (actual)
+### Prioridad: Alta
 
 ---
 
@@ -89,7 +89,7 @@ Documento de arquitectura que especifique cómo se organizará el código, cómo
 
 ### Tareas completadas
 - [x] React 19 instalado y funcional
-- [x] TypeScript 5.7 configurado
+- [x] TypeScript configurado con modo estricto
 - [x] Vite 8 con plugins de Figma Make
 - [x] Tailwind CSS 4 integrado
 - [x] pnpm como gestor de paquetes
@@ -172,29 +172,27 @@ Repositorio con toda la documentación consistente, corregida y lista para la Fa
 
 ---
 
-## Fase 05: Refactorización modular
+## Fase 05 — Refactorización modular
 
-**Objetivo**: Refactorizar el código fuente para adoptar arquitectura modular por funcionalidades.
+- Separación implementada de páginas, componentes, funcionalidades, hooks, tipos, mocks y formato. La capa API sigue pendiente.
+- Fases 05.1–05.10 desarrolladas con OpenCode. La auditoría de transición toma el código y la ejecución de verificaciones como fuente de verdad.
 
-### Tareas
-1. [x] Módulo API layer con hooks personalizados (cuando esté autorizado)
-2. [x] Módulo types con tipos centralizados (src/types/domain.ts)
-3. [x] Módulo hooks personalizados (useCart, useSlideshow, useGallery)
-4. [x] Módulo componentes reorganizados (7 componentes extraídos)
-5. [x] Módulo páginas creadas (PublicSite, AdminPanel)
-6. [x] Módulo utilidades (src/utils/format.ts)
-7. [x] Migración de datos simulados (src/mocks/data.ts)
-8. [x] Eliminación de src/data.ts
-9. [x] Auditoría integral completada (Fase 05.9)
-10. [x] Correcciones finales (Fase 05.10)
-11. [x] Documentación actualizada (AGENTS.md, CURRENT_STATE.md, ROADMAP.md, REQUIREMENTS.md, ARCHITECTURE.md)
-12. [x] TypeScript sin errores y build exitoso
+### Fase 05.11 — Saneamiento final y transición a Codex
 
-### Criterios de aceptación
-- [ ] Código reorganizado en módulos por funcionalidad
-- [ ] Components consumen datos mediante imports desde src/data.ts o capa API
-- [ ] Estructura preparada para futura integración Supabase
-- [ ] No hay importsdirectos a data.ts desde components (o migración planificada)
+- Se corrigió el error TS2554 en la llamada a `useGallery` y se restauró su comportamiento por evento de scroll.
+- Se recuperaron partes del frontend original afectadas por la extracción modular. Se conservaron las doce definiciones del módulo de datos original.
+- Se consolidaron requisitos, estado actual, arquitectura, stack y reglas de trabajo.
+- Ambos controles de TypeScript, el build y `git diff --check` pasaron. Queda pendiente la comprobación interactiva del frontend en escritorio y móvil.
+
+## Fase 06 — Independencia de Figma Make, rutas y librerías
+
+Etapa siguiente, pendiente. Ejecutar en cambios revisables y validar cada paso antes de incorporar el siguiente.
+
+1. Fijar versiones compatibles de Node y pnpm y establecer una instalación con lockfile congelado en CI. Ejecutar ambos controles de TypeScript y el build.
+2. Establecer una referencia visual y de comportamiento en escritorio y móvil para página pública, reservas, carrito, galería, slideshow y panel. Incorporar pruebas de humo y decidir las herramientas de pruebas con autorización.
+3. Migrar a HTML estático el título e idioma del sitio, descripción, favicon, Open Graph y política de indexación de demo. Verificar recursos locales y remotos, base de publicación y mapas de código.
+4. Retirar las funciones de preview y publicación de Make una vez comprobada la paridad de Vite estándar. Mantener React, Tailwind y el alias de fuente. Revisar scripts, hojas de entorno, exposición de variables e ignorados. Validar el build y el preview fuera de Make antes de retirar sus archivos.
+5. Evaluar React Router en un cambio separado preservando enlaces y flujos. Evaluar TanStack Query con un contrato explícito para los datos y los estados de carga y error. Mantener el backend y la autenticación en sus etapas previstas.
 
 ---
 
@@ -210,13 +208,14 @@ Repositorio con toda la documentación consistente, corregida y lista para la Fa
 | 04.2 | Versionado GitHub | ✅ Realizado | Alta |
 | 04.3 | Consolidación documental | ✅ Realizada | Alta |
 | 04.4 | Correcciones documentales | ✅ Realizada | Alta |
-| 05 | Refactorización modular | ✅ Realizada | Alta |
+| 05 | Refactorización modular | Revisión final en curso | Alta |
 | 05.1-05.6 | Extracción de componentes | ✅ Realizada | Alta |
 | 05.7 | Separación tipos y datos | ✅ Realizada | Alta |
 | 05.8 | Auditoría integral | ✅ Realizada | Alta |
 | 05.9 | Problemas preexistentes detectados | ✅ Realizada | Alta |
 | 05.10 | Correcciones finales | ✅ Realizada | Alta |
-| 06 | Rutas y librerías | ⏳ Pendiente | Alta |
+| 05.11 | Saneamiento y transición a Codex | Verificación visual pendiente | Alta |
+| 06 | Independencia de Figma Make, rutas y librerías | ⏳ Pendiente | Alta |
 | 07 | Skills, MCP y calidad | ⏳ Pendiente | Media |
 | 08 | Diseño base de datos | ⏳ Pendiente | Alta |
 | 09 | Backend, auth y seguridad | ⏳ Pendiente | Alta |
@@ -242,56 +241,3 @@ Repositorio con toda la documentación consistente, corregida y lista para la Fa
 4. **Autenticación diferenciada (corregida)**: Separación clara de identidad (`auth.uid()`), sesión (JWT), membresía (`salon_members`/`branch_members`) y autorización (RLS policies).
 
 5. **Reserva transaccional (corregida)**: Operación atómica con restricciones PostgreSQL, no campos de disponibilidad generalizados.
-
-### Dependencias Fijas (No Tocar en Fase Actual)
-- `react`: ^19.0.0
-- `react-dom`: ^19.0.0
-- `vite`: ^8.1.7
-- `tailwindcss`: ^4.0.0
-- `@tailwindcss/vite`: ^4.0.0
-- `typescript`: ^5.7.0
-
-### Tecnologías a Agregar Después (según ROADMAP.md)
-- Supabase (Fase 03)
-- React Router (Fase 06)
-- TanStack Query (Fase 06)
-- Zod (Fase 05)
-- React Hook Form (Fase 05)
-- Mercado Pago SDK (Fase 12)
-- Vitest (Fase 13)
-- Playwright (Fase 13)
-
-### Checklist de Verificación por Fase
-
-#### ✅ Fase 01 Complegados
-- [x] docs/PROJECT_CONTEXT.md creado
-- [x] docs/CURRENT_STATE.md creado
-- [x] docs/TECH_STACK.md creado
-- [x] docs/ROADMAP.md creado
-- [x] AGENTS.md actualizado con nuevas reglas
-- [x] src/types.ts creado (migración de data.ts)
-- [x] Sin modificaciones en diseño visual
-- [x] Sin nuevas dependencias instaladas
-- [x] Sin backend real creado
-
-#### ✅ Fase 02 Consolidada
-- [x] docs/REQUIREMENTS.md creado y corregido
-- [x] docs/ARCHITECTURE.md creado y corregido
-- [x] Requerimientos funcionales definidos
-- [x] Roles y permisos preliminares definidos
-
-#### ✅ Fase 03 Consolidada
-- [x] docs/ARCHITECTURE.md con arquitectura multi-tenant
-- [x] Nomenclatura correcta (salons, salon_id, salon_members, branches, branch_members)
-- [x] Modelo de usuarios y memberships propuesto
-
-#### 📋 Fase 04.4 Actual (Correcciones)
-- [x] AGENTS.md corregido (referencias eliminadas, comandos reales)
-- [x] ARCHITECTURE.md corregido (datos, multi-tenant, RLS, auth, reservas, MVP)
-- [x] REQUIREMENTS.md corregido (NF-08, AC-02, AC-05, roles, identificación invitado)
-- [x] TECH_STACK.md actualizado (versiones, plugins, fases)
-- [x] ROADMAP.md actualizado (estados, fase 04.4 registrada)
-
-#### ⏳ Próximo: Fase 05
-- [ ] Refactorización modular del código fuente
-- [ ] Preparación para integración API real

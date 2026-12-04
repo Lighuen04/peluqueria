@@ -1,5 +1,18 @@
 # REQUIREMENTS.md — Casa Alba SaaS
 
+## Decisiones funcionales aprobadas
+
+1. SaaS multi-tenant para múltiples peluquerías.
+2. Reservas con cuenta o como invitado.
+3. Señas configurables por peluquería.
+4. Políticas de cancelación configurables por peluquería.
+5. Tienda activable o desactivable por peluquería.
+6. Entrega de productos exclusivamente mediante retiro en el local.
+7. Arquitectura preparada para múltiples sucursales.
+8. WhatsApp como integración posterior.
+9. Comisiones de profesionales como funcionalidad futura.
+10. Roles iniciales de dueño, administrador, recepcionista, profesional y cliente.
+
 ## Requerimientos Funcionales
 
 | ID | Requerimiento | Descripción | Prioridad |
@@ -14,6 +27,12 @@
 | FR-08 | Búsqueda y filtrado | Filtrar servicios por categoría, productos por categoría (pelo, barba, styling). | Media |
 | FR-09 | Información de contacto | Ubicación (dirección), horarios de atención y datos de contacto (teléfono, email). | Media |
 | FR-10 | Galería de portafolio | Mostrar imágenes de trabajos realizados con navegación y scroll. | Baja |
+| FR-11 | Autenticación | Iniciar y cerrar sesión para personal y clientes con cuenta. El acceso a operaciones protegidas exige una sesión válida y autorización del backend. | Alta |
+| FR-12 | Aislamiento multi-tenant | Separar datos y configuración por peluquería y aplicar el alcance de sucursal, el rol y la titularidad de los recursos según la operación. | Alta |
+| FR-13 | Horarios individuales | Configurar y consultar la disponibilidad por profesional dentro del horario de atención aplicable. | Alta |
+| FR-14 | Cancelaciones | Cancelar reservas con permiso específico sobre la cita y según la política configurada por la peluquería. Liberar el horario al confirmar la operación. | Alta |
+| FR-15 | Reprogramaciones | Reprogramar reservas con permiso específico. Validar el nuevo horario y aplicar el cambio como una operación atómica. | Alta |
+| FR-16 | Configuración de tienda | Activar o desactivar la tienda de cada peluquería. Los pedidos se entregan exclusivamente mediante retiro en el local. | Alta |
 
 ## Reglas de Negocio
 
@@ -34,16 +53,14 @@
 
 | ID | Requerimiento | Descripción |
 |----|--------------|-------------|
-| NF-01 | Seguridad en manejo de errores | Separación clara entre datos de demostración y entorno de producción. Los errores de backend nunca deben exponer o sustituir datos simulados en producción. |
+| NF-01 | Seguridad en manejo de errores | Separación clara entre datos de demostración y entorno de producción. Ante errores del backend en producción, mostrar un estado seguro de error o indisponibilidad y excluir datos de demostración. |
 | NF-02 | Responsividad | Interfaz usable en dispositivos móviles, tablets y desktop (1440px máximo). |
 | NF-03 | Accesibilidad | Contraste de colores adecuado, navegación con teclado soportada, labels ARIA en elementos críticos. |
 | NF-04 | Seguridad | No exponer credenciales ni datos sensibles en el frontend. Validar permisos desde backend. |
 | NF-05 | Escalabilidad | Arquitectura preparada para soportar múltiples peluquerías (multi-tenant) sin reestructuración mayor. |
 | NF-06 | Mantenibilidad | Código modular, tipos TypeScript definidos, sin duplicación de lógica. |
-| NF-07 | Separación demo/producción | Estructura definida para distinguir entre modo desarrollo con datos simulados y modo producción con conexión real. |
 | NF-08 | SEO | Elementos meta (title, description) adecuados para cada página pública. |
 | NF-09 | Internacionalización | Estructura preparada para añadir nuevos idiomas en fases futuras. |
-| NF-10 | Manejo seguro de errores | Estructura definida para distinguir entre modo desarrollo con datos simulados y modo producción con conexión real. |
 
 ## Roles y Permisos Preliminares
 
@@ -62,13 +79,13 @@
 
 | ID | Criterio | Descripción |
 |----|----------|-------------|
-| AC-01 | Reservas funcionales | Usuario puede completar el drawer de 3 pasos y obtener confirmación de turno. |
+| AC-01 | Reservas funcionales | Usuario puede completar el drawer de 3 pasos y obtener confirmación después de que el servidor cree la reserva. |
 | AC-03 | Stock display | Productos con stock < 5 muestran badge "Últimas unidades" en rojo; stock >= 5 muestra número normal. |
 | AC-04 | Reservas superpuestas | Sistema previene reservas concurrentes para el mismo profesional y horario. |
-| AC-05 | Autenticación y autorización admin verificadas desde backend | Las rutas protegidas del frontend deben corroborarse con políticas RLS en el backend; el estado local admin no es mecanismo de seguridad. |
+| AC-05 | Autenticación y autorización admin verificadas desde backend | El backend debe validar la identidad y los permisos y aplicar políticas RLS sobre los datos. |
 | AC-06 | Header consistente | Header aparece en todas las páginas públicas con navegación, carrito y botón de panel. |
 | AC-07 | Footer consistente | Footer aparece en todas las páginas con copyright, redes sociales y acceso panel. |
-| AC-08 | Hero slideshow | Slideshow automático avanza cada 5.5 segundos, navegación manual disponible. |
+| AC-08 | Hero slideshow | Slideshow automático avanza cada 5,5 segundos. La navegación manual es un criterio pendiente del producto. |
 | AC-09 | Carrito cálculo | Total del carrito suma price × quantity de todos los items seleccionados. |
 | AC-10 | Formato de precio | Precios formateados en ARS (formato $32.000, sin decimales). |
 
@@ -76,7 +93,7 @@
 
 | ID | Decisión | Estado | Comentario |
 |----|----------|--------|------------|
-| DC-01 | Precio de las señas | Pendiente | Cada peluquería definirá monto configurable; por defecto "no requerida" en datos actuales. |
+| DC-01 | Precio de las señas | Pendiente | Cada peluquería definirá monto configurable; el prototipo carece de cobro de señas. |
 | DC-02 | Política de cancelación | Pendiente | Definir horarios mínimos (24h, 12h, 48h) y condiciones de reembolso. |
 | DC-03 | Comisiones profesionales | Pendiente | Por definir; fase posterior a MVP inicial. |
 | DC-04 | Integración WhatsApp | Pendiente | Notificaciones automáticas de reservas; fase posterior. |
@@ -84,15 +101,15 @@
 | DC-06 | Precios por sucursal | Pendiente | Cada sucursal podría tener precios diferentes; definido por configuración por tenant. |
 | DC-07 | Catálogo de productos por sucursal | Pendiente | Cada peluquería puede tener productos diferentes o compartidos. |
 | DC-08 | Horarios variables por sucursal | Pendiente | Cada sucursal puede tener horarios de atención diferentes. |
-| DC-09 | Modo demo vs. modo real | Pendiente | Interfaz para alternar entre modo mock y modo backend real (controlado). |
+| DC-09 | Modo demo vs. modo real | Pendiente | Definir cómo identificar el entorno de demostración. La producción operativa debe usar la fuente real y mostrar un error seguro ante fallos. |
 | DC-10 | Frecuencia de notificaciones WhatsApp | Pendiente | Recordatorio 24h antes, confirmación inmediata, cancelación. |
 
 ## Identificadores Únicos
 
-Todos los IDs en este documento son consecutivos y únicos:
-- Requerimientos: FR-01 a FR-10
+Los identificadores se conservan para mantener las referencias históricas.
+- Requerimientos: FR-01 a FR-16
 - Reglas de negocio: BN-01 a BN-10
-- Requerimientos no funcionales: NF-01 a NF-09 (9 items, NF-08 reemplazado)
+- Requerimientos no funcionales: NF-01 a NF-06, NF-08 y NF-09 (NF-07 y NF-10 consolidados en NF-01)
 - Roles: 5 roles aprobados + Visitante invitado (sin cuenta persistente)
 - Criterios de aceptación: AC-01, AC-03 a AC-10 (AC-02 eliminado, AC-05 reescrito)
 - Decisiones comerciales: DC-01 a DC-10
