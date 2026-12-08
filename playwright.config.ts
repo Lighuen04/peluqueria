@@ -1,10 +1,28 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const baseURL = "http://127.0.0.1:4173";
+const desktop = { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } };
+const mobile = {
+  ...devices["iPhone 13"],
+  browserName: "chromium" as const,
+  viewport: { width: 390, height: 844 },
+};
+const visualSpec = "**/visual.spec.ts";
 
 export default defineConfig({
   testDir: "./e2e",
   timeout: 30_000,
+  updateSnapshots: "none",
+  snapshotPathTemplate: "{testDir}/__snapshots__/{platform}/{projectName}/{arg}{ext}",
+  expect: {
+    toHaveScreenshot: {
+      animations: "disabled",
+      caret: "hide",
+      scale: "css",
+      threshold: 0.05,
+      maxDiffPixels: 0,
+    },
+  },
   retries: 0,
   workers: 2,
   reporter: [["list"], ["html", { open: "never" }]],
@@ -18,11 +36,23 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+      testIgnore: visualSpec,
+      use: desktop,
     },
     {
       name: "móvil",
-      use: { ...devices["iPhone 13"], browserName: "chromium", viewport: { width: 390, height: 844 } },
+      testIgnore: visualSpec,
+      use: mobile,
+    },
+    {
+      name: "visual-escritorio",
+      testMatch: visualSpec,
+      use: { ...desktop, deviceScaleFactor: 1, colorScheme: "light", reducedMotion: "reduce" },
+    },
+    {
+      name: "visual-movil",
+      testMatch: visualSpec,
+      use: { ...mobile, deviceScaleFactor: 1, colorScheme: "light", reducedMotion: "reduce" },
     },
   ],
   webServer: {
