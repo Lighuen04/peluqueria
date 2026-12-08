@@ -72,7 +72,9 @@ test("referencias del sitio público", async ({ page, isMobile }) => {
   await expect(page.locator("#productos")).toHaveScreenshot("catalogo.png");
   await expect(page.locator("#galeria")).toHaveScreenshot("galeria.png");
 
-  await regionStyle.evaluate((style) => style.remove());
+  await regionStyle.evaluate((style) => {
+    style.parentNode?.removeChild(style);
+  });
 
   if (isMobile) {
     await page.evaluate(() => window.scrollTo(0, 0));

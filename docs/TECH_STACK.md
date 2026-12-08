@@ -59,7 +59,13 @@ Playwright se declara y resuelve como `@playwright/test@1.65.2`. Las pruebas uni
 - `pnpm run test:e2e` ejecuta las cuatro suites de `e2e/` en modo headless. Los proyectos usan Chromium a 1440 × 900 en escritorio y con emulación táctil de iPhone 13 a 390 × 844.
 - Playwright inicia el bundle de producción con Vite preview en `http://127.0.0.1:4173`, con puerto estricto y un servidor nuevo. Las pruebas bloquean peticiones HTTP externas para funcionar sin imágenes ni fuentes remotas.
 - `pnpm run test:e2e:ui` abre la interfaz interactiva y `pnpm run test:e2e:report` abre el último informe HTML. Se generan capturas y se conservan trazas ante fallos. El video está deshabilitado y no hay reintentos.
-- 06.3.4 definirá la referencia visual. 06.3.5 incorporará las suites al workflow de CI.
+### Comparaciones visuales
+
+- `pnpm run test:visual` usa exclusivamente `visual-escritorio` y `visual-movil`. Las referencias candidatas están en `e2e/__snapshots__/<plataforma>/<proyecto>/`. Los informes y las diferencias de ejecución quedan en los directorios de artefactos ignorados.
+- `pnpm run test:visual:update` es la operación explícita para generar o actualizar referencias. Revisá las imágenes y el diff antes de aceptarlas. La comparación ordinaria usa `updateSnapshots: "none"`.
+- Las referencias se generan con Playwright 1.65.2, Chromium 159.0.8154.6 y Linux Mint 22.3. Los viewports son 1440 × 900 y 390 × 844, con escala de dispositivo 1 y salida CSS. Se desactivan las animaciones para capturar, se fija el slideshow en la primera diapositiva y se restablece el desplazamiento según el recorte.
+- Se decodifican las imágenes y se espera la carga de fuentes. Las imágenes locales se conservan y las externas se sustituyen por un SVG de prueba. Liberation Sans y Liberation Serif locales sustituyen DM Sans e Instrument Serif. Las demás solicitudes HTTP externas se bloquean. Las candidatas representan la estructura del diseño con esos recursos de prueba.
+- La comparación usa un umbral perceptual por píxel de 0,05 y admite cero píxeles que superen ese umbral. La rasterización puede variar entre sistemas, incluso entre Linux Mint y Ubuntu 24.04. La estrategia de ejecución en CI queda pendiente para 06.3.5.
 
 ## Figma Make e infraestructura
 

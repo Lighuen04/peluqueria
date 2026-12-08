@@ -45,7 +45,7 @@ La Fase 06.3.1 incorpora Vitest para la lógica del carrito y el formato monetar
 
 La Fase 06.3.2 agrega React Testing Library y jsdom para las pruebas `.test.tsx` y conserva Node para las unitarias. Las suites ejercitan el carrito con el hook real, el flujo simulado de reservas, el encabezado, el panel y la integración del catálogo con el carrito en `App`. La eliminación de un producto se verifica observando su fila en el DOM.
 
-La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 casos de componentes e integración pasaron en la verificación local. Las pruebas en jsdom comprueban el comportamiento del DOM. La presentación responsive y la referencia visual requieren un navegador. La confirmación de reserva sigue siendo simulada y la selección del período del panel conserva las citas de ejemplo. La referencia visual y la integración en CI quedan para las fases 06.3.4 y 06.3.5.
+La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 casos de componentes e integración pasaron en la verificación local. Las pruebas en jsdom comprueban el comportamiento del DOM. La presentación responsive y la referencia visual requieren un navegador. La confirmación de reserva sigue siendo simulada y la selección del período del panel conserva las citas de ejemplo. La integración de las suites en CI queda para la Fase 06.3.5.
 
 
 ## Pruebas E2E
@@ -53,3 +53,10 @@ La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 cas
 La Fase 06.3.3 agrega Playwright 1.65.2 y Chromium administrado para probar el bundle local de Vite. Las cuatro suites cubren navegación pública, galería y slideshow, confirmación simulada de reserva, stock y total del carrito, y los controles de demostración del panel.
 
 La ejecución local aprobó 14 casos, siete en escritorio a 1440 × 900 y siete en emulación móvil a 390 × 844. El sitio público pasó la comprobación de ancho del documento en ambos proyectos. En el panel móvil se verificaron el acceso, el contenido y el selector de período. El botón de regreso permanece en la barra lateral oculta, el menú móvil del panel carece de acción y se midieron 272 px de desbordamiento horizontal. La comprobación del contenido del panel móvil no valida su distribución responsive.
+
+
+## Referencias visuales candidatas
+
+La Fase 06.3.4 generó 22 referencias para comparación y una captura de diagnóstico en `e2e/__snapshots__/linux/`. Hay 11 comparaciones por viewport. Cubren sitio público, hero, servicios, catálogo, galería, reserva y carrito, más el panel administrativo en escritorio y el menú público abierto en móvil. Los ocho casos visuales se ejecutan con `pnpm run test:visual`, separado de la suite funcional. Pasaron dos ejecuciones consecutivas sin actualizar los PNG y sus hashes SHA-256 se mantuvieron. Las 40 pruebas de Vitest y las 14 ejecuciones E2E funcionales también pasaron.
+
+La captura móvil del panel queda fuera de las comparaciones. Se volvieron a observar 272 px de desbordamiento horizontal, el menú sin efecto y el regreso oculto. Las referencias siguen siendo candidatas hasta la revisión del propietario. Los recursos sustituidos y las diferencias posibles entre sistemas se describen en [Stack tecnológico](TECH_STACK.md).
