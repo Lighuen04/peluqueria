@@ -193,7 +193,7 @@ La auditoría externa precedió a la integración en `main`. El commit `0de7585`
 | 06.3.5 — Integración de pruebas en CI | Incorporar al workflow las pruebas verificadas. | Completada y verificada localmente y en GitHub Actions (`af85954`) |
 | 06.4 — Migración de metadatos y recursos estáticos | Migrar título, idioma, descripción, favicon, Open Graph e indexación. Verificar las rutas de recursos y la base de publicación. | Implementada y verificada localmente: `check`, Vitest, E2E, build y preview con las configuraciones `FIGMA_PUBLIC_URL=/casa-alba` y `FIGMA_PUBLIC_URL=/casa-alba/`, navegando en ambos casos a `/casa-alba/`. Se conservan el favicon provisional y la indexación restringida; `og:image` y canonical quedan pendientes. |
 | 06.4.1 — Gobernanza y seguridad | Proteger ramas y variables privadas; documentar autonomía acotada y entrega de PR con CI obligatoria. | En curso: integración del orquestador y verificación de entrega pendientes de cierre. |
-| 06.5 — Independización de Figma Make | Verificar la paridad de build y preview con Vite estándar antes de retirar la configuración de Make. | Pendiente |
+| 06.5 — Independización de Figma Make | Verificar la paridad de build y preview con Vite estándar antes de retirar la configuración de Make. | En curso: configuración Vite estándar candidata; revisión de preview y limpieza de herramientas Make pendientes. |
 | 06.6 — React Router | Incorporar rutas y preservar enlaces y flujos existentes. | Pendiente |
 | 06.7 — TanStack Query | Definir el contrato de datos y los estados de carga y error. | Pendiente |
 | 06.8 — Zod y React Hook Form | Incorporar esquemas y validación de formularios. | Pendiente |
