@@ -30,8 +30,8 @@ React y React DOM se declaran como dependencias de ejecución. Las demás son de
 
 - `pnpm run check` ejecuta `typecheck`, `typecheck:unused` y `build` en ese orden. Los dos controles de TypeScript también se pueden ejecutar por separado.
 - `pnpm run format:check` usa `oxfmt --check` para informar diferencias sin escribir archivos. La deuda de formato preexistente queda fuera del control bloqueante de CI.
-- `.github/workflows/ci.yml` usa Ubuntu 24.04, permisos de lectura, un máximo de 10 minutos y cancelación de ejecuciones obsoletas por rama o pull request. Resuelve Node desde `.nvmrc` y pnpm desde `packageManager`, comprueba ambas versiones, restaura la caché del almacén de pnpm y ejecuta `pnpm install --frozen-lockfile` y `pnpm run check`. El workflow solo realiza verificaciones y compilación, sin despliegue automático.
-- Las acciones están fijadas al SHA completo de sus publicaciones oficiales. [Checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [pnpm Action Setup v6.1.1](https://github.com/pnpm/action-setup/releases/tag/v6.1.1) y [Setup Node v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0).
+- `.github/workflows/ci.yml` usa Ubuntu 24.04, permisos de lectura, un máximo de 20 minutos y cancelación de ejecuciones obsoletas por rama o pull request. Resuelve Node desde `.nvmrc` y pnpm desde `packageManager`, comprueba ambas versiones, restaura la caché del almacén de pnpm y ejecuta `pnpm install --frozen-lockfile`, `pnpm run check`, `pnpm test`, la instalación de Chromium y `pnpm run test:e2e` en un único job secuencial. El timeout subió de 10 a 20 minutos en la Fase 06.3.5 para acomodar el navegador y las E2E. El workflow solo realiza verificaciones, compilación y pruebas, sin despliegue automático.
+- Las acciones están fijadas al SHA completo de sus publicaciones oficiales. [Checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [pnpm Action Setup v6.1.1](https://github.com/pnpm/action-setup/releases/tag/v6.1.1), [Setup Node v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0) y [Upload Artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) con SHA `cf430e030ddbb5b0abf93d22962f4752f3646cd9`. Ese SHA fue verificado mediante la API oficial de GitHub por el propietario.
 
 ## Pruebas unitarias y de componentes
 
@@ -39,7 +39,7 @@ Vitest se fija en `5.1.2`, versión estable que admite Node 24 y el Vite 8 del p
 
 `vitest.config.ts` configura el entorno Node y descubre archivos `src/**/*.test.ts` y `src/**/*.test.tsx` con importaciones explícitas de la API de pruebas. La configuración se carga de forma independiente de Vite y Figma Make. TypeScript comprueba las pruebas junto con el código fuente e incluye expresamente la configuración de Vitest.
 
-Usá `pnpm test` para ejecutar la suite una sola vez y `pnpm run test:watch` para trabajar de forma interactiva. Si Vitest detecta un entorno automatizado, usá `pnpm run test:watch --watch` para forzar la observación. La integración de la suite en CI está prevista para la Fase 06.3.5.
+Usá `pnpm test` para ejecutar la suite una sola vez y `pnpm run test:watch` para trabajar de forma interactiva. Si Vitest detecta un entorno automatizado, usá `pnpm run test:watch --watch` para forzar la observación. La integración de la suite en CI se realizó en la Fase 06.3.5: `pnpm test` corre en el job después de `pnpm run check` y antes de las E2E; su ejecución en GitHub Actions está pendiente de verificación.
 
 Las pruebas de componentes se ubican junto a los módulos con el sufijo `.test.tsx`. `@vitest-environment jsdom` selecciona el DOM simulado solo para esas suites. La configuración añade el alias `@` hacia `src/`, transformación JSX automática y un setup con los matchers de jest-dom y limpieza después de cada prueba.
 
@@ -59,13 +59,14 @@ Playwright se declara y resuelve como `@playwright/test@1.65.2`. Las pruebas uni
 - `pnpm run test:e2e` ejecuta las cuatro suites de `e2e/` en modo headless. Los proyectos usan Chromium a 1440 × 900 en escritorio y con emulación táctil de iPhone 13 a 390 × 844.
 - Playwright inicia el bundle de producción con Vite preview en `http://127.0.0.1:4173`, con puerto estricto y un servidor nuevo. Las pruebas bloquean peticiones HTTP externas para funcionar sin imágenes ni fuentes remotas.
 - `pnpm run test:e2e:ui` abre la interfaz interactiva y `pnpm run test:e2e:report` abre el último informe HTML. Se generan capturas y se conservan trazas ante fallos. El video está deshabilitado y no hay reintentos.
+- En CI, la Fase 06.3.5 instala el navegador con `pnpm exec playwright install --with-deps chromium` —sin caché de Chromium— y después ejecuta `pnpm run test:e2e`, que solo corre los proyectos `desktop` y `móvil`. Si el paso E2E falla, el job publica `playwright-report/` y `test-results/` como artefacto diagnóstico con retención de 7 días mediante [Upload Artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2), fijado al SHA `cf430e030ddbb5b0abf93d22962f4752f3646cd9`. Si las E2E no llegan a ejecutarse, no se publica ningún artefacto.
 ### Comparaciones visuales
 
 - `pnpm run test:visual` usa exclusivamente `visual-escritorio` y `visual-movil`. Las referencias candidatas están en `e2e/__snapshots__/<plataforma>/<proyecto>/`. Los informes y las diferencias de ejecución quedan en los directorios de artefactos ignorados.
 - `pnpm run test:visual:update` es la operación explícita para generar o actualizar referencias. Revisá las imágenes y el diff antes de aceptarlas. La comparación ordinaria usa `updateSnapshots: "none"`.
 - Las referencias se generan con Playwright 1.65.2, Chromium 159.0.8154.6 y Linux Mint 22.3. Los viewports son 1440 × 900 y 390 × 844, con escala de dispositivo 1 y salida CSS. Se desactivan las animaciones para capturar, se fija el slideshow en la primera diapositiva y se restablece el desplazamiento según el recorte.
 - Se decodifican las imágenes y se espera la carga de fuentes. Las imágenes locales se conservan y las externas se sustituyen por un SVG de prueba. Liberation Sans y Liberation Serif locales sustituyen DM Sans e Instrument Serif. Las demás solicitudes HTTP externas se bloquean. Las candidatas representan la estructura del diseño con esos recursos de prueba.
-- La comparación usa un umbral perceptual por píxel de 0,05 y admite cero píxeles que superen ese umbral. La rasterización puede variar entre sistemas, incluso entre Linux Mint y Ubuntu 24.04. La estrategia de ejecución en CI queda pendiente para 06.3.5.
+- La comparación usa un umbral perceptual por píxel de 0,05 y admite cero píxeles que superen ese umbral. La rasterización puede variar entre sistemas, incluso entre Linux Mint y Ubuntu 24.04. La Fase 06.3.5 mantuvo las comparaciones visuales fuera de CI: no se ejecutan en el workflow ni son control bloqueante, y siguen siendo locales con `pnpm run test:visual`.
 
 ## Figma Make e infraestructura
 

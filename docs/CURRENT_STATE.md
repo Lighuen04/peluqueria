@@ -34,7 +34,7 @@ La Fase 06.1 fija Node.js 24.23.0 mediante `.nvmrc` y pnpm 10.34.9 mediante `pac
 
 ## Scripts de calidad e integración continua
 
-La Fase 06.2 incorpora `pnpm run check` para los controles de TypeScript, declaraciones sin uso y compilación. El workflow de GitHub Actions usa las versiones fijadas en el repositorio y una instalación con lockfile congelado. Se activa con pushes a `main` y `feat/frontend-infrastructure`, pull requests dirigidos a `main` y ejecución manual. El flujo termina con las comprobaciones del frontend, sin despliegue.
+La Fase 06.2 incorpora `pnpm run check` para los controles de TypeScript, declaraciones sin uso y compilación. El workflow de GitHub Actions usa las versiones fijadas en el repositorio y una instalación con lockfile congelado. Se activa con pushes a `main` y `feat/frontend-infrastructure`, pull requests dirigidos a `main` y ejecución manual. El flujo original terminaba con las comprobaciones del frontend, sin despliegue. La Fase 06.3.5 extiende el mismo job secuencial con las pruebas, descritas más abajo, y el flujo sigue sin despliegue.
 
 Los scripts y la estructura YAML se verificaron localmente. La [primera ejecución en GitHub Actions](https://github.com/Lighuen04/peluqueria/actions/runs/47418911238) finalizó correctamente. Oxfmt detectó 23 archivos con diferencias antes de los cambios. El control de formato es un diagnóstico separado y queda fuera del workflow.
 
@@ -45,7 +45,7 @@ La Fase 06.3.1 incorpora Vitest para la lógica del carrito y el formato monetar
 
 La Fase 06.3.2 agrega React Testing Library y jsdom para las pruebas `.test.tsx` y conserva Node para las unitarias. Las suites ejercitan el carrito con el hook real, el flujo simulado de reservas, el encabezado, el panel y la integración del catálogo con el carrito en `App`. La eliminación de un producto se verifica observando su fila en el DOM.
 
-La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 casos de componentes e integración pasaron en la verificación local. Las pruebas en jsdom comprueban el comportamiento del DOM. La presentación responsive y la referencia visual requieren un navegador. La confirmación de reserva sigue siendo simulada y la selección del período del panel conserva las citas de ejemplo. La integración de las suites en CI queda para la Fase 06.3.5.
+La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 casos de componentes e integración pasaron en la verificación local. Las pruebas en jsdom comprueban el comportamiento del DOM. La presentación responsive y la referencia visual requieren un navegador. La confirmación de reserva sigue siendo simulada y la selección del período del panel conserva las citas de ejemplo. La integración de las suites en CI se incorporó en la Fase 06.3.5; su ejecución en GitHub Actions queda pendiente de verificación.
 
 
 ## Pruebas E2E
@@ -53,6 +53,14 @@ La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 cas
 La Fase 06.3.3 agrega Playwright 1.65.2 y Chromium administrado para probar el bundle local de Vite. Las cuatro suites cubren navegación pública, galería y slideshow, confirmación simulada de reserva, stock y total del carrito, y los controles de demostración del panel.
 
 La ejecución local aprobó 14 casos, siete en escritorio a 1440 × 900 y siete en emulación móvil a 390 × 844. El sitio público pasó la comprobación de ancho del documento en ambos proyectos. En el panel móvil se verificaron el acceso, el contenido y el selector de período. El botón de regreso permanece en la barra lateral oculta, el menú móvil del panel carece de acción y se midieron 272 px de desbordamiento horizontal. La comprobación del contenido del panel móvil no valida su distribución responsive.
+
+## Integración de pruebas en CI
+
+La Fase 06.3.5 incorpora las pruebas verificadas al workflow existente dentro de un único job secuencial: después de `pnpm run check` se ejecutan `pnpm test`, la instalación de Chromium con `pnpm exec playwright install --with-deps chromium` y `pnpm run test:e2e`. La suite E2E en CI usa los proyectos `desktop` y `móvil`, sin pruebas visuales, de modo que las comparaciones de referencia no bloquean la integración.
+
+No se agrega caché de Chromium. Ante un fallo del paso E2E, el job publica `playwright-report/` y `test-results/` como artefacto diagnóstico con retención de 7 días mediante `actions/upload-artifact` fijado al SHA `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (v7.0.2), publicación oficial cuya verificación realizó el propietario. Se conservan las medidas de seguridad existentes: permisos de solo lectura, credenciales no persistidas en el checkout, acciones fijadas por SHA completo y cancelación de ejecuciones obsoletas. El timeout del job pasa de 10 a 20 minutos para acomodar la instalación del navegador y las E2E.
+
+Los cambios permanecen sin ejecutar en el repositorio: la primera ejecución en GitHub Actions y la comprobación de los artefactos ante un fallo real quedan pendientes antes de dar por cerrada la fase.
 
 
 ## Referencias visuales candidatas
