@@ -1,8 +1,4 @@
 {
-  "description": "Una plataforma premium para peluquerías que reúne reservas online, servicios, profesionales, galería y tienda para simplificar la gestión y mejorar la experiencia de sus clientes.",
-  "robots": {
-    "index": false
-  },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false

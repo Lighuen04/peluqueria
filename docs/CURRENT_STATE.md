@@ -68,3 +68,9 @@ La implementación de la Fase 06.3.5 corresponde al commit `af85954`. Las 40 pru
 La Fase 06.3.4 generó 22 referencias para comparación y una captura de diagnóstico en `e2e/__snapshots__/linux/`. Hay 11 comparaciones por viewport. Cubren sitio público, hero, servicios, catálogo, galería, reserva y carrito, más el panel administrativo en escritorio y el menú público abierto en móvil. Los ocho casos visuales se ejecutan con `pnpm run test:visual`, separado de la suite funcional. Pasaron dos ejecuciones consecutivas sin actualizar los PNG y sus hashes SHA-256 se mantuvieron. Las 40 pruebas de Vitest y las 14 ejecuciones E2E funcionales también pasaron.
 
 La captura móvil del panel queda fuera de las comparaciones. Se volvieron a observar 272 px de desbordamiento horizontal, el menú sin efecto y el regreso oculto. Las referencias siguen siendo candidatas hasta la revisión del propietario. Los recursos sustituidos y las diferencias posibles entre sistemas se describen en [Stack tecnológico](TECH_STACK.md).
+
+## Metadatos y recursos estáticos
+
+La Fase 06.4 quedó implementada y verificada localmente. Pasaron `pnpm run check`, `pnpm test`, `pnpm run test:e2e` y `pnpm run build`. Se verificaron las configuraciones `FIGMA_PUBLIC_URL=/casa-alba` y `FIGMA_PUBLIC_URL=/casa-alba/`, navegando en ambos casos a `/casa-alba/`, incluidas las rutas de los recursos estáticos.
+
+Se conservan el favicon provisional, la directiva `noindex, nofollow` y el `robots.txt` con rastreo restringido. La limitación de `robots.txt` en la raíz sigue vigente: el archivo servido como `/casa-alba/robots.txt` no sustituye al `/robots.txt` que los rastreadores consultan en la raíz del dominio. `og:image` y el enlace canonical permanecen pendientes.
