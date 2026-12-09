@@ -34,7 +34,7 @@ La Fase 06.1 fija Node.js 24.23.0 mediante `.nvmrc` y pnpm 10.34.9 mediante `pac
 
 ## Scripts de calidad e integración continua
 
-La Fase 06.2 incorpora `pnpm run check` para los controles de TypeScript, declaraciones sin uso y compilación. El workflow de GitHub Actions usa las versiones fijadas en el repositorio y una instalación con lockfile congelado. Se activa con pushes a `main` y `feat/frontend-infrastructure`, pull requests dirigidos a `main` y ejecución manual. El flujo original terminaba con las comprobaciones del frontend, sin despliegue. La Fase 06.3.5 extiende el mismo job secuencial con las pruebas, descritas más abajo, y el flujo sigue sin despliegue.
+La Fase 06.2 incorpora `pnpm run check` para los controles de TypeScript, declaraciones sin uso y compilación. El workflow de GitHub Actions usa las versiones fijadas en el repositorio y una instalación con lockfile congelado. Se activa con pushes a `main` y `feat/frontend-infrastructure`, pull requests dirigidos a `main` y `feat/frontend-infrastructure` y ejecución manual. El flujo original terminaba con las comprobaciones del frontend, sin despliegue. La Fase 06.3.5 extiende el mismo job secuencial con las pruebas, descritas más abajo, y el flujo sigue sin despliegue.
 
 Los scripts y la estructura YAML se verificaron localmente. La [primera ejecución en GitHub Actions](https://github.com/Lighuen04/peluqueria/actions/runs/47418911238) finalizó correctamente. Oxfmt detectó 23 archivos con diferencias antes de los cambios. El control de formato es un diagnóstico separado y queda fuera del workflow.
 
@@ -74,3 +74,7 @@ La captura móvil del panel queda fuera de las comparaciones. Se volvieron a obs
 La Fase 06.4 quedó implementada y verificada localmente. Pasaron `pnpm run check`, `pnpm test`, `pnpm run test:e2e` y `pnpm run build`. Se verificaron las configuraciones `FIGMA_PUBLIC_URL=/casa-alba` y `FIGMA_PUBLIC_URL=/casa-alba/`, navegando en ambos casos a `/casa-alba/`, incluidas las rutas de los recursos estáticos.
 
 Se conservan el favicon provisional, la directiva `noindex, nofollow` y el `robots.txt` con rastreo restringido. La limitación de `robots.txt` en la raíz sigue vigente: el archivo servido como `/casa-alba/robots.txt` no sustituye al `/robots.txt` que los rastreadores consultan en la raíz del dominio. `og:image` y el enlace canonical permanecen pendientes.
+
+## Gobernanza y seguridad (06.4.1)
+
+El PR #2 habilitó la CI previa al merge en la rama de infraestructura. Las ramas protegidas requieren el check `Verificar frontend` y el merge queda reservado al propietario. La GitHub App dispone de permisos restringidos para entregar PR. La inferencia y escritura aisladas fueron verificadas en pilotos; la autonomía integral, la recuperación de tareas reales y la integración de Codex y Antigravity siguen pendientes. Casa Alba se conserva como marca de demostración del frontend de Peluquerias.
