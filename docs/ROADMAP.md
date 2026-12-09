@@ -190,7 +190,7 @@ La auditoría externa precedió a la integración en `main`. El commit `0de7585`
 | 06.3.2 — React Testing Library y pruebas de componentes | Verificar carrito, reserva, encabezado, panel e integración del sitio en jsdom. | Verificada localmente |
 | 06.3.3 — Playwright y pruebas E2E | Comprobar recorridos del frontend en Chromium de escritorio y móvil. | Verificada localmente, con limitaciones responsive del panel documentadas |
 | 06.3.4 — Referencia visual en escritorio y móvil | Generar y comprobar las referencias candidatas y el diagnóstico del panel móvil. | Verificación local realizada, aprobación visual del propietario pendiente |
-| 06.3.5 — Integración de pruebas en CI | Incorporar al workflow las pruebas verificadas. | Implementada en la rama, pendiente de verificación en GitHub Actions |
+| 06.3.5 — Integración de pruebas en CI | Incorporar al workflow las pruebas verificadas. | Completada y verificada localmente y en GitHub Actions (`af85954`) |
 | 06.4 — Migración de metadatos y recursos estáticos | Migrar título, idioma, descripción, favicon, Open Graph e indexación. Verificar las rutas de recursos y la base de publicación. | Pendiente |
 | 06.5 — Independización de Figma Make | Verificar la paridad de build y preview con Vite estándar antes de retirar la configuración de Make. | Pendiente |
 | 06.6 — React Router | Incorporar rutas y preservar enlaces y flujos existentes. | Pendiente |

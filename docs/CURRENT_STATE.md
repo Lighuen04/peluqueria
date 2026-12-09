@@ -45,7 +45,7 @@ La Fase 06.3.1 incorpora Vitest para la lógica del carrito y el formato monetar
 
 La Fase 06.3.2 agrega React Testing Library y jsdom para las pruebas `.test.tsx` y conserva Node para las unitarias. Las suites ejercitan el carrito con el hook real, el flujo simulado de reservas, el encabezado, el panel y la integración del catálogo con el carrito en `App`. La eliminación de un producto se verifica observando su fila en el DOM.
 
-La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 casos de componentes e integración pasaron en la verificación local. Las pruebas en jsdom comprueban el comportamiento del DOM. La presentación responsive y la referencia visual requieren un navegador. La confirmación de reserva sigue siendo simulada y la selección del período del panel conserva las citas de ejemplo. La integración de las suites en CI se incorporó en la Fase 06.3.5; su ejecución en GitHub Actions queda pendiente de verificación.
+La suite corre localmente con `pnpm test`. Las 18 pruebas unitarias y los 22 casos de componentes e integración pasaron en la verificación local. Las pruebas en jsdom comprueban el comportamiento del DOM. La presentación responsive y la referencia visual requieren un navegador. La confirmación de reserva sigue siendo simulada y la selección del período del panel conserva las citas de ejemplo. La integración de las suites en CI se incorporó en la Fase 06.3.5; su ejecución en GitHub Actions quedó verificada.
 
 
 ## Pruebas E2E
@@ -60,7 +60,7 @@ La Fase 06.3.5 incorpora las pruebas verificadas al workflow existente dentro de
 
 No se agrega caché de Chromium. Ante un fallo del paso E2E, el job publica `playwright-report/` y `test-results/` como artefacto diagnóstico con retención de 7 días mediante `actions/upload-artifact` fijado al SHA `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (v7.0.2), publicación oficial cuya verificación realizó el propietario. Se conservan las medidas de seguridad existentes: permisos de solo lectura, credenciales no persistidas en el checkout, acciones fijadas por SHA completo y cancelación de ejecuciones obsoletas. El timeout del job pasa de 10 a 20 minutos para acomodar la instalación del navegador y las E2E.
 
-Los cambios permanecen sin ejecutar en el repositorio: la primera ejecución en GitHub Actions y la comprobación de los artefactos ante un fallo real quedan pendientes antes de dar por cerrada la fase.
+La implementación de la Fase 06.3.5 corresponde al commit `af85954`. Las 40 pruebas de Vitest y las 14 E2E pasaron localmente y en GitHub Actions. La ejecución [48226515211](https://github.com/Lighuen04/peluqueria/actions/runs/48226515211) finalizó correctamente en 80 segundos sin publicar artefactos. El fallo controlado [48226909243](https://github.com/Lighuen04/peluqueria/actions/runs/48226909243) validó la publicación y descarga del artefacto `diagnostico-playwright-1` (23849724 bytes), con informe HTML, capturas, trazas y contexto de errores en escritorio y móvil. La rama temporal de verificación fue eliminada. La aprobación visual de la Fase 06.3.4 continúa pendiente.
 
 
 ## Referencias visuales candidatas
