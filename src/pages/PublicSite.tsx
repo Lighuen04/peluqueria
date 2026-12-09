@@ -23,6 +23,19 @@ import SectionHeading from "../components/ui/SectionHeading";
 import BookingDrawer from "../features/appointments/components/BookingDrawer";
 import CartDrawer from "../features/cart/components/CartDrawer";
 
+/**
+ * Resuelve rutas locales del hero contra `import.meta.env.BASE_URL`
+ * (p. ej. `/images/...` → `/sub/images/...` cuando hay subcarpeta).
+ * Conserva tal cual las URLs externas (`https://`, `//`, `data:`, etc.).
+ * Con base raíz (`/`) devuelve la ruta original sin cambios.
+ */
+function resolveHeroImage(src: string): string {
+  if (/^[a-z][a-z\d+.-]*:/i.test(src) || src.startsWith("//")) return src;
+  const base = import.meta.env.BASE_URL;
+  const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+  return `${normalizedBase}${src.replace(/^\/+/, "")}`;
+}
+
 function PublicSite({ onAdmin }: { onAdmin: () => void }) {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -36,7 +49,7 @@ function PublicSite({ onAdmin }: { onAdmin: () => void }) {
     <main>
       <section className="relative min-h-[760px] overflow-hidden bg-[#d8cbb9] pt-[72px] md:min-h-screen">
         <div className="absolute inset-0 md:left-auto md:w-[62%]">
-          {heroSlides.map((slide, index) => <figure key={slide.image} className={`absolute inset-0 transition-opacity duration-1000 ${index === activeSlide ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={index !== activeSlide}><img src={slide.image} alt={index === activeSlide ? "Corte realizado en Casa Alba" : ""} className="h-full w-full object-cover object-center" /></figure>)}
+          {heroSlides.map((slide, index) => <figure key={slide.image} className={`absolute inset-0 transition-opacity duration-1000 ${index === activeSlide ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={index !== activeSlide}><img src={resolveHeroImage(slide.image)} alt={index === activeSlide ? "Corte realizado en Casa Alba" : ""} className="h-full w-full object-cover object-center" /></figure>)}
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent md:hidden" />
         <div className="relative mx-auto flex min-h-[calc(100vh-72px)] max-w-[1440px] items-end px-5 pb-10 md:items-center md:px-10 md:pb-0">

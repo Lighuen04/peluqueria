@@ -70,13 +70,19 @@ Playwright se declara y resuelve como `@playwright/test@1.65.2`. Las pruebas uni
 
 ## Figma Make e infraestructura
 
-- `vite.config.ts` usa los paquetes de React y Tailwind y declara siete plugins locales de Make. `figma-site-configuration` genera metadatos y robots. `figma-public-dir-sync`, `figma-error-overlay-replay`, `figma-missed-update-reload`, `figma-react-refresh-boundary-fallback` y `figma-make-kit` atienden el entorno de desarrollo. `figma-linked-package-sourcemaps` ajusta los mapas de paquetes enlazados. Son funciones de la configuración, sin paquetes npm de Make separados.
+- `vite.config.ts` usa los paquetes de React y Tailwind y declara seis plugins locales de Make. Tras la Fase 06.4, los metadatos principales se declaran en `index.html` y `figma-site-configuration` fue eliminado y `robots.txt` proviene de `public/robots.txt`. `figma-public-dir-sync`, `figma-error-overlay-replay`, `figma-missed-update-reload`, `figma-react-refresh-boundary-fallback` y `figma-make-kit` atienden el entorno de desarrollo. `figma-linked-package-sourcemaps` ajusta los mapas de paquetes enlazados. Son funciones de la configuración, sin paquetes npm de Make separados.
 - `.figma/make/` contiene configuración de reinicio, publicación estática y metadatos, además de scripts de instalación, desarrollo, formato, análisis, publicación, preview y servidor de lenguaje. Análisis y publicación requieren herramientas externas de Figma. El servidor de lenguaje invoca `@vtsls/language-server` vía `pnpm dlx`. El script de instalación de Make usa `--no-frozen-lockfile`.
 - El build de Vite puede generar un bundle ante errores de tipos. El script `check` ejecuta TypeScript antes de compilar.
-- `index.html` usa marcadores que completa el plugin con `.figma/make/site.json`. El bundle genera descripción, favicon, metadatos Open Graph de título y descripción, `noindex, nofollow` y `robots.txt`. Los valores predeterminados de título e idioma son `Figma Make App` y `en`. El build con modo `development` emite mapas inline.
-- `public/` contiene el favicon y dos PNG. El hero usa `/images/corte-editorial.png` con ruta absoluta. `hero-salon.png` carece de referencias en el código actual. El frontend también depende de imágenes externas y Google Fonts. La ruta absoluta requiere comprobación si el sitio se publica en un subdirectorio.
+- `index.html` declara idioma español, título, descripción, Open Graph básicos e indexación tras la migración de la Fase 06.4. Se conservan el favicon provisional y `noindex, nofollow`; `og:image` y el enlace canonical permanecen pendientes. El build con modo `development` emite mapas inline.
+- `public/` contiene el favicon provisional y dos PNG. El hero resuelve `corte-editorial.png` mediante `import.meta.env.BASE_URL`. `hero-salon.png` carece de referencias en el código actual. El frontend también depende de imágenes externas y Google Fonts. Las rutas de recursos y la base de publicación quedaron verificadas localmente en la Fase 06.4.
 - Vite lee del proceso `FIGMA_PUBLIC_URL` para la base y `FIGMA_DEV_SERVER_HOST` y `PORT` para host y puerto. Los valores por defecto son base `/`, host `0.0.0.0` y puerto `8443`. El ejemplo menciona otro puerto y una URL de API comentada. El código no carga ese ejemplo ni consume `VITE_API_BASE_URL`.
 - Git ignora `node_modules`, `dist/`, `.pnpm-lock.yaml` y nombres que terminan en `.env.local`. Faltan patrones para `.env` y variantes como `.env.production` y `.env.production.local`. Los valores `VITE_*` deben tratarse como públicos.
+
+### Verificación local de la Fase 06.4
+
+Pasaron localmente `pnpm run check`, `pnpm test`, `pnpm run test:e2e` y `pnpm run build`. Se verificaron las configuraciones `FIGMA_PUBLIC_URL=/casa-alba` y `FIGMA_PUBLIC_URL=/casa-alba/`, navegando en ambos casos a `/casa-alba/`, incluidas las rutas de los recursos estáticos.
+
+El build conserva `robots.txt` con rastreo restringido. En la publicación bajo `/casa-alba/`, el archivo queda disponible como `/casa-alba/robots.txt`, pero no sustituye al `/robots.txt` de la raíz del dominio que consultan los rastreadores. Esa limitación de raíz permanece vigente.
 
 ## Propuestas futuras
 
