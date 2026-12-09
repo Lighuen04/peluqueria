@@ -1,18 +1,15 @@
 import type { Product } from "@/types/domain";
 import { useState } from "react";
+import { canAddProduct, countCartItems, updateCartQuantity } from "../utils/cart";
 
 export function useCart() {
   const [cart, setCart] = useState<Record<number, number>>({});
 
   const changeQty = (product: Product, delta: number) =>
-    setCart((current) => ({
-      ...current,
-      [product.id]: Math.max(0, Math.min(product.stock, (current[product.id] ?? 0) + delta)),
-    }));
+    setCart((current) => updateCartQuantity(current, product, delta));
 
-  const canAdd = (product: Product) => (cart[product.id] ?? 0) < product.stock;
-
-  const cartCount = Object.values(cart).reduce((acc, quantity) => acc + quantity, 0);
+  const canAdd = (product: Product) => canAddProduct(cart, product);
+  const cartCount = countCartItems(cart);
 
   return { cart, changeQty, canAdd, cartCount };
 }

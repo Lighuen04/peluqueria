@@ -10,7 +10,7 @@ Frontend de demostración de una plataforma multi-tenant para peluquerías. Cons
 - `src/hooks/` contiene `useSlideshow` y `useGallery`.
 - `src/types/domain.ts` define los tipos, `src/mocks/data.ts` contiene los datos de muestra y `src/utils/format.ts` formatea importes.
 
-React, TypeScript estricto, Vite, Tailwind, pnpm y oxfmt integran el entorno actual. Supabase/PostgreSQL, React Router, TanStack Query, Zod, React Hook Form, Vitest, Playwright y Mercado Pago son propuestas de etapas posteriores.
+React, TypeScript estricto, Vite, Tailwind, pnpm, oxfmt, Vitest y Playwright integran el entorno actual. Supabase/PostgreSQL, React Router, TanStack Query, Zod, React Hook Form y Mercado Pago son propuestas de etapas posteriores.
 
 ## Reglas permanentes
 
@@ -22,13 +22,16 @@ React, TypeScript estricto, Vite, Tailwind, pnpm y oxfmt integran el entorno act
 
 ## Flujo de trabajo
 
-Revisá rama, estado y diff antes de editar. Usá `pnpm dev` para desarrollo y `pnpm run preview` para revisar el bundle. Antes de cerrar cada cambio, ejecutá y registrá los resultados de:
+Revisá rama, estado y diff antes de editar. Usá `pnpm dev` para desarrollo y `pnpm run preview` para revisar el bundle. La comprobación técnica principal es `pnpm run check`, que reúne TypeScript, el control de declaraciones sin uso y la compilación.
 
 ```bash
-pnpm exec tsc --noEmit
-pnpm exec tsc --noEmit --noUnusedLocals --noUnusedParameters
-pnpm run build
+pnpm install --frozen-lockfile
+pnpm run check
 git diff --check
 ```
 
-Inspeccioná el diff y el estado final. Para cambios en la interfaz, comprobá los flujos afectados en escritorio y móvil y dejá explícitas las pruebas pendientes. El script `pnpm run format` usa oxfmt.
+Ejecutá `pnpm test` para correr las pruebas unitarias y de componentes una vez y `pnpm run test:watch` para trabajar en modo interactivo. Para los recorridos en navegador, instalá Chromium con `pnpm exec playwright install chromium` y ejecutá `pnpm run test:e2e`. Usá `pnpm run test:e2e:ui` para la interfaz y `pnpm run test:e2e:report` para consultar el último informe HTML.
+
+Usá `pnpm run format:check` para diagnosticar diferencias de formato sin escribir archivos. El control de formato se ejecuta por separado mientras haya deuda previa. `pnpm run format` aplica el formato con Oxfmt.
+
+Inspeccioná el diff y el estado final. Para cambios en la interfaz, comprobá los flujos afectados en escritorio y móvil y dejá explícitas las pruebas pendientes.

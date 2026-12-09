@@ -34,6 +34,11 @@
 | FR-15 | Reprogramaciones | Reprogramar reservas con permiso específico. Validar el nuevo horario y aplicar el cambio como una operación atómica. | Alta |
 | FR-16 | Configuración de tienda | Activar o desactivar la tienda de cada peluquería. Los pedidos se entregan exclusivamente mediante retiro en el local. | Alta |
 
+### Validación de cantidades y stock (FR-07)
+
+- La cantidad de cada producto en el carrito debe estar entre cero y el stock disponible. El frontend debe impedir cantidades negativas e incrementos por encima de ese límite.
+- Al confirmar una futura compra, el backend deberá validar el stock real y actualizarlo dentro de una operación atómica para impedir sobreventas concurrentes.
+
 ## Reglas de Negocio
 
 | ID | Regla | Descripción |
