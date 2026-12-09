@@ -1,4 +1,4 @@
-# Casa Alba SaaS
+# Peluquerias SaaS
 
 Frontend de demostración de una plataforma multi-tenant para peluquerías. Consultá `docs/PROJECT_CONTEXT.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/CURRENT_STATE.md`, `docs/TECH_STACK.md` y `docs/ROADMAP.md`.
 
@@ -16,7 +16,7 @@ React, TypeScript estricto, Vite, Tailwind, pnpm, oxfmt, Vitest y Playwright int
 
 - Respondé y documentá en español. Trabajá dentro del alcance autorizado y preservá los cambios locales del usuario.
 - Conservá diseño, comportamiento, datos y decisiones comerciales salvo autorización expresa. Priorizá soluciones simples y mantenibles.
-- Pedí autorización para instalar o actualizar dependencias, avanzar de fase, crear commits o hacer push. Evitá operaciones destructivas de Git y formateos generales fuera de alcance.
+- Pedí autorización para instalar o actualizar dependencias y para cambios fuera de las fases autorizadas. El orquestador puede crear commits, hacer push a ramas de agentes y abrir PR dentro del alcance expresamente autorizado por el propietario; no requiere autorización por cada operación. El merge queda reservado al propietario. No se permite push directo a ramas protegidas, force push, operaciones destructivas, despliegue ni gasto adicional. Evitá formateos generales fuera de alcance.
 - Protegé credenciales y configuraciones privadas. La autorización efectiva corresponde al servidor. El panel actual se abre por estado local y es solo una demostración.
 - El frontend actual importa mocks directamente y sus builds son de demostración. La futura producción operativa debe consumir datos reales y responder con estados de error o indisponibilidad ante fallos. Queda prohibido sustituir datos reales por mocks en producción.
 
