@@ -194,11 +194,17 @@ La auditoría externa precedió a la integración en `main`. El commit `0de7585`
 | 06.4 — Migración de metadatos y recursos estáticos | Migrar título, idioma, descripción, favicon, Open Graph e indexación. Verificar las rutas de recursos y la base de publicación. | Implementada y verificada localmente: `check`, Vitest, E2E, build y preview con las configuraciones `FIGMA_PUBLIC_URL=/casa-alba` y `FIGMA_PUBLIC_URL=/casa-alba/`, navegando en ambos casos a `/casa-alba/`. Se conservan el favicon provisional y la indexación restringida; `og:image` y canonical quedan pendientes. |
 | 06.4.1 — Gobernanza y seguridad | Proteger ramas y variables privadas; documentar autonomía acotada y entrega de PR con CI obligatoria. | En curso: integración del orquestador y verificación de entrega pendientes de cierre. |
 | 06.5 — Independización de Figma Make | Verificar la paridad de build y preview con Vite estándar antes de retirar la configuración de Make. | En curso: PR #5 integrado con paridad binaria y CI; variables propias de Peluquerias propuestas con compatibilidad anterior. Limpieza de herramientas Make y aprobación visual pendientes. |
-| 06.6 — React Router | Incorporar rutas y preservar enlaces y flujos existentes. | Pendiente |
+| 06.6 — React Router | Incorporar rutas y preservar enlaces y flujos existentes. | Implementada para revisión e integración |
 | 06.7 — TanStack Query | Definir el contrato de datos y los estados de carga y error. | Pendiente |
 | 06.8 — Zod y React Hook Form | Incorporar esquemas y validación de formularios. | Pendiente |
 | 06.9 — Variables de entorno y configuración segura | Revisar variables públicas, configuración privada e ignorados. | Pendiente |
 | 06.10 — Auditoría final e integración | Verificar la paridad del frontend y revisar la rama antes de integrarla. | Pendiente |
+
+### 06.6 — Rutas del frontend de demostración
+
+React Router usa el historial del navegador para el sitio público (`/`) y el panel de demostración (`/admin`). El prefijo se deriva de `BASE_URL` de Vite. Con base `/casa-alba/`, las rutas son `/casa-alba/` y `/casa-alba/admin`. Las anclas siguen perteneciendo al sitio público y los accesos existentes al panel agregan una entrada al historial. En móvil se puede volver con el historial del navegador, ya que el control de regreso del panel está en el lateral de escritorio.
+
+En un host estático, serví primero los archivos existentes y reescribí las solicitudes de navegación a `/admin` hacia `/index.html` con respuesta 200 y sin redirección. Con base `/casa-alba/`, reescribí `/casa-alba/admin` hacia `/casa-alba/index.html`. El directorio correspondiente debe servir `assets/`, `images/`, `favicon.png` y `robots.txt` con sus tipos de contenido habituales. Conservá las respuestas 404 de los recursos faltantes.
 
 ---
 
