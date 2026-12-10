@@ -2,6 +2,7 @@
 
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { products } from "@/mocks/data";
 import App from "./App";
@@ -10,7 +11,7 @@ describe("integración del sitio público", () => {
   it("conecta catálogo, contador y carrito respetando el stock de ambos controles", async () => {
     const user = userEvent.setup();
     const product = products[products.length - 1];
-    render(<App />);
+    render(<App />, { wrapper: MemoryRouter });
     const catalogButton = screen.getByRole("button", { name: `Agregar ${product.name} al carrito` });
     const productCard = screen.getAllByRole("article").find((article) => article.contains(catalogButton));
     if (!productCard) throw new Error("No se encontró la tarjeta del producto");
@@ -53,7 +54,7 @@ describe("integración del sitio público", () => {
 
   it("abre el panel administrativo y vuelve al sitio público", async () => {
     const user = userEvent.setup();
-    render(<App />);
+    render(<App />, { wrapper: MemoryRouter });
     await user.click(screen.getByRole("button", { name: "Panel" }));
     expect(screen.getByRole("heading", { name: "Alertas de inventario" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ver sitio público" }));
