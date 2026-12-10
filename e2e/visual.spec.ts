@@ -21,8 +21,9 @@ async function waitForImages(page: Page) {
 }
 
 test.beforeEach(async ({ page, baseURL }) => {
+  const expectedOrigin = new URL(baseURL!).origin;
   await page.route(
-    (url) => /^https?:$/.test(url.protocol) && url.origin !== baseURL,
+    (url) => /^https?:$/.test(url.protocol) && url.origin !== expectedOrigin,
     async (route) => {
       const request = route.request();
       if (request.resourceType() === "image") {
@@ -35,12 +36,13 @@ test.beforeEach(async ({ page, baseURL }) => {
     },
   );
 
+  const basePath = new URL(baseURL!).pathname;
   const start = new Date("2025-06-18T12:00:00Z");
   await page.clock.install({ time: start });
   await page.clock.pauseAt(new Date(start.getTime() + 1_000));
-  await page.goto("/");
+  await page.goto("./");
   const heroImage = page.getByRole("img", { name: "Corte realizado en Casa Alba" });
-  await expect(heroImage).toHaveAttribute("src", heroSlides[0].image);
+  await expect(heroImage).toHaveAttribute("src", `${basePath}${heroSlides[0].image.replace(/^\/+/, "")}`);
   await page.evaluate(async () => {
     for (const font of [
       '400 16px "DM Sans"',

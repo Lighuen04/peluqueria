@@ -1,6 +1,14 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:4173";
+function normalizePublicUrl(value: string | undefined): string {
+  return value?.replace(/\/+$/, "") ?? "";
+}
+
+const peluqueriasPublicUrl = process.env.PLAYWRIGHT_PUBLIC_URL;
+const figmaPublicUrl = process.env.PLAYWRIGHT_FIGMA_PUBLIC_URL;
+const publicUrl = normalizePublicUrl(peluqueriasPublicUrl || figmaPublicUrl);
+const basePath = publicUrl ? `${publicUrl}/` : "/";
+const baseURL = `http://127.0.0.1:4173${basePath}`;
 const desktop = { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } };
 const mobile = {
   ...devices["iPhone 13"],
@@ -58,7 +66,13 @@ export default defineConfig({
   webServer: {
     command: "pnpm run build && pnpm run preview --host 127.0.0.1 --port 4173 --strictPort",
     url: baseURL,
-    env: { FIGMA_PUBLIC_URL: "" },
+    env: {
+      PELUQUERIAS_PUBLIC_URL: peluqueriasPublicUrl ?? "",
+      FIGMA_PUBLIC_URL: figmaPublicUrl ?? "",
+      PELUQUERIAS_DEV_SERVER_HOST: "",
+      FIGMA_DEV_SERVER_HOST: "",
+      PORT: "",
+    },
     reuseExistingServer: false,
     timeout: 60_000,
   },

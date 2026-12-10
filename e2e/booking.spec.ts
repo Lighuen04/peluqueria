@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page, baseURL }) => {
+  const expectedOrigin = new URL(baseURL!).origin;
   await page.route(
-    (url) => /https?:/.test(url.protocol) && url.origin !== baseURL,
+    (url) => /https?:/.test(url.protocol) && url.origin !== expectedOrigin,
     (route) => route.abort(),
   );
 });
@@ -12,7 +13,7 @@ test.afterEach(async ({ page }) => {
 });
 
 test("completa la reserva simulada y vuelve a abrir el formulario", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const book = page.getByRole("button", { name: "Reservá tu turno" });
   await book.click();
   const drawer = page.getByRole("complementary");
@@ -42,7 +43,7 @@ test("completa la reserva simulada y vuelve a abrir el formulario", async ({ pag
 });
 
 test("abre la reserva desde un servicio con su selección inicial", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const service = page.getByRole("article").filter({
     has: page.getByRole("heading", { name: "Ritual de barba", exact: true }),
   });
