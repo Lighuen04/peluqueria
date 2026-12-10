@@ -86,3 +86,13 @@ Se conservan el favicon provisional, la directiva `noindex, nofollow` y el `robo
 **Variables privadas.** El PR #3 incorporó los ignorados de entorno y las reglas de autonomía acotada. Se comprobó con `git check-ignore` que `.env`, `.env.local` y `.env.production` quedan excluidos por defecto y que se permiten archivos de ejemplo. `git ls-files` mostró solo `.env.example` entre los archivos de entorno actuales. Los ejemplos contienen únicamente configuración pública o de muestra. Los valores `VITE_*` son públicos para el navegador. Las credenciales se conservan en el entorno privado autorizado y se excluyen de Git, del bundle, de logs y de evidencias compartidas. [PR #3](https://github.com/Lighuen04/peluqueria/pull/3).
 
 **Pendientes.** El retorno de Nexus y la autonomía integral siguen sin verificar. La validación de esta etapa se limita al flujo de entrega y a los controles descritos. Casa Alba se conserva como marca de demostración del frontend de Peluquerias.
+
+## Independización de Figma Make (06.5)
+
+El frontend usa Vite estándar con React y Tailwind. Se retiraron los scripts y la configuración residual de `.figma/` y se conservó la compatibilidad de `FIGMA_PUBLIC_URL` y `FIGMA_DEV_SERVER_HOST`. La comparación con el commit `fce7de9` confirmó que el build de cada base es idéntico byte a byte, incluidos los recursos públicos. Se comprobó que Vite sirve el HTML, el favicon, los dos PNG de `images/` y `robots.txt` en `/` y `/casa-alba/`.
+
+Pasaron `pnpm run check`, los 40 casos de Vitest y 26 casos E2E por ejecución en Chromium de escritorio y móvil. Se ejecutaron los recorridos en la raíz y en `/casa-alba/` por las variables de prueba nueva y heredada, con variables de Vite conflictivas en el entorno. Pasaron también los ocho casos visuales por base con las referencias existentes. El panel móvil se registra como diagnóstico y la aprobación visual del propietario sigue pendiente.
+
+El primer intento visual en `/casa-alba/` agotó el tiempo de la captura móvil de la galería. La repetición pasó en un puerto local alternativo con un solo worker y los mismos umbrales y referencias.
+
+El check `Verificar frontend` pasó en el commit `73a7b88` y volvió a pasar en `3be456e` tras actualizar la base del PR. El propietario integró el PR #9 en `main` mediante el commit `70477ea`. [PR #9](https://github.com/Lighuen04/peluqueria/pull/9) · [CI de `73a7b88`](https://github.com/Lighuen04/peluqueria/actions/runs/48549857829) · [CI de `3be456e`](https://github.com/Lighuen04/peluqueria/actions/runs/48550657872).
