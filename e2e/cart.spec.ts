@@ -3,8 +3,9 @@ import { products } from "../src/mocks/data";
 import { formatARS } from "../src/utils/format";
 
 test.beforeEach(async ({ page, baseURL }) => {
+  const expectedOrigin = new URL(baseURL!).origin;
   await page.route(
-    (url) => /https?:/.test(url.protocol) && url.origin !== baseURL,
+    (url) => /https?:/.test(url.protocol) && url.origin !== expectedOrigin,
     (route) => route.abort(),
   );
 });
@@ -14,7 +15,7 @@ test.afterEach(async ({ page }) => {
 });
 
 test("mantiene stock, cantidades independientes, contador y total", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const first = products[products.length - 1];
   const second = products[0];
   const cartButton = page.getByRole("button", { name: "Abrir carrito" });

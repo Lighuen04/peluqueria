@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /* Compatibilidad temporal con las utilidades del build anterior a 06.5. */
-@source inline("transform");
+@source inline("transform static");
 
 @theme {
   --font-sans: "DM Sans", sans-serif;

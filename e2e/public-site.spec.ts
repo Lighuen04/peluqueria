@@ -2,8 +2,9 @@ import { expect, test } from "@playwright/test";
 import { gallery, heroSlides } from "../src/mocks/data";
 
 test.beforeEach(async ({ page, baseURL }) => {
+  const expectedOrigin = new URL(baseURL!).origin;
   await page.route(
-    (url) => /https?:/.test(url.protocol) && url.origin !== baseURL,
+    (url) => /https?:/.test(url.protocol) && url.origin !== expectedOrigin,
     (route) => route.abort(),
   );
 });
@@ -13,7 +14,7 @@ test.afterEach(async ({ page }) => {
 });
 
 test("carga el sitio y permite navegar por las cuatro secciones", async ({ page, isMobile }) => {
-  const response = await page.goto("/");
+  const response = await page.goto("./");
   expect(response?.status()).toBe(200);
   const header = page.getByRole("banner");
   await expect(header.getByRole("link", { name: "Casa Alba", exact: true })).toBeVisible();
@@ -50,7 +51,7 @@ test("carga el sitio y permite navegar por las cuatro secciones", async ({ page,
 });
 
 test("desplaza la galería hacia adelante y vuelve al comienzo", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const previous = page.getByRole("button", { name: "Ver cortes anteriores" });
   const next = page.getByRole("button", { name: "Ver más cortes" });
   await expect(page.getByRole("img", { name: "Trabajo realizado en Casa Alba" })).toHaveCount(gallery.length);
@@ -61,11 +62,12 @@ test("desplaza la galería hacia adelante y vuelve al comienzo", async ({ page }
   await expect(previous).toBeDisabled();
 });
 
-test("avanza automáticamente el slideshow", async ({ page }) => {
+test("avanza automáticamente el slideshow", async ({ page, baseURL }) => {
+  const basePath = new URL(baseURL!).pathname;
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("./");
   const active = page.getByRole("img", { name: "Corte realizado en Casa Alba" });
-  await expect(active).toHaveAttribute("src", heroSlides[0].image);
+  await expect(active).toHaveAttribute("src", `${basePath}${heroSlides[0].image.replace(/^\/+/, "")}`);
   await page.clock.runFor(5_500);
   await expect(active).toHaveAttribute("src", heroSlides[1].image);
 });
@@ -78,7 +80,7 @@ test.describe("HTML inicial sin JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("el HTML inicial sirve título, idioma, descripción y robots", async ({ page }) => {
-    const response = await page.goto("/");
+    const response = await page.goto("./");
     expect(response?.status()).toBe(200);
     expect(response?.headers()["content-type"]).toContain("text/html");
 
@@ -95,7 +97,7 @@ test.describe("HTML inicial sin JavaScript", () => {
   });
 
   test("el HTML inicial incluye los metadatos Open Graph", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("./");
 
     const ogTitle = page.locator('meta[property="og:title"]');
     await expect(ogTitle).toHaveCount(1);
@@ -111,7 +113,7 @@ test.describe("HTML inicial sin JavaScript", () => {
   });
 
   test("el HTML inicial mantiene una sola instancia de cada etiqueta crítica", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("./");
     const counts = await page.evaluate(() => ({
       html: document.querySelectorAll("html").length,
       head: document.querySelectorAll("head").length,
@@ -145,11 +147,12 @@ test.describe("HTML inicial sin JavaScript", () => {
   });
 });
 
-test("sirve el favicon como PNG", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.png");
+test("sirve el favicon como PNG", async ({ page, baseURL }) => {
+  const basePath = new URL(baseURL!).pathname;
+  await page.goto("./");
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", `${basePath}favicon.png`);
 
-  const response = await page.request.get("/favicon.png");
+  const response = await page.request.get("./favicon.png");
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("image/png");
   const firma = [...(await response.body()).subarray(0, 8)];
@@ -157,22 +160,23 @@ test("sirve el favicon como PNG", async ({ page }) => {
 });
 
 test("sirve robots.txt como texto plano", async ({ page }) => {
-  await page.goto("/");
-  const response = await page.request.get("/robots.txt");
+  await page.goto("./");
+  const response = await page.request.get("./robots.txt");
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toMatch(/^text\/plain\b/);
   const texto = (await response.text()).replace(/\r\n/g, "\n").trim();
   expect(texto).toBe("User-agent: *\nDisallow: /");
 });
 
-test("el hero local responde image/* y se decodifica en el navegador", async ({ page }) => {
-  const rutaHero = heroSlides[0].image;
+test("el hero local responde image/* y se decodifica en el navegador", async ({ page, baseURL }) => {
+  const basePath = new URL(baseURL!).pathname;
+  const rutaHero = `${basePath}${heroSlides[0].image.replace(/^\/+/, "")}`;
   expect(rutaHero).toMatch(/^\//);
 
   const respuestaHero = page.waitForResponse(
     (respuesta) => new URL(respuesta.url()).pathname === rutaHero,
   );
-  await page.goto("/");
+  await page.goto("./");
   const hero = await respuestaHero;
   expect(hero.status()).toBe(200);
   expect(hero.headers()["content-type"]).toMatch(/^image\//);
