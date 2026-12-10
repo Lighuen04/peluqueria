@@ -200,6 +200,12 @@ La auditoría externa precedió a la integración en `main`. El commit `0de7585`
 | 06.9 — Variables de entorno y configuración segura | Revisar variables públicas, configuración privada e ignorados. | Pendiente |
 | 06.10 — Auditoría final e integración | Verificar la paridad del frontend y revisar la rama antes de integrarla. | Pendiente |
 
+### 06.6 — Rutas del frontend de demostración
+
+React Router usa el historial del navegador para el sitio público (`/`) y el panel de demostración (`/admin`). El prefijo se deriva de `BASE_URL` de Vite. Con base `/casa-alba/`, las rutas son `/casa-alba/` y `/casa-alba/admin`. Las anclas siguen perteneciendo al sitio público y los accesos existentes al panel agregan una entrada al historial. En móvil se puede volver con el historial del navegador, ya que el control de regreso del panel está en el lateral de escritorio.
+
+En un host estático, serví primero los archivos existentes y reescribí las solicitudes de navegación a `/admin` hacia `/index.html` con respuesta 200 y sin redirección. Con base `/casa-alba/`, reescribí `/casa-alba/admin` hacia `/casa-alba/index.html`. El directorio correspondiente debe servir `assets/`, `images/`, `favicon.png` y `robots.txt` con sus tipos de contenido habituales. Conservá las respuestas 404 de los recursos faltantes.
+
 ---
 
 ## Hitos y Fechas Estimadas
