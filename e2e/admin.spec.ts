@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page, baseURL }) => {
+  const expectedOrigin = new URL(baseURL!).origin;
   await page.route(
-    (url) => /https?:/.test(url.protocol) && url.origin !== baseURL,
+    (url) => /https?:/.test(url.protocol) && url.origin !== expectedOrigin,
     (route) => route.abort(),
   );
 });
@@ -12,7 +13,7 @@ test.afterEach(async ({ page }) => {
 });
 
 test("accede al panel y muestra las métricas, agenda e inventario", async ({ page, isMobile }, testInfo) => {
-  await page.goto("/");
+  await page.goto("./");
   if (isMobile) {
     await page.getByRole("button", { name: "Abrir menú" }).click();
     await page.getByRole("button", { name: "Ingresar al panel" }).click();

@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: { '@': path.resolve(__dirname, './src') },
     },
-    server: { host, port, strictPort: true, watch: { ignored: ['**/.figma/**'] } },
+    server: { host, port, strictPort: true },
     preview: { host, port },
   }
 })

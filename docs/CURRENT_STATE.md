@@ -78,3 +78,11 @@ Se conservan el favicon provisional, la directiva `noindex, nofollow` y el `robo
 ## Gobernanza y seguridad (06.4.1)
 
 El PR #2 habilitó la CI previa al merge en la rama de infraestructura. Las ramas protegidas requieren el check `Verificar frontend` y el merge queda reservado al propietario. La GitHub App dispone de permisos restringidos para entregar PR. La inferencia y escritura aisladas fueron verificadas en pilotos; la autonomía integral, la recuperación de tareas reales y la integración de Codex y Antigravity siguen pendientes. Casa Alba se conserva como marca de demostración del frontend de Peluquerias.
+
+## Independización de Figma Make (06.5)
+
+El frontend usa Vite estándar con React y Tailwind. Se retiraron los scripts y la configuración residual de `.figma/` y se conservó la compatibilidad de `FIGMA_PUBLIC_URL` y `FIGMA_DEV_SERVER_HOST`. La comparación con el commit `fce7de9` confirmó que el build de cada base es idéntico byte a byte, incluidos los recursos públicos. Se comprobó que Vite sirve el HTML, el favicon, los dos PNG de `images/` y `robots.txt` en `/` y `/casa-alba/`.
+
+Pasaron `pnpm run check`, los 40 casos de Vitest y 26 casos E2E por ejecución en Chromium de escritorio y móvil. Se ejecutaron los recorridos en la raíz y en `/casa-alba/` por las variables de prueba nueva y heredada, con variables de Vite conflictivas en el entorno. Pasaron también los ocho casos visuales por base con las referencias existentes. El panel móvil se registra como diagnóstico y la aprobación visual del propietario sigue pendiente.
+
+El primer intento visual en `/casa-alba/` agotó el tiempo de la captura móvil de la galería. La repetición pasó en un puerto local alternativo con un solo worker y los mismos umbrales y referencias.
