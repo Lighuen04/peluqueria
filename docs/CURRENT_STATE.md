@@ -60,14 +60,14 @@ La Fase 06.3.5 incorpora las pruebas verificadas al workflow existente dentro de
 
 No se agrega caché de Chromium. Ante un fallo del paso E2E, el job publica `playwright-report/` y `test-results/` como artefacto diagnóstico con retención de 7 días mediante `actions/upload-artifact` fijado al SHA `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (v7.0.2), publicación oficial cuya verificación realizó el propietario. Se conservan las medidas de seguridad existentes: permisos de solo lectura, credenciales no persistidas en el checkout, acciones fijadas por SHA completo y cancelación de ejecuciones obsoletas. El timeout del job pasa de 10 a 20 minutos para acomodar la instalación del navegador y las E2E.
 
-La implementación de la Fase 06.3.5 corresponde al commit `af85954`. Las 40 pruebas de Vitest y las 14 E2E pasaron localmente y en GitHub Actions. La ejecución [48226515211](https://github.com/Lighuen04/peluqueria/actions/runs/48226515211) finalizó correctamente en 80 segundos sin publicar artefactos. El fallo controlado [48226909243](https://github.com/Lighuen04/peluqueria/actions/runs/48226909243) validó la publicación y descarga del artefacto `diagnostico-playwright-1` (23849724 bytes), con informe HTML, capturas, trazas y contexto de errores en escritorio y móvil. La rama temporal de verificación fue eliminada. La aprobación visual de la Fase 06.3.4 continúa pendiente.
+La implementación de la Fase 06.3.5 corresponde al commit `af85954`. Las 40 pruebas de Vitest y las 14 E2E pasaron localmente y en GitHub Actions. La ejecución [48226515211](https://github.com/Lighuen04/peluqueria/actions/runs/48226515211) finalizó correctamente en 80 segundos sin publicar artefactos. El fallo controlado [48226909243](https://github.com/Lighuen04/peluqueria/actions/runs/48226909243) validó la publicación y descarga del artefacto `diagnostico-playwright-1` (23849724 bytes), con informe HTML, capturas, trazas y contexto de errores en escritorio y móvil. La rama temporal de verificación fue eliminada. En ese momento, la aprobación visual de la Fase 06.3.4 seguía pendiente.
 
 
-## Referencias visuales candidatas
+## Referencias visuales
 
 La Fase 06.3.4 generó 22 referencias para comparación y una captura de diagnóstico en `e2e/__snapshots__/linux/`. Hay 11 comparaciones por viewport. Cubren sitio público, hero, servicios, catálogo, galería, reserva y carrito, más el panel administrativo en escritorio y el menú público abierto en móvil. Los ocho casos visuales se ejecutan con `pnpm run test:visual`, separado de la suite funcional. Pasaron dos ejecuciones consecutivas sin actualizar los PNG y sus hashes SHA-256 se mantuvieron. Las 40 pruebas de Vitest y las 14 ejecuciones E2E funcionales también pasaron.
 
-La captura móvil del panel queda fuera de las comparaciones. Se volvieron a observar 272 px de desbordamiento horizontal, el menú sin efecto y el regreso oculto. Las referencias siguen siendo candidatas hasta la revisión del propietario. Los recursos sustituidos y las diferencias posibles entre sistemas se describen en [Stack tecnológico](TECH_STACK.md).
+La captura móvil del panel queda fuera de las comparaciones. Se volvieron a observar 272 px de desbordamiento horizontal, el menú sin efecto y el regreso oculto. El propietario aprobó en el ítem 4 de Orca las referencias de escritorio y móvil mostradas desde `main` en `e133e42`. Los recursos sustituidos y las diferencias posibles entre sistemas se describen en [Stack tecnológico](TECH_STACK.md).
 
 ## Metadatos y recursos estáticos
 
@@ -91,7 +91,7 @@ Se conservan el favicon provisional, la directiva `noindex, nofollow` y el `robo
 
 El frontend usa Vite estándar con React y Tailwind. Se retiraron los scripts y la configuración residual de `.figma/` y se conservó la compatibilidad de `FIGMA_PUBLIC_URL` y `FIGMA_DEV_SERVER_HOST`. La comparación con el commit `fce7de9` confirmó que el build de cada base es idéntico byte a byte, incluidos los recursos públicos. Se comprobó que Vite sirve el HTML, el favicon, los dos PNG de `images/` y `robots.txt` en `/` y `/casa-alba/`.
 
-Pasaron `pnpm run check`, los 40 casos de Vitest y 26 casos E2E por ejecución en Chromium de escritorio y móvil. Se ejecutaron los recorridos en la raíz y en `/casa-alba/` por las variables de prueba nueva y heredada, con variables de Vite conflictivas en el entorno. Pasaron también los ocho casos visuales por base con las referencias existentes. El panel móvil se registra como diagnóstico y la aprobación visual del propietario sigue pendiente.
+Pasaron `pnpm run check`, los 40 casos de Vitest y 26 casos E2E por ejecución en Chromium de escritorio y móvil. Se ejecutaron los recorridos en la raíz y en `/casa-alba/` por las variables de prueba nueva y heredada, con variables de Vite conflictivas en el entorno. Pasaron también los ocho casos visuales por base con las referencias existentes. El panel móvil se registra como diagnóstico. El propietario aprobó las referencias de escritorio y móvil de `e133e42`.
 
 El primer intento visual en `/casa-alba/` agotó el tiempo de la captura móvil de la galería. La repetición pasó en un puerto local alternativo con un solo worker y los mismos umbrales y referencias.
 
